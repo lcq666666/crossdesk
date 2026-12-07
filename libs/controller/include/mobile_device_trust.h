@@ -21,13 +21,30 @@ class DeviceTrustIdentity {
   ~DeviceTrustIdentity();
   static std::string GeneratePrivateKey();
   static void ClearSecret(std::string& value);
-  static std::string Advertise(std::string_view host_information);
+  static std::string Advertise(std::string_view host_information,
+                               bool probe_windows_unlock = false);
   static bool IsChallenge(std::string_view data) noexcept;
   std::string PairingInfo(const std::string& device_id, const std::string& name) const;
   const std::string& Fingerprint() const;
   // nullopt: ordinary control message; empty: unsupported/malformed challenge.
   std::optional<std::string> ChallengeResponse(std::string_view data,
-      const std::string& device_id, const std::string& name) const noexcept;
+      const std::string& device_id, const std::string& name,
+      bool windows_unlock = false) const noexcept;
+
+  struct WindowsUnlockOffer {
+    std::string nonce;
+    std::string host_key;
+    std::string recipient;
+    std::string account;
+    std::string route;
+  };
+  static std::optional<WindowsUnlockOffer> VerifyWindowsUnlockOffer(
+      std::string_view data, const std::string& expected_route,
+      const std::string& expected_nonce = "") noexcept;
+  static std::optional<std::string> SealWindowsUnlockSubmit(
+      const WindowsUnlockOffer& offer, std::string_view password) noexcept;
+  static std::optional<std::string> VerifyWindowsUnlockResult(
+      std::string_view data, const WindowsUnlockOffer& offer) noexcept;
  private:
   class Impl;
   std::unique_ptr<Impl> impl_;

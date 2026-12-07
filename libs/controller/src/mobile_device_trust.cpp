@@ -3,6 +3,7 @@
 #include <nlohmann/json.hpp>
 #include <openssl/crypto.h>
 #include <openssl/evp.h>
+#include <openssl/hpke.h>
 #include <openssl/sha.h>
 
 #include <algorithm>
@@ -56,7 +57,8 @@ class DeviceTrustIdentity::Impl {
   // nullopt: ordinary control message; empty: unsupported/malformed challenge.
   // No peer-controlled parse or crypto exception may escape a data callback.
   std::optional<std::string> ChallengeResponse(std::string_view data,
-      const std::string& device_id, const std::string& name) const noexcept {
+      const std::string& device_id, const std::string& name,
+      bool windows_unlock) const noexcept {
     if (data.empty() || data.size() > 2048) return std::nullopt;
     try {
       auto message = nlohmann::json::parse(data.begin(), data.end(), nullptr, false);
@@ -74,10 +76,43 @@ class DeviceTrustIdentity::Impl {
       Require(context && EVP_DigestSignInit(context.get(), nullptr, nullptr, nullptr, key_.get()) == 1 &&
               EVP_DigestSign(context.get(), signature.data(), &size,
                   reinterpret_cast<const unsigned char*>(transcript.data()), transcript.size()) == 1 && size == 64);
-      return nlohmann::json{{"type", "device_trust_proof"}, {"version", 1}, {"nonce", nonce},
+      nlohmann::json proof{{"type", "device_trust_proof"}, {"version", 1}, {"nonce", nonce},
           {"public_key", public_key_}, {"device_id", device_id}, {"name", name},
-          {"signature", Hex(signature.data(), signature.size())}}.dump();
+          {"signature", Hex(signature.data(), signature.size())}};
+      if (windows_unlock) proof["windows_unlock_version"] = 2;
+      return proof.dump();
     } catch (const std::exception&) { return std::string{}; }
+  }
+
+  static bool DecodeHex(std::string_view value, size_t expected_bytes,
+                        std::vector<unsigned char>& out) {
+    if (!IsHex(value, expected_bytes)) return false;
+    out.resize(expected_bytes);
+    for (size_t i = 0; i < expected_bytes; ++i) {
+      out[i] = static_cast<unsigned char>((Digit(value[2 * i]) << 4) | Digit(value[2 * i + 1]));
+    }
+    return true;
+  }
+
+  static bool VerifyEd25519(std::string_view public_key_hex,
+                            std::string_view transcript,
+                            std::string_view signature_hex) {
+    std::vector<unsigned char> pub, sig;
+    if (!DecodeHex(public_key_hex, 32, pub) || !DecodeHex(signature_hex, 64, sig)) {
+      return false;
+    }
+    Key key(EVP_PKEY_new_raw_public_key(EVP_PKEY_ED25519, nullptr, pub.data(), pub.size()),
+            EVP_PKEY_free);
+    std::unique_ptr<EVP_MD_CTX, decltype(&EVP_MD_CTX_free)> ctx(EVP_MD_CTX_new(), EVP_MD_CTX_free);
+    return key && ctx &&
+           EVP_DigestVerifyInit(ctx.get(), nullptr, nullptr, nullptr, key.get()) == 1 &&
+           EVP_DigestVerify(ctx.get(), sig.data(), sig.size(),
+                            reinterpret_cast<const unsigned char*>(transcript.data()),
+                            transcript.size()) == 1;
+  }
+
+  static std::string HexPublic(const unsigned char* bytes, size_t size) {
+    return Hex(bytes, size);
   }
 
  private:
@@ -118,13 +153,106 @@ std::string DeviceTrustIdentity::PairingInfo(const std::string& id, const std::s
 }
 const std::string& DeviceTrustIdentity::Fingerprint() const { return impl_->Fingerprint(); }
 std::optional<std::string> DeviceTrustIdentity::ChallengeResponse(std::string_view data,
-    const std::string& id, const std::string& name) const noexcept {
-  return impl_->ChallengeResponse(data, id, name);
+    const std::string& id, const std::string& name, bool windows_unlock) const noexcept {
+  return impl_->ChallengeResponse(data, id, name, windows_unlock);
 }
-std::string DeviceTrustIdentity::Advertise(std::string_view host_information) {
+std::string DeviceTrustIdentity::Advertise(std::string_view host_information,
+                                           bool probe_windows_unlock) {
   auto info = nlohmann::json::parse(host_information.begin(), host_information.end());
   info["device_trust_version"] = 1;
+  if (probe_windows_unlock) info["windows_unlock_probe"] = true;
   return info.dump();
+}
+std::optional<DeviceTrustIdentity::WindowsUnlockOffer>
+DeviceTrustIdentity::VerifyWindowsUnlockOffer(std::string_view data,
+    const std::string& expected_route, const std::string& expected_nonce) noexcept {
+  if (data.empty() || data.size() > 4096 || expected_route.empty()) return std::nullopt;
+  try {
+    const auto msg = nlohmann::json::parse(data.begin(), data.end(), nullptr, false);
+    if (!msg.is_object() || msg.value("type", "") != "device_trust_windows_unlock" ||
+        msg.value("op", "") != "offer") {
+      return std::nullopt;
+    }
+    WindowsUnlockOffer offer{
+        msg.at("nonce").get<std::string>(),
+        msg.at("host").get<std::string>(),
+        msg.at("recipient").get<std::string>(),
+        msg.at("account").get<std::string>(),
+        expected_route};
+    const auto signature = msg.at("signature").get<std::string>();
+    if (!expected_nonce.empty() && offer.nonce != expected_nonce) return std::nullopt;
+    if (offer.account.size() > 184 || offer.account.rfind("S-1-", 0) != 0) return std::nullopt;
+    std::vector<unsigned char> tmp;
+    if (!Impl::DecodeHex(offer.nonce, 32, tmp) || !Impl::DecodeHex(offer.recipient, 32, tmp)) {
+      return std::nullopt;
+    }
+    const auto transcript = nlohmann::json::array({
+        "crossdesk.windows-unlock.v2", offer.nonce, offer.host_key,
+        offer.recipient, offer.account, offer.route}).dump();
+    if (!Impl::VerifyEd25519(offer.host_key, transcript, signature)) return std::nullopt;
+    return offer;
+  } catch (const std::exception&) {
+    return std::nullopt;
+  }
+}
+std::optional<std::string> DeviceTrustIdentity::SealWindowsUnlockSubmit(
+    const WindowsUnlockOffer& offer, std::string_view password) noexcept {
+  if (password.empty() || password.size() > 1024 || password.find('\0') != std::string_view::npos) {
+    return std::nullopt;
+  }
+  try {
+    std::vector<unsigned char> pub;
+    if (!Impl::DecodeHex(offer.recipient, 32, pub)) return std::nullopt;
+    const auto info = nlohmann::json::array({
+        "crossdesk.windows-unlock.v2", offer.nonce, offer.host_key,
+        offer.recipient, offer.account, offer.route}).dump();
+    constexpr OSSL_HPKE_SUITE suite{OSSL_HPKE_KEM_ID_X25519,
+                                    OSSL_HPKE_KDF_ID_HKDF_SHA256,
+                                    OSSL_HPKE_AEAD_ID_AES_GCM_128};
+    std::unique_ptr<OSSL_HPKE_CTX, decltype(&OSSL_HPKE_CTX_free)> ctx(
+        OSSL_HPKE_CTX_new(OSSL_HPKE_MODE_BASE, suite, OSSL_HPKE_ROLE_SENDER, nullptr, nullptr),
+        OSSL_HPKE_CTX_free);
+    if (!ctx) return std::nullopt;
+    std::array<unsigned char, 32> enc{};
+    size_t enc_len = enc.size();
+    size_t ct_len = OSSL_HPKE_get_ciphertext_size(suite, password.size());
+    std::vector<unsigned char> ciphertext(ct_len);
+    if (OSSL_HPKE_encap(ctx.get(), enc.data(), &enc_len, pub.data(), pub.size(),
+                        reinterpret_cast<const unsigned char*>(info.data()), info.size()) != 1 ||
+        OSSL_HPKE_seal(ctx.get(), ciphertext.data(), &ct_len, nullptr, 0,
+                       reinterpret_cast<const unsigned char*>(password.data()),
+                       password.size()) != 1) {
+      return std::nullopt;
+    }
+    return nlohmann::json{
+        {"type", "device_trust_windows_unlock"},
+        {"op", "submit"},
+        {"nonce", offer.nonce},
+        {"enc", Impl::HexPublic(enc.data(), enc_len)},
+        {"ciphertext", Impl::HexPublic(ciphertext.data(), ct_len)}}.dump();
+  } catch (const std::exception&) {
+    return std::nullopt;
+  }
+}
+std::optional<std::string> DeviceTrustIdentity::VerifyWindowsUnlockResult(
+    std::string_view data, const WindowsUnlockOffer& offer) noexcept {
+  if (data.empty() || data.size() > 4096) return std::nullopt;
+  try {
+    const auto msg = nlohmann::json::parse(data.begin(), data.end(), nullptr, false);
+    if (!msg.is_object() || msg.value("type", "") != "device_trust_windows_unlock" ||
+        msg.value("op", "") != "result" || msg.value("nonce", "") != offer.nonce) {
+      return std::nullopt;
+    }
+    const auto status = msg.at("status").get<std::string>();
+    if (status != "accepted" && status != "rejected" && status != "expired") return std::nullopt;
+    const auto signature = msg.at("signature").get<std::string>();
+    const auto transcript = nlohmann::json::array({
+        "crossdesk.windows-unlock.result.v2", offer.nonce, status}).dump();
+    if (!Impl::VerifyEd25519(offer.host_key, transcript, signature)) return std::nullopt;
+    return status;
+  } catch (const std::exception&) {
+    return std::nullopt;
+  }
 }
 void DeviceTrustIdentity::ClearSecret(std::string& value) {
   OPENSSL_cleanse(value.data(), value.size());

@@ -10,8 +10,12 @@
 #include <minirtc.h>
 #include <nlohmann/json.hpp>
 #include <remote_action.h>
-#include <cstring>
+#include <algorithm>
 #include <cmath>
+#include <cstring>
+#include <optional>
+#include <string>
+#include <string_view>
 
 namespace crossdesk::mobile_controller {
 inline std::string PrivacyMessage(int flag, bool block_local_input) {
@@ -27,11 +31,29 @@ inline std::string SecureAttentionMessage() {
   action.c.flag = send_sas;
   return action.to_json();
 }
+inline bool ValidMouseFlag(int flag) {
+  return flag >= 0 && flag <= static_cast<int>(MouseFlag::wheel_horizontal);
+}
+inline bool IsWheelFlag(MouseFlag flag) {
+  return flag == MouseFlag::wheel_vertical || flag == MouseFlag::wheel_horizontal;
+}
+inline std::string AbsoluteMouseMessage(float x, float y, int flag, int wheel,
+                                        int wheel_delta = 0) {
+  if (!ValidMouseFlag(flag) || !std::isfinite(x) || !std::isfinite(y)) return {};
+  if (wheel_delta < INT16_MIN || wheel_delta > INT16_MAX) return {};
+  RemoteAction action{};
+  action.type = mouse;
+  action.m = {std::clamp(x, 0.f, 1.f), std::clamp(y, 0.f, 1.f), wheel,
+              static_cast<MouseFlag>(flag)};
+  if (IsWheelFlag(action.m.flag)) action.m.wheel_delta = wheel_delta;
+  return action.to_json();
+}
 // A position-free pointer packet. (dx, dy) are host display pixels and only
 // travel with MouseFlag::move. Returns empty for values the host would reject.
-inline std::string RelativeMouseMessage(int flag, float dx, float dy, int wheel) {
-  if (flag < 0 || flag > static_cast<int>(MouseFlag::wheel_horizontal) ||
-      !std::isfinite(dx) || !std::isfinite(dy)) return {};
+inline std::string RelativeMouseMessage(int flag, float dx, float dy, int wheel,
+                                        int wheel_delta = 0) {
+  if (!ValidMouseFlag(flag) || !std::isfinite(dx) || !std::isfinite(dy)) return {};
+  if (wheel_delta < INT16_MIN || wheel_delta > INT16_MAX) return {};
   RemoteAction action{};
   action.type = mouse;
   action.m = {0.f, 0.f, wheel, static_cast<MouseFlag>(flag)};
@@ -39,8 +61,21 @@ inline std::string RelativeMouseMessage(int flag, float dx, float dy, int wheel)
   if (action.m.flag == MouseFlag::move) {
     action.m.dx = dx;
     action.m.dy = dy;
+  } else if (IsWheelFlag(action.m.flag)) {
+    action.m.wheel_delta = wheel_delta;
   }
   return action.to_json();
+}
+inline std::optional<nlohmann::json> CursorStateEventFromMouseMessage(
+    std::string_view payload) {
+  if (payload.empty() || payload.size() > 8192) return std::nullopt;
+  RemoteAction action{};
+  if (!action.from_json(std::string(payload)) || action.type != cursor_state) {
+    return std::nullopt;
+  }
+  return nlohmann::json{{"shape", static_cast<int>(action.cs.shape)},
+                        {"visible", action.cs.visible},
+                        {"render_mode", static_cast<int>(action.cs.render_mode)}};
 }
 inline std::string VideoSettingsMessage(int quality, int frame_rate, int preference,
                                         uint32_t request_id) {

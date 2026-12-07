@@ -597,4 +597,5 @@
     <string name="text_b2e1cac009eb9500" formatted="false">"已直通接管外接滑鼠與滾輪（用手指輕觸功能表列可暫時退出）"</string>
     <string name="text_6731270fe7088c08" formatted="false">"外設模式：已直通電腦（指標與滾輪繞過平板系統層）"</string>
     <string name="text_593b72a8bf44acf3" formatted="false">"外設模式：平板系統指標"</string>
+    <string name="text_92615a368a0948d0" formatted="false">"直通指標移動靈敏度"</string>
 </resources>

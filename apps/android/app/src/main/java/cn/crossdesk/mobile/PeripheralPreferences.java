@@ -5,6 +5,7 @@ import android.content.SharedPreferences;
 /** Persists peripheral tuning, auto-keyboard, and Windows auto-unlock preferences. */
 final class PeripheralPreferences {
     static final String WHEEL_SENSITIVITY = "wheelSensitivity";
+    static final String POINTER_SENSITIVITY = "pointerSensitivity";
     static final String NATURAL_SCROLL = "naturalScroll";
     static final String DIRECT_PHYSICAL_KEYBOARD = "directPhysicalKeyboard";
     static final String SIDE_SPECIFIC_MODIFIERS = "sideSpecificModifiers";
@@ -32,6 +33,14 @@ final class PeripheralPreferences {
 
     static void setWheelSensitivity(SharedPreferences prefs, float value) {
         if (prefs != null) prefs.edit().putFloat(WHEEL_SENSITIVITY, Math.max(0.25f, Math.min(3.0f, value))).apply();
+    }
+
+    static float pointerSensitivity(SharedPreferences prefs) {
+        return prefs == null ? 1.0f : Math.max(0.25f, Math.min(3.0f, prefs.getFloat(POINTER_SENSITIVITY, 1.0f)));
+    }
+
+    static void setPointerSensitivity(SharedPreferences prefs, float value) {
+        if (prefs != null) prefs.edit().putFloat(POINTER_SENSITIVITY, Math.max(0.25f, Math.min(3.0f, value))).apply();
     }
 
     static boolean naturalScroll(SharedPreferences prefs) {

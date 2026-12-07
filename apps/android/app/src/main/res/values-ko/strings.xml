@@ -597,4 +597,5 @@
     <string name="text_b2e1cac009eb9500" formatted="false">"외부 마우스와 휠이 PC로 직접 연결되었습니다(메뉴를 터치하면 해제됩니다)"</string>
     <string name="text_6731270fe7088c08" formatted="false">"주변기기 모드: PC 직접 전달(PointerCapture 활성)"</string>
     <string name="text_593b72a8bf44acf3" formatted="false">"주변기기 모드: 태블릿 OS 포인터"</string>
+    <string name="text_92615a368a0948d0" formatted="false">"캡처 포인터 이동 감도"</string>
 </resources>

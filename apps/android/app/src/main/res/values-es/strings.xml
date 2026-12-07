@@ -597,4 +597,5 @@
     <string name="text_b2e1cac009eb9500" formatted="false">"Ratón y rueda capturados directo al PC (toque el menú con el dedo para soltar)"</string>
     <string name="text_6731270fe7088c08" formatted="false">"Modo periférico: paso directo al PC (PointerCapture activo)"</string>
     <string name="text_593b72a8bf44acf3" formatted="false">"Modo periférico: puntero del sistema"</string>
+    <string name="text_92615a368a0948d0" formatted="false">"Velocidad del puntero capturado"</string>
 </resources>

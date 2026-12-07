@@ -597,4 +597,5 @@
     <string name="text_b2e1cac009eb9500" formatted="false">"External mouse &amp; wheel captured directly for PC (tap menu bar with finger to release)"</string>
     <string name="text_6731270fe7088c08" formatted="false">"Peripheral mode: Direct PC pass-through (PointerCapture active)"</string>
     <string name="text_593b72a8bf44acf3" formatted="false">"Peripheral mode: Tablet OS pointer"</string>
+    <string name="text_92615a368a0948d0" formatted="false">"Captured pointer speed"</string>
 </resources>

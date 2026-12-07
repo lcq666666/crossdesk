@@ -603,6 +603,7 @@ final class LocalizationKeys {
         IDS.put("已直通接管外接鼠标与滚轮（用手指轻触菜单栏可临时退出）", R.string.text_b2e1cac009eb9500);
         IDS.put("外设模式：已直通电脑（指针与滚轮绕过平板系统层）", R.string.text_6731270fe7088c08);
         IDS.put("外设模式：平板系统指针", R.string.text_593b72a8bf44acf3);
+        IDS.put("直通指针移动灵敏度", R.string.text_92615a368a0948d0);
     }
     private LocalizationKeys() {}
 }

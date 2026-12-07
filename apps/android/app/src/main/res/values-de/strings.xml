@@ -597,4 +597,5 @@
     <string name="text_b2e1cac009eb9500" formatted="false">"Externe Maus &amp; Rad direkt für PC erfasst (Menü antippen zum Freigeben)"</string>
     <string name="text_6731270fe7088c08" formatted="false">"Peripheriemodus: Direkt-Passthrough (PointerCapture aktiv)"</string>
     <string name="text_593b72a8bf44acf3" formatted="false">"Peripheriemodus: Tablet-Systemzeiger"</string>
+    <string name="text_92615a368a0948d0" formatted="false">"Erfasste Zeigergeschwindigkeit"</string>
 </resources>

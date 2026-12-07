@@ -725,6 +725,7 @@ public final class MainActivity extends Activity implements NativeSession.Listen
         video.setMouseBarFollowsPointer(sessionDefaults.getBoolean(MOUSE_BAR_FOLLOWS_POINTER, false));
         video.setFixedPicture(sessionDefaults.getBoolean(FIXED_PICTURE, true));
         video.setWheelSensitivity(PeripheralPreferences.wheelSensitivity(sessionDefaults));
+        video.setPointerSensitivity(PeripheralPreferences.pointerSensitivity(sessionDefaults));
         video.setNaturalScroll(PeripheralPreferences.naturalScroll(sessionDefaults));
         VirtualMousePreference virtualMousePreference = new VirtualMousePreference(sessionDefaults);
         // Video, cursor and touch input must share the area inside system bars
@@ -768,6 +769,11 @@ public final class MainActivity extends Activity implements NativeSession.Listen
             public void setWheelSensitivity(float value) {
                 PeripheralPreferences.setWheelSensitivity(sessionDefaults, value);
                 if (video != null) video.setWheelSensitivity(value);
+            }
+            public float pointerSensitivity() { return PeripheralPreferences.pointerSensitivity(sessionDefaults); }
+            public void setPointerSensitivity(float value) {
+                PeripheralPreferences.setPointerSensitivity(sessionDefaults, value);
+                if (video != null) video.setPointerSensitivity(value);
             }
             public boolean naturalScroll() { return PeripheralPreferences.naturalScroll(sessionDefaults); }
             public void setNaturalScroll(boolean enabled) {
@@ -973,6 +979,9 @@ public final class MainActivity extends Activity implements NativeSession.Listen
                 if (preferences.contains(PeripheralPreferences.WHEEL_SENSITIVITY)) {
                     edit.putFloat(PeripheralPreferences.WHEEL_SENSITIVITY, PeripheralPreferences.wheelSensitivity(preferences));
                 }
+                if (preferences.contains(PeripheralPreferences.POINTER_SENSITIVITY)) {
+                    edit.putFloat(PeripheralPreferences.POINTER_SENSITIVITY, PeripheralPreferences.pointerSensitivity(preferences));
+                }
                 for (String key : new String[]{"videoPreference", RemoteVideoSettings.DEFAULT_QUALITY,
                         RemoteVideoSettings.DEFAULT_FRAME_RATE, PeripheralPreferences.WINDOWS_UNLOCK_MODE}) {
                     if (preferences.contains(key)) edit.putInt(key, preferences.getInt(key, 0));
@@ -1020,6 +1029,18 @@ public final class MainActivity extends Activity implements NativeSession.Listen
         peripherals.addView(segments(new String[]{"0.5x", "1.0x", "1.5x", "2.0x"}, sensIndex, true,
                 idx -> PeripheralPreferences.setWheelSensitivity(defaults, sensValues[idx])));
         addModeSwitch(peripherals, L10n.tr("自然滚动（反转滚轮方向）"), defaults, PeripheralPreferences.NATURAL_SCROLL, false);
+        ui.gap(peripherals, 8);
+        peripherals.addView(text(L10n.tr("直通指针移动灵敏度"), 14, false));
+        ui.gap(peripherals, 5);
+        float ptrSens = PeripheralPreferences.pointerSensitivity(defaults);
+        int ptrIndex = 1;
+        float bestPtrDiff = Float.MAX_VALUE;
+        for (int i = 0; i < sensValues.length; i++) {
+            float d = Math.abs(ptrSens - sensValues[i]);
+            if (d < bestPtrDiff) { bestPtrDiff = d; ptrIndex = i; }
+        }
+        peripherals.addView(segments(new String[]{"0.5x", "1.0x", "1.5x", "2.0x"}, ptrIndex, true,
+                idx -> PeripheralPreferences.setPointerSensitivity(defaults, sensValues[idx])));
         addModeSwitch(peripherals, L10n.tr("独占捕获外接鼠标（直通 PC）"), defaults, PeripheralPreferences.CAPTURE_HARDWARE_MOUSE, true);
         addModeSwitch(peripherals, L10n.tr("外接物理键盘直通模式"), defaults, PeripheralPreferences.DIRECT_PHYSICAL_KEYBOARD, true);
         addModeSwitch(peripherals, L10n.tr("区分左右 Ctrl / Alt / Shift / Win"), defaults, PeripheralPreferences.SIDE_SPECIFIC_MODIFIERS, true);

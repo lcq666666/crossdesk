@@ -87,6 +87,7 @@ public class WindowsUnlockAndTrafficTest {
         assertEquals(PeripheralPreferences.UNLOCK_MODE_PIN, PeripheralPreferences.windowsUnlockMode(null));
         assertTrue(PeripheralPreferences.autoUnlockWindows(null));
         assertEquals(1.0f, PeripheralPreferences.wheelSensitivity(null), 0.001f);
+        assertEquals(1.0f, PeripheralPreferences.pointerSensitivity(null), 0.001f);
         assertFalse(PeripheralPreferences.naturalScroll(null));
         assertTrue(PeripheralPreferences.directPhysicalKeyboard(null));
         assertTrue(PeripheralPreferences.sideSpecificModifiers(null));

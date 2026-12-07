@@ -597,4 +597,5 @@
     <string name="text_b2e1cac009eb9500" formatted="false">"外付けマウスとホイールを PC に直通接続しました（メニューをタッチすると解除できます）"</string>
     <string name="text_6731270fe7088c08" formatted="false">"周辺機器モード：PC 直通（PointerCapture 有効）"</string>
     <string name="text_593b72a8bf44acf3" formatted="false">"周辺機器モード：タブレット OS ポインター"</string>
+    <string name="text_92615a368a0948d0" formatted="false">"直通ポインター移動感度"</string>
 </resources>

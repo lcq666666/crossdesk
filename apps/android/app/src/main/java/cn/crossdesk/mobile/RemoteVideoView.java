@@ -57,9 +57,12 @@ final class RemoteVideoView extends FrameLayout implements SurfaceHolder.Callbac
     java.util.function.Consumer<Boolean> pointerCaptureChanged;
     Runnable hardwarePointerSeenListener;
     private VirtualMouseBar virtualMouse;
-    private boolean pointerCaptured, hardwarePointerSeen, capturedPadActive;
+    private boolean pointerCaptured, hardwarePointerSeen, capturedPadActive, capturedMovePrimed;
     private int capturedButtons, capturedButtonsMissing;
+    private int capturedRelDevice = NO_MOUSE, capturedPadDevice = NO_MOUSE;
+    private long lastCapturedPadTimeMs;
     private float lastCapturedPadX, lastCapturedPadY;
+    private float pointerSensitivity = 1.0f;
     private boolean mouseBarFollowsPointer;
     private boolean nativeTouchMovedPointer;
     private float virtualX = Float.NaN, virtualY, barMaxX, barMaxY;
@@ -249,6 +252,9 @@ final class RemoteVideoView extends FrameLayout implements SurfaceHolder.Callbac
         Rect bounds=new Rect();video.getGlobalVisibleRect(bounds);return bounds;
     }
     void setWheelSensitivity(float sensitivity) { wheelAccumulator.setSensitivity(sensitivity); }
+    void setPointerSensitivity(float sensitivity) {
+        if (Float.isFinite(sensitivity)) pointerSensitivity = Math.max(0.25f, Math.min(3.0f, sensitivity));
+    }
     void setNaturalScroll(boolean enabled) { wheelAccumulator.setNaturalScroll(enabled); }
     void releaseMouse() {
         cancelPen();
@@ -618,7 +624,9 @@ final class RemoteVideoView extends FrameLayout implements SurfaceHolder.Callbac
     boolean hasSeenHardwarePointer() { return hardwarePointerSeen; }
 
     void onHostCursorState(boolean positionUpdate, float hx, float hy) {
-        if (!pointerCaptured || !positionUpdate || !Float.isFinite(hx) || !Float.isFinite(hy)) return;
+        // Sync captured arrow only before the user starts driving it; never rubber-band mid-stroke.
+        if (!pointerCaptured || capturedMovePrimed || !positionUpdate
+                || !Float.isFinite(hx) || !Float.isFinite(hy)) return;
         x = Math.max(0f, Math.min(1f, hx));
         y = Math.max(0f, Math.min(1f, hy));
         cursor.invalidate();
@@ -685,13 +693,75 @@ final class RemoteVideoView extends FrameLayout implements SurfaceHolder.Callbac
         return (buttons | missing) & (MotionEvent.BUTTON_PRIMARY | MotionEvent.BUTTON_SECONDARY | MotionEvent.BUTTON_TERTIARY);
     }
 
+    private float[] extractCapturedDelta(MotionEvent event) {
+        int device = event.getDeviceId();
+        boolean relSource = event.isFromSource(InputDevice.SOURCE_MOUSE_RELATIVE);
+        float dx = 0f, dy = 0f;
+        if (relSource) {
+            capturedPadActive = false;
+            for (int i = 0; i < event.getHistorySize(); i++) {
+                dx += event.getHistoricalX(0, i);
+                dy += event.getHistoricalY(0, i);
+            }
+            dx += event.getX();
+            dy += event.getY();
+            if (!Float.isFinite(dx) || !Float.isFinite(dy)) return new float[]{0f, 0f};
+            if (!capturedMovePrimed || capturedRelDevice != device) {
+                capturedMovePrimed = true;
+                capturedRelDevice = device;
+                if (Math.hypot(dx, dy) > 250f) return new float[]{0f, 0f};
+            }
+        } else {
+            if (event.getPointerCount() > 1) {
+                capturedPadActive = false;
+                return new float[]{0f, 0f};
+            }
+            float rx = event.getAxisValue(MotionEvent.AXIS_RELATIVE_X);
+            float ry = event.getAxisValue(MotionEvent.AXIS_RELATIVE_Y);
+            for (int i = 0; i < event.getHistorySize(); i++) {
+                rx += event.getHistoricalAxisValue(MotionEvent.AXIS_RELATIVE_X, i);
+                ry += event.getHistoricalAxisValue(MotionEvent.AXIS_RELATIVE_Y, i);
+            }
+            if (rx != 0f || ry != 0f) {
+                dx = rx;
+                dy = ry;
+                capturedMovePrimed = true;
+            } else {
+                float px = event.getX(), py = event.getY();
+                long now = event.getEventTime();
+                if (!capturedPadActive || capturedPadDevice != device || now - lastCapturedPadTimeMs > 120L) {
+                    capturedPadActive = true;
+                    capturedPadDevice = device;
+                    lastCapturedPadTimeMs = now;
+                    lastCapturedPadX = px;
+                    lastCapturedPadY = py;
+                    return new float[]{0f, 0f};
+                }
+                dx = px - lastCapturedPadX;
+                dy = py - lastCapturedPadY;
+                lastCapturedPadX = px;
+                lastCapturedPadY = py;
+                lastCapturedPadTimeMs = now;
+                if (!Float.isFinite(dx) || !Float.isFinite(dy) || Math.hypot(dx, dy) > 300f) {
+                    return new float[]{0f, 0f};
+                }
+                capturedMovePrimed = true;
+            }
+        }
+        return new float[]{Math.max(-350f, Math.min(350f, dx)), Math.max(-350f, Math.min(350f, dy))};
+    }
+
     @Override public void onPointerCaptureChange(boolean hasCapture) {
         super.onPointerCaptureChange(hasCapture);
         if (pointerCaptured == hasCapture) return;
         pointerCaptured = hasCapture;
         capturedPadActive = false;
+        capturedMovePrimed = false;
+        capturedRelDevice = NO_MOUSE;
+        capturedPadDevice = NO_MOUSE;
         if (!hasCapture) {
             clearCapturedButtons();
+            mouseInput.hardwareButtons(0);
         } else {
             clearHardwarePress();
             mouseInput.hardwareButtons(0);
@@ -724,39 +794,33 @@ final class RemoteVideoView extends FrameLayout implements SurfaceHolder.Callbac
         if (Build.VERSION.SDK_INT >= 34 && absolutePad && handleTouchpadSwipe(event)) return true;
         if (action == MotionEvent.ACTION_CANCEL) {
             capturedPadActive = false;
+            capturedMovePrimed = false;
             clearCapturedButtons();
+            mouseInput.hardwareButtons(0);
             return true;
         }
         if (action == MotionEvent.ACTION_MOVE) {
-            float dx = 0f, dy = 0f;
-            if (absolutePad) {
-                float px = event.getX(), py = event.getY();
-                if (capturedPadActive) {
-                    dx = px - lastCapturedPadX;
-                    dy = py - lastCapturedPadY;
+            float[] delta = extractCapturedDelta(event);
+            float dx = delta[0], dy = delta[1];
+            if (dx != 0f || dy != 0f) {
+                float w = Math.max(1f, viewport.width() > 0 ? viewport.width() : getWidth());
+                float h = Math.max(1f, viewport.height() > 0 ? viewport.height() : getHeight());
+                float nextX = Math.max(0f, Math.min(1f, x + (dx * pointerSensitivity) / w));
+                float nextY = Math.max(0f, Math.min(1f, y + (dy * pointerSensitivity) / h));
+                if (nextX != x || nextY != y) {
+                    x = nextX;
+                    y = nextY;
+                    mouseInput.move(nextX, nextY);
+                    cursor.invalidate();
                 }
-                lastCapturedPadX = px;
-                lastCapturedPadY = py;
-                capturedPadActive = true;
-            } else {
-                for (int i = 0; i < event.getHistorySize(); i++) {
-                    dx += event.getHistoricalX(0, i);
-                    dy += event.getHistoricalY(0, i);
-                }
-                dx += event.getX();
-                dy += event.getY();
-            }
-            if (Float.isFinite(dx) && Float.isFinite(dy) && (dx != 0f || dy != 0f)) {
-                if (session.supportsRelativeMouse()) session.pointerRelative(0, dx, dy);
-                x = Math.max(0f, Math.min(1f, x + dx / Math.max(1f, frameWidth)));
-                y = Math.max(0f, Math.min(1f, y + dy / Math.max(1f, frameHeight)));
-                cursor.invalidate();
             }
             return true;
         }
-        if (action == MotionEvent.ACTION_DOWN && absolutePad) {
+        if (action == MotionEvent.ACTION_DOWN && !event.isFromSource(InputDevice.SOURCE_MOUSE_RELATIVE)) {
             lastCapturedPadX = event.getX();
             lastCapturedPadY = event.getY();
+            capturedPadDevice = device;
+            lastCapturedPadTimeMs = event.getEventTime();
             capturedPadActive = true;
         }
         if (action == MotionEvent.ACTION_BUTTON_PRESS || action == MotionEvent.ACTION_BUTTON_RELEASE
@@ -770,7 +834,9 @@ final class RemoteVideoView extends FrameLayout implements SurfaceHolder.Callbac
                 capturedButtonsMissing = 0;
                 capturedPadActive = false;
             }
-            updateCapturedButtons(buttons);
+            if (buttons != 0 || event.getActionMasked() != MotionEvent.ACTION_DOWN) {
+                mouseInput.hardwareButtons(buttons);
+            }
             return true;
         }
         return true;

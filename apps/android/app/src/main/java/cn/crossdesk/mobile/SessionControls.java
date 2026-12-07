@@ -37,6 +37,8 @@ final class SessionControls extends FrameLayout {
         default void runSystemShortcut(String actionId) { }
         default float wheelSensitivity() { return 1.0f; }
         default void setWheelSensitivity(float value) { }
+        default float pointerSensitivity() { return 1.0f; }
+        default void setPointerSensitivity(float value) { }
         default boolean naturalScroll() { return false; }
         default void setNaturalScroll(boolean enabled) { }
         default boolean captureHardwareMouse() { return true; }
@@ -912,6 +914,23 @@ final class SessionControls extends FrameLayout {
         addDarkSwitchRow(mouseCard, L10n.tr("独占捕获外接鼠标（直通 PC）"),
                 L10n.tr("屏蔽平板系统指针与无障碍滚轮拦截，鼠标移动与滚轮直接透传给电脑"),
                 actions.captureHardwareMouse(), actions::setCaptureHardwareMouse);
+        ui.gap(mouseCard, 10);
+        TextView ptrTitle = ui.text(L10n.tr("直通指针移动灵敏度"), 13, false);
+        ptrTitle.setTextColor(DARK_MUTED);
+        mouseCard.addView(ptrTitle);
+        ui.gap(mouseCard, 6);
+        float currentPtr = actions.pointerSensitivity();
+        int ptrIdx = 1;
+        float bestPtrDiff = Float.MAX_VALUE;
+        for (int i = 0; i < scales.length; i++) {
+            float diff = Math.abs(scales[i] - currentPtr);
+            if (diff < bestPtrDiff) { bestPtrDiff = diff; ptrIdx = i; }
+        }
+        SegmentedControl ptrPicker = new SegmentedControl(ui,
+                new String[]{"0.5×", "1.0×", "1.5×", "2.0×"}, ptrIdx, true,
+                idx -> actions.setPointerSensitivity(scales[idx])).darkStyle(ui);
+        ptrPicker.enableSliding();
+        mouseCard.addView(ptrPicker);
 
         ui.gap(body, 10);
         LinearLayout kbCard = darkCard(body);

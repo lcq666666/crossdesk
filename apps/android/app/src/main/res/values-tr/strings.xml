@@ -597,4 +597,5 @@
     <string name="text_b2e1cac009eb9500" formatted="false">"Harici fare ve tekerlek doğrudan PC\'ye bağlandı (bırakmak için menüye dokunun)"</string>
     <string name="text_6731270fe7088c08" formatted="false">"Çevre birimi modu: Doğrudan PC geçişi (PointerCapture etkin)"</string>
     <string name="text_593b72a8bf44acf3" formatted="false">"Çevre birimi modu: Tablet sistem imleci"</string>
+    <string name="text_92615a368a0948d0" formatted="false">"Yakalanan imleç hızı"</string>
 </resources>

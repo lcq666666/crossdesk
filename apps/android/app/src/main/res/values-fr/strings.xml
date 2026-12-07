@@ -597,4 +597,5 @@
     <string name="text_b2e1cac009eb9500" formatted="false">"Souris et molette capturées pour le PC (touchez le menu au doigt pour libérer)"</string>
     <string name="text_6731270fe7088c08" formatted="false">"Mode périphérique : accès direct au PC (PointerCapture actif)"</string>
     <string name="text_593b72a8bf44acf3" formatted="false">"Mode périphérique : pointeur système de la tablette"</string>
+    <string name="text_92615a368a0948d0" formatted="false">"Vitesse du pointeur capturé"</string>
 </resources>

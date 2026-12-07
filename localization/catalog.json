@@ -18437,6 +18437,20 @@
       "pt-BR": "Modo periférico: ponteiro do sistema",
       "tr": "Çevre birimi modu: Tablet sistem imleci",
       "he": "מצב ציוד היקפי: סמן מערכת הטאבלט"
+    },
+    "直通指针移动灵敏度": {
+      "zh-Hans": "直通指针移动灵敏度",
+      "en": "Captured pointer speed",
+      "ru": "Скорость захваченного курсора",
+      "zh-Hant": "直通指標移動靈敏度",
+      "ja": "直通ポインター移動感度",
+      "ko": "캡처 포인터 이동 감도",
+      "de": "Erfasste Zeigergeschwindigkeit",
+      "fr": "Vitesse du pointeur capturé",
+      "es": "Velocidad del puntero capturado",
+      "pt-BR": "Velocidade do ponteiro capturado",
+      "tr": "Yakalanan imleç hızı",
+      "he": "מהירות סמן לכוד"
     }
   },
   "desktop": {
@@ -20368,7 +20382,8 @@
       "屏蔽平板系统指针与无障碍滚轮拦截，鼠标移动与滚轮直接透传给电脑",
       "已直通接管外接鼠标与滚轮（用手指轻触菜单栏可临时退出）",
       "外设模式：已直通电脑（指针与滚轮绕过平板系统层）",
-      "外设模式：平板系统指针"
+      "外设模式：平板系统指针",
+      "直通指针移动灵敏度"
     ],
     "ios": [
       "%1$@ 传输失败",

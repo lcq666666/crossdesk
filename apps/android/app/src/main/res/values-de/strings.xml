@@ -446,4 +446,113 @@
     <string name="text_fe51a8c86091b1e6" formatted="false">"HTTP-Proxy"</string>
     <string name="text_77ce4903b926b0cc" formatted="false">"Für eine direkte Verbindung leer lassen."</string>
     <string name="text_d6c060d1b567d3bd" formatted="false">"Ungültige Proxy-Adresse. Geben Sie einen HTTP-Proxy wie proxy.example:8080 ein."</string>
+    <string name="text_fe04199042d5360d" formatted="false">"Windows-Anmeldekennwort"</string>
+    <string name="text_cd910bbc06d07621" formatted="false">"Falsches Windows-Anmeldekennwort"</string>
+    <string name="text_d6a225f90ebe1c1f" formatted="false">"Falsches Windows-Kennwort, bitte erneut eingeben"</string>
+    <string name="text_de750733ac93576a" formatted="false">"Windows-Sperrbildschirm automatisch entsperren"</string>
+    <string name="text_475675417c8f1d30" formatted="false">"Task-Manager (Strg+Umschalt+Esc)"</string>
+    <string name="text_aca0a9c425a74c70" formatted="false">"Sitzungs- &amp; Peripherie-Einstellungen"</string>
+    <string name="text_6ecae390dd1aba06" formatted="false">"Ansicht an Bildschirmrändern fixieren"</string>
+    <string name="text_95d87a2f05a7e3e4" formatted="false">"Fenster wechseln (Alt+Tab)"</string>
+    <string name="text_f96c57ac074bfd71" formatted="false">"Entfernten Bildschirm wechseln"</string>
+    <string name="text_10eba04e7163353e" formatted="false">"Verschlüsselt für automatisches Entsperren speichern"</string>
+    <string name="text_00c8569fae697677" formatted="false">"Linke/Rechte Ctrl-/Alt-/Shift-/Win-Taste unterscheiden"</string>
+    <string name="text_e91ce2357c82f3a0" formatted="false">"Links/Rechts-Sondertasten (Shift/Ctrl/Alt/Win)"</string>
+    <string name="text_458b6d8fcc39d175" formatted="false">"Entsperranfrage fehlgeschlagen, erneut versuchen"</string>
+    <string name="text_b021ee6302b6f61c" formatted="false">"Meine Geräte"</string>
+    <string name="text_f9314ff3beeab8a9" formatted="false">"Name und Befehl dürfen nicht leer sein"</string>
+    <string name="text_2601e4cd538301c4" formatted="false">"Startbefehl (z. B. code oder cmd)"</string>
+    <string name="text_6c01a96ea61d7b81" formatted="false">"Tastenbelegung aktivieren"</string>
+    <string name="text_b9ed5fb6df3391a0" formatted="false">"Online {0}"</string>
+    <string name="text_caa01d776dcea0c7" formatted="false">"Direkte Durchleitung physischer Tastatur"</string>
+    <string name="text_d987076d01d90579" formatted="false">"Physische Tastatur direkt durchleiten"</string>
+    <string name="text_3c7f64a8995a0a4e" formatted="false">"Mausrad-Empfindlichkeit"</string>
+    <string name="text_949926cfe6197f3c" formatted="false">"Peripherie"</string>
+    <string name="text_44096f7d0552d9f7" formatted="false">"Peripherie &amp; Eingabe"</string>
+    <string name="text_6692fe717b1706fd" formatted="false">"Live-Peripheriediagnose"</string>
+    <string name="text_3e4f57cef26afaa0" formatted="false">"Mausrad-Empfindlichkeit"</string>
+    <string name="text_afb63a620bdcff15" formatted="false">"Sicherheit"</string>
+    <string name="text_a17305b75c69bff9" formatted="false">"Kennwort wird bei nächster Windows-Sperre abgefragt"</string>
+    <string name="text_c12f385dbcc8ac3c" formatted="false">"Bild-in-Bild"</string>
+    <string name="text_906fec90ace905e6" formatted="false">"Touchscreen"</string>
+    <string name="text_eea954b92548c541" formatted="false">"Seitenleiste einblenden"</string>
+    <string name="text_3c0d93f66b28da96" formatted="false">"Alle Fenster"</string>
+    <string name="text_da83602291d742a2" formatted="false">"Alle Fenster anzeigen (Win+Tab)"</string>
+    <string name="text_caff9a237dd76f36" formatted="false">"Geräte-ID kopiert"</string>
+    <string name="text_85af86718254089b" formatted="false">"Nur-Ansehen-Modus aktiv"</string>
+    <string name="text_fd36e8a7b42d8513" formatted="false">"Tablet-Multitouch-Modus"</string>
+    <string name="text_91b3c1b567f6feae" formatted="false">"Nur-Ansehen-Modus aktiv. Oben antippen zum Steuern"</string>
+    <string name="text_479947bd2aabf3e1" formatted="false">"Schnellstart"</string>
+    <string name="text_0542b7f63404edef" formatted="false">"Geräte"</string>
+    <string name="text_b89a0e4584f27ab5" formatted="false">"Terminal öffnen"</string>
+    <string name="text_563494b8f5b07b53" formatted="false">"Terminal öffnen (PowerShell)"</string>
+    <string name="text_79e69f2d520e97e7" formatted="false">"Nach Gruppe filtern"</string>
+    <string name="text_ed31fbb483ee1b0a" formatted="false">"Steuerung"</string>
+    <string name="text_28951bf376f8ea3c" formatted="false">"Multi-Touch-Eingabe für Touch-Apps und Spiele empfohlen"</string>
+    <string name="text_ce1d67c2703c6d43" formatted="false">"Seitenleiste einklappen"</string>
+    <string name="text_f3c32e652f6592d1" formatted="false">"Dateiübertragung"</string>
+    <string name="text_313caa84bb64cbfe" formatted="false">"Datei-Explorer"</string>
+    <string name="text_e9c920892346b435" formatted="false">"Datei-Explorer (Win+E)"</string>
+    <string name="text_3cc493bc5b3b9b51" formatted="false">"Neu"</string>
+    <string name="text_5809b1531fd7298a" formatted="false">"Drehen"</string>
+    <string name="text_2cf33e17e3eced83" formatted="false">"Anzeigename (z. B. VS Code)"</string>
+    <string name="text_7765f27de80a8f21" formatted="false">"Desktop anzeigen (Win+D)"</string>
+    <string name="text_3363c1e38679a323" formatted="false">"Noch keine gespeicherten Geräte"</string>
+    <string name="text_2e412e23e7fdbd2d" formatted="false">"Serverstatus"</string>
+    <string name="text_f9668f59abb58334" formatted="false">"Datenverbrauch der Sitzung"</string>
+    <string name="text_bbdfdc529ff7ec0b" formatted="false">"Windows-Sperrbildschirm erkannt, entsperre…"</string>
+    <string name="text_5ca85b8d1bb4a49b" formatted="false">"Textcursor erkannt · Hardware-Tastatur bereit"</string>
+    <string name="text_e5e56ab14c8e93d1" formatted="false">"Bei Textcursor automatisch Tastatur öffnen oder Hardware aktivieren"</string>
+    <string name="text_bc196d42c8798331" formatted="false">"Tastatur bei Textcursor automatisch öffnen"</string>
+    <string name="text_ce9a76b1db7f5fb6" formatted="false">"Kennwort wird überprüft…"</string>
+    <string name="text_41dd056c292a4af4" formatted="false">"App hinzufügen"</string>
+    <string name="text_f333ab750b5fe04b" formatted="false">"Schnellstart-App hinzufügen"</string>
+    <string name="text_16cc1b253c919b27" formatted="false">"Gespeichertes Entsperrkennwort löschen"</string>
+    <string name="text_3721ebb8771a228f" formatted="false">"Tastatur beim Tippen auf Eingabefelder öffnen"</string>
+    <string name="text_de873a30086f43eb" formatted="false">"Offline {0}"</string>
+    <string name="text_523f5860b6a76a50" formatted="false">"Diese Schnellstart-Verknüpfung entfernen?"</string>
+    <string name="text_290e6d356826d064" formatted="false">"Warte auf Peripherie-Eingabe…"</string>
+    <string name="text_0796c123249cf169" formatted="false">"System-Kurzbefehle"</string>
+    <string name="text_e2a76ef1f12e147f" formatted="false">"Terminal"</string>
+    <string name="text_6d31bf3a5a347a04" formatted="false">"Umgeht mobile Eingabemethoden für direkte Tastendrücke"</string>
+    <string name="text_2d985bc20752bfb0" formatted="false">"Automatisches Entsperren fehlgeschlagen, bitte Kennwort eingeben"</string>
+    <string name="text_a25b2ab7df66a818" formatted="false">"Benutzerdefinierter Befehl (Win+R)…"</string>
+    <string name="text_6def7d507d3e682d" formatted="false">"Benutzerdefinierter Schnellstart"</string>
+    <string name="text_cc1f51209af68d0b" formatted="false">"Natürliches Scrollen (umkehren)"</string>
+    <string name="text_e4d66087a959211e" formatted="false">"Nur ansehen"</string>
+    <string name="text_b5c543307f0f156a" formatted="false">"Entferntes Windows entsperren"</string>
+    <string name="text_b331f2b5a8abe133" formatted="false">"Editor"</string>
+    <string name="text_89850d8b5b7292c0" formatted="false">"Keine Geräte in dieser Gruppe"</string>
+    <string name="text_192cc83eeebcd9e9" formatted="false">"Gerätespezifische Einstellungen"</string>
+    <string name="text_31af81d5b1c531be" formatted="false">"Netzwerkdetails"</string>
+    <string name="text_66bb62ebb9b9da52" formatted="false">"Bitte Anmeldekennwort eingeben"</string>
+    <string name="text_7356a7649465fbe9" formatted="false">"9-stellige ID oder IP:Port / Domain eingeben"</string>
+    <string name="text_bb90e5c49595acde" formatted="false">"Verbundene Geräte werden hier für direkten Desktop-, Datei- und Terminalzugriff gespeichert."</string>
+    <string name="text_56e8c17fe74cdf6f" formatted="false">"Mit ID oder IP verbinden"</string>
+    <string name="text_12072d47dd8c1938" formatted="false">"Zum Desktop ›"</string>
+    <string name="text_2a7589810d57b9b7" formatted="false">"Entfernten Desktop öffnen"</string>
+    <string name="text_ae55da21388df109" formatted="false">"Entferntes Windows entsperrt"</string>
+    <string name="text_7867fffad32c880a" formatted="false">"Fernhilfe"</string>
+    <string name="text_9df63a8e115af503" formatted="false">"Der Windows-PC ist gesperrt. Geben Sie das Anmeldekennwort ein (optional zum automatischen Entsperren speichern)."</string>
+    <string name="text_8ebdb7792cc98ea2" formatted="false">"Gesperrte Windows-PCs automatisch mit verschlüsselten Anmeldedaten entsperren"</string>
+    <string name="text_a32f6a0e909acd3f" formatted="false">"Mit Gerät verbinden"</string>
+    <string name="text_5a767b28ce1b0564" formatted="false">"Trennen"</string>
+    <string name="text_d22cf9cff5ca8676" formatted="false">"PC sperren (Win+L)"</string>
+    <string name="text_acb32fcd5567e4bf" formatted="false">"Maus, Tastatur, Entsperren &amp; Server"</string>
+    <string name="text_a34dc213ad56b0db" formatted="false">"Mauszeiger"</string>
+    <string name="text_38844b135cf70dfc" formatted="false">"Mehr"</string>
+    <string name="text_7a8a11ead50742a2" formatted="false">"Hinzufügen"</string>
+    <string name="text_70fba17fffb72f1a" formatted="false">"Entsperren"</string>
+    <string name="text_ef14d9d0f1f8a9e0" formatted="false">"Gespeichertes Passwort löschen"</string>
+    <string name="text_c747780550b2278b" formatted="false">"Entsperrpasswort jetzt eingeben"</string>
+    <string name="text_66399f35cd72cb06" formatted="false">"Sperrbildschirm-Passwort festlegen"</string>
+    <string name="text_9a5caa438c35ce53" formatted="false">"Gespeichertes Windows-Entsperrpasswort für dieses Gerät gelöscht"</string>
+    <string name="text_4aec844c571bffcf" formatted="false">"Entsperrpasswort verschlüsselt gespeichert"</string>
+    <string name="text_55b5f8a29b051e91" formatted="false">"Windows-Sperrbildschirm erkannt. Unten tippen, um das Passwort jetzt einzugeben."</string>
+    <string name="text_5537587191bf5a2a" formatted="false">"Passwort vorgemerkt; dem Host-PC fehlt noch die Windows-Entsperrkomponente (aktualisierte Desktop-Version erforderlich)."</string>
+    <string name="text_c6cb47b105f1300b" formatted="false">"Dem Host-PC fehlt die Windows-Entsperrkomponente (aktualisierte Desktop-Version erforderlich). Passwort kann vorab gespeichert werden."</string>
+    <string name="text_b0af04d9944d813e" formatted="false">"Entsperrpasswort gespeichert (wird beim Verbinden mit gesperrtem Windows automatisch ausgelöst)."</string>
+    <string name="text_1a8e3d40176e3026" formatted="false">"Noch kein Entsperrpasswort gespeichert. Unten vorab festlegen oder bei Sperrbildschirm eingeben."</string>
+    <string name="text_49122543847efb89" formatted="false">"Das Anmeldepasswort dieses Windows-Hosts verschlüsselt im Geräteschlüsselspeicher sichern."</string>
+    <string name="text_71a07da3d58e30d7" formatted="false">"Hinweis: Der Anmeldeinformationsanbieter ist auf diesem PC noch nicht aktiv; installiere den aktualisierten Desktop-Build."</string>
 </resources>

@@ -11,6 +11,8 @@ import android.widget.*;
 final class MobileUi {
     static final int BACKGROUND=0xFFF2F2F7, INK=0xFF1C1C1E, SECONDARY=0xFF737378,
             LINE=0xFFE2E2E7, BLUE=0xFF2E7ADB, RED=0xFFFF3B30, GREEN=0xFF248A3D;
+    static final int DARK_DOCK=0xDC1C1F26, DARK_DRAWER=0xF2242730, DARK_CARD=0xFF343844,
+            DARK_WELL=0xFF22252D, DARK_LINE=0xFF454A59, DARK_MUTED=0xFFA4AAB8;
     // Match the iOS 26 Form sections and segmented Picker dimensions.
     static final int SETTINGS_CARD_RADIUS=26, SEGMENT_HEIGHT=32, SEGMENT_INSET=2;
     final Context context;
@@ -171,6 +173,69 @@ final class MobileUi {
                     hiddenEye.cubicTo(7,20,13,21,18,17);
                     hiddenEye.moveTo(10,10);hiddenEye.cubicTo(8,13,11,16,14,14);
                     c.drawPath(hiddenEye,paint);path(c,3,3,21,21);break;
+                case "desktop":
+                    c.drawRoundRect(2,4,22,18,2,2,paint);
+                    c.drawLine(2,14,22,14,paint);
+                    path(c,9,21,15,21);
+                    break;
+                case "windows_overview":
+                    c.drawRoundRect(3,3,10,10,1.5f,1.5f,paint);
+                    c.drawRoundRect(14,3,21,10,1.5f,1.5f,paint);
+                    c.drawRoundRect(3,14,10,21,1.5f,1.5f,paint);
+                    c.drawRoundRect(14,14,21,21,1.5f,1.5f,paint);
+                    break;
+                case "power":
+                    c.drawArc(5,5,19,19,-55,290,false,paint);
+                    c.drawLine(12,3,12,11,paint);
+                    break;
+                case "pip":
+                    c.drawRoundRect(2,4,22,20,2,2,paint);
+                    c.drawRoundRect(11,11,20,18,1.5f,1.5f,paint);
+                    break;
+                case "terminal":
+                    c.drawRoundRect(2,4,22,20,2,2,paint);
+                    path(c,6,9,10,12,6,15);
+                    c.drawLine(12,15,17,15,paint);
+                    break;
+                case "usb":
+                    c.drawLine(12,3,12,19,paint);
+                    path(c,9,6,12,3,15,6);
+                    path(c,12,14,7,11,7,8);
+                    path(c,12,16,17,13,17,10);
+                    c.drawCircle(12,20,1.8f,paint);
+                    break;
+                case "grid":
+                    c.drawCircle(7,7,2.2f,paint);c.drawCircle(17,7,2.2f,paint);
+                    c.drawCircle(7,17,2.2f,paint);c.drawCircle(17,17,2.2f,paint);
+                    break;
+                case "shield":
+                    path(c,12,3,4,6,4,12,12,21,20,12,20,6,12,3);
+                    break;
+                case "shortcuts":
+                    c.drawRoundRect(3,3,10,10,1.5f,1.5f,paint);
+                    c.drawRoundRect(14,3,21,10,1.5f,1.5f,paint);
+                    c.drawRoundRect(3,14,10,21,1.5f,1.5f,paint);
+                    path(c,14,17.5f,21,17.5f);path(c,17.5f,14,17.5f,21);
+                    break;
+                case "plus":
+                    c.drawLine(12,5,12,19,paint);c.drawLine(5,12,19,12,paint);
+                    break;
+                case "chevron_right":
+                    path(c,9,5,16,12,9,19);
+                    break;
+                case "devices":
+                    c.drawRoundRect(2,4,16,15,2,2,paint);
+                    path(c,6,18,12,18);
+                    c.drawRoundRect(15,9,22,20,1.5f,1.5f,paint);
+                    break;
+                case "assist":
+                    c.drawRoundRect(3,4,13,13,2,2,paint);
+                    c.drawRoundRect(11,11,21,20,2,2,paint);
+                    break;
+                case "user":
+                    c.drawCircle(12,8,3.8f,paint);
+                    c.drawArc(5,14,19,23,180,180,false,paint);
+                    break;
                 default:c.drawCircle(12,12,9,paint);path(c,12,10,12,17);c.drawPoint(12,6,paint);
             }c.restore();
         }

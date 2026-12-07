@@ -446,4 +446,113 @@
     <string name="text_fe51a8c86091b1e6" formatted="false">"HTTP プロキシ"</string>
     <string name="text_77ce4903b926b0cc" formatted="false">"空欄にすると直接接続します。"</string>
     <string name="text_d6c060d1b567d3bd" formatted="false">"プロキシのアドレスが無効です。proxy.example:8080 のように HTTP プロキシを入力してください。"</string>
+    <string name="text_fe04199042d5360d" formatted="false">"Windows ログイン パスワード"</string>
+    <string name="text_cd910bbc06d07621" formatted="false">"Windows のパスワードが正しくありません"</string>
+    <string name="text_d6a225f90ebe1c1f" formatted="false">"Windows のパスワードが間違っています。再入力してください"</string>
+    <string name="text_de750733ac93576a" formatted="false">"Windows ロック画面を自動解除"</string>
+    <string name="text_475675417c8f1d30" formatted="false">"タスク マネージャー (Ctrl+Shift+Esc)"</string>
+    <string name="text_aca0a9c425a74c70" formatted="false">"セッションと周辺機器の設定"</string>
+    <string name="text_6ecae390dd1aba06" formatted="false">"端で画面を自動移動しない"</string>
+    <string name="text_95d87a2f05a7e3e4" formatted="false">"ウィンドウ切り替え (Alt+Tab)"</string>
+    <string name="text_f96c57ac074bfd71" formatted="false">"リモート ディスプレイを切り替え"</string>
+    <string name="text_10eba04e7163353e" formatted="false">"パスワードを暗号化して保存し、次回自動ロック解除する"</string>
+    <string name="text_00c8569fae697677" formatted="false">"左右の Ctrl / Alt / Shift / Win を区別"</string>
+    <string name="text_e91ce2357c82f3a0" formatted="false">"左右修飾キーを区別 (Shift/Ctrl/Alt/Win)"</string>
+    <string name="text_458b6d8fcc39d175" formatted="false">"ロック解除リクエストの送信に失敗しました。再試行してください"</string>
+    <string name="text_b021ee6302b6f61c" formatted="false">"管理対象デバイス"</string>
+    <string name="text_f9314ff3beeab8a9" formatted="false">"名前とコマンドを入力してください"</string>
+    <string name="text_2601e4cd538301c4" formatted="false">"実行コマンド (例: code または cmd)"</string>
+    <string name="text_6c01a96ea61d7b81" formatted="false">"キーマッピングを有効にする"</string>
+    <string name="text_b9ed5fb6df3391a0" formatted="false">"オンライン {0}"</string>
+    <string name="text_caa01d776dcea0c7" formatted="false">"物理キーボードのダイレクトパススルー"</string>
+    <string name="text_d987076d01d90579" formatted="false">"物理キーボードをそのまま送信"</string>
+    <string name="text_3c7f64a8995a0a4e" formatted="false">"外部マウス ホイール感度"</string>
+    <string name="text_949926cfe6197f3c" formatted="false">"周辺機器"</string>
+    <string name="text_44096f7d0552d9f7" formatted="false">"周辺機器と操作"</string>
+    <string name="text_6692fe717b1706fd" formatted="false">"周辺機器リアルタイム検出"</string>
+    <string name="text_3e4f57cef26afaa0" formatted="false">"マウスホイール感度"</string>
+    <string name="text_afb63a620bdcff15" formatted="false">"セキュリティ"</string>
+    <string name="text_a17305b75c69bff9" formatted="false">"次回 Windows ロック画面で再度パスワードを確認します"</string>
+    <string name="text_c12f385dbcc8ac3c" formatted="false">"ピクチャインピクチャ"</string>
+    <string name="text_906fec90ace905e6" formatted="false">"タッチ操作"</string>
+    <string name="text_eea954b92548c541" formatted="false">"サイドバーを展開"</string>
+    <string name="text_3c0d93f66b28da96" formatted="false">"全ウィンドウ"</string>
+    <string name="text_da83602291d742a2" formatted="false">"すべてのウィンドウを表示 (Win+Tab)"</string>
+    <string name="text_caff9a237dd76f36" formatted="false">"デバイス ID をコピーしました"</string>
+    <string name="text_85af86718254089b" formatted="false">"閲覧専用モードになりました"</string>
+    <string name="text_fd36e8a7b42d8513" formatted="false">"タブレット マルチタッチ"</string>
+    <string name="text_91b3c1b567f6feae" formatted="false">"現在は閲覧専用モードです。上のボタンからいつでも解除できます"</string>
+    <string name="text_479947bd2aabf3e1" formatted="false">"クイック起動"</string>
+    <string name="text_0542b7f63404edef" formatted="false">"マイ デバイス"</string>
+    <string name="text_b89a0e4584f27ab5" formatted="false">"ターミナルを開く"</string>
+    <string name="text_563494b8f5b07b53" formatted="false">"ターミナルを開く (PowerShell)"</string>
+    <string name="text_79e69f2d520e97e7" formatted="false">"グループでデバイスを絞り込む"</string>
+    <string name="text_ed31fbb483ee1b0a" formatted="false">"操作"</string>
+    <string name="text_28951bf376f8ea3c" formatted="false">"マルチタッチ対応。タッチ対応アプリやゲームの操作におすすめ"</string>
+    <string name="text_ce1d67c2703c6d43" formatted="false">"サイドバーを折りたたむ"</string>
+    <string name="text_f3c32e652f6592d1" formatted="false">"ファイル転送"</string>
+    <string name="text_313caa84bb64cbfe" formatted="false">"エクスプローラー"</string>
+    <string name="text_e9c920892346b435" formatted="false">"エクスプローラー (Win+E)"</string>
+    <string name="text_3cc493bc5b3b9b51" formatted="false">"新"</string>
+    <string name="text_5809b1531fd7298a" formatted="false">"画面回転"</string>
+    <string name="text_2cf33e17e3eced83" formatted="false">"表示名 (例: VS Code)"</string>
+    <string name="text_7765f27de80a8f21" formatted="false">"デスクトップを表示 (Win+D)"</string>
+    <string name="text_3363c1e38679a323" formatted="false">"保存されたデバイスはありません"</string>
+    <string name="text_2e412e23e7fdbd2d" formatted="false">"サーバー状態"</string>
+    <string name="text_f9668f59abb58334" formatted="false">"今回のデータ使用量"</string>
+    <string name="text_bbdfdc529ff7ec0b" formatted="false">"Windows ロック画面を検出、自動ロック解除中…"</string>
+    <string name="text_5ca85b8d1bb4a49b" formatted="false">"入力カーソルを検出 · 外付けキーボードで直接入力できます"</string>
+    <string name="text_e5e56ab14c8e93d1" formatted="false">"テキスト入力カーソル検出時に自動でキーボードを有効化"</string>
+    <string name="text_bc196d42c8798331" formatted="false">"入力カーソル検出でキーボード自動表示"</string>
+    <string name="text_ce9a76b1db7f5fb6" formatted="false">"パスワードを確認しています…"</string>
+    <string name="text_41dd056c292a4af4" formatted="false">"アプリを追加"</string>
+    <string name="text_f333ab750b5fe04b" formatted="false">"クイック起動アプリを追加"</string>
+    <string name="text_16cc1b253c919b27" formatted="false">"保存済みロック解除パスワードを消去"</string>
+    <string name="text_3721ebb8771a228f" formatted="false">"入力欄タップ時に自動でキーボードを開く"</string>
+    <string name="text_de873a30086f43eb" formatted="false">"オフライン {0}"</string>
+    <string name="text_523f5860b6a76a50" formatted="false">"このクイック起動を削除しますか？"</string>
+    <string name="text_290e6d356826d064" formatted="false">"周辺機器の入力を待機中…"</string>
+    <string name="text_0796c123249cf169" formatted="false">"システム ショートカット"</string>
+    <string name="text_e2a76ef1f12e147f" formatted="false">"ターミナル"</string>
+    <string name="text_6d31bf3a5a347a04" formatted="false">"スマホの IME をバイパスしハードウェアキーを直接送信します"</string>
+    <string name="text_2d985bc20752bfb0" formatted="false">"自動ロック解除の送信に失敗しました。パスワードを入力してください"</string>
+    <string name="text_a25b2ab7df66a818" formatted="false">"カスタム コマンド / アプリ (Win+R)…"</string>
+    <string name="text_6def7d507d3e682d" formatted="false">"カスタム クイック起動"</string>
+    <string name="text_cc1f51209af68d0b" formatted="false">"ナチュラルスクロール (ホイール反転)"</string>
+    <string name="text_e4d66087a959211e" formatted="false">"閲覧モード"</string>
+    <string name="text_b5c543307f0f156a" formatted="false">"リモート Windows のロック解除"</string>
+    <string name="text_b331f2b5a8abe133" formatted="false">"メモ帳"</string>
+    <string name="text_89850d8b5b7292c0" formatted="false">"このグループにデバイスはありません"</string>
+    <string name="text_192cc83eeebcd9e9" formatted="false">"このデバイスの専用設定"</string>
+    <string name="text_31af81d5b1c531be" formatted="false">"ネットワーク詳細状態"</string>
+    <string name="text_66bb62ebb9b9da52" formatted="false">"ログイン パスワードを入力してください"</string>
+    <string name="text_7356a7649465fbe9" formatted="false">"9 桁のデバイス ID、または IP:ポート / ドメインを入力"</string>
+    <string name="text_bb90e5c49595acde" formatted="false">"接続したデバイスが自動的に保存され、デスクトップ・ファイル転送・ターミナルにすぐアクセスできます。"</string>
+    <string name="text_56e8c17fe74cdf6f" formatted="false">"ID または IP で接続"</string>
+    <string name="text_12072d47dd8c1938" formatted="false">"デスクトップへ ›"</string>
+    <string name="text_2a7589810d57b9b7" formatted="false">"リモート デスクトップへ移動"</string>
+    <string name="text_ae55da21388df109" formatted="false">"リモート Windows のロックを解除しました"</string>
+    <string name="text_7867fffad32c880a" formatted="false">"リモート アシスト"</string>
+    <string name="text_9df63a8e115af503" formatted="false">"リモート Windows がロックされています。パスワードを入力して解除でき、保存すると次回から自動解除します。"</string>
+    <string name="text_8ebdb7792cc98ea2" formatted="false">"ロックされた Windows に接続時、暗号化済み認証情報で自動解除します"</string>
+    <string name="text_a32f6a0e909acd3f" formatted="false">"リモート デバイスに接続"</string>
+    <string name="text_5a767b28ce1b0564" formatted="false">"切断"</string>
+    <string name="text_d22cf9cff5ca8676" formatted="false">"PC をロック (Win+L)"</string>
+    <string name="text_acb32fcd5567e4bf" formatted="false">"マウス / キーボード / ロック解除 / サーバー"</string>
+    <string name="text_a34dc213ad56b0db" formatted="false">"マウスポインター"</string>
+    <string name="text_38844b135cf70dfc" formatted="false">"詳細"</string>
+    <string name="text_7a8a11ead50742a2" formatted="false">"追加"</string>
+    <string name="text_70fba17fffb72f1a" formatted="false">"ロック解除"</string>
+    <string name="text_ef14d9d0f1f8a9e0" formatted="false">"保存済みパスワードを削除"</string>
+    <string name="text_c747780550b2278b" formatted="false">"今すぐロック解除パスワードを入力"</string>
+    <string name="text_66399f35cd72cb06" formatted="false">"ロック解除パスワードを設定"</string>
+    <string name="text_9a5caa438c35ce53" formatted="false">"このデバイスのロック解除パスワードを削除しました"</string>
+    <string name="text_4aec844c571bffcf" formatted="false">"ロック解除パスワードを暗号化して保存しました"</string>
+    <string name="text_55b5f8a29b051e91" formatted="false">"リモートの Windows ロック画面を検出しました。下からパスワードを入力して解除できます。"</string>
+    <string name="text_5537587191bf5a2a" formatted="false">"解除パスワードは設定済みですが、接続先PCに資格情報コンポーネントがありません（更新版をインストールすると自動解除できます）。"</string>
+    <string name="text_c6cb47b105f1300b" formatted="false">"接続先PCにWindowsロック解除コンポーネントがありません（更新版のインストールで自動解除が有効になります）。パスワードの事前設定は可能です。"</string>
+    <string name="text_b0af04d9944d813e" formatted="false">"解除パスワードを暗号化保存しました（ロック状態で接続すると自動解除されます）。"</string>
+    <string name="text_1a8e3d40176e3026" formatted="false">"ロック解除パスワードは未保存です。下から事前設定するか、ロック画面接続時に入力してください。"</string>
+    <string name="text_49122543847efb89" formatted="false">"この Windows ホストのログインパスワードを端末キーストアで暗号化保存し、ロック画面への接続時に自動解除します。"</string>
+    <string name="text_71a07da3d58e30d7" formatted="false">"ヒント：接続先PCでロック画面資格情報サービスが有効でないため、更新版のインストール後に自動解除が動作します。"</string>
 </resources>

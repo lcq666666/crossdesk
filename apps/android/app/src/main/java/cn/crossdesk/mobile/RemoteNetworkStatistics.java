@@ -24,8 +24,13 @@ final class RemoteNetworkStatistics {
     }
     static final class Snapshot {
         final Report report;final int fps,width,height;final double latency,rtt;
-        final String remoteEncoder,localDecoder;
-        Snapshot(Report report,int fps,int width,int height,double latency,double rtt,String remoteEncoder,String localDecoder){this.report=report;this.fps=fps;this.width=width;this.height=height;this.latency=latency;this.rtt=rtt;this.remoteEncoder=remoteEncoder;this.localDecoder=localDecoder;}
+        final String remoteEncoder,localDecoder;final long totalBytes;
+        Snapshot(Report report,int fps,int width,int height,double latency,double rtt,String remoteEncoder,String localDecoder){
+            this(report,fps,width,height,latency,rtt,remoteEncoder,localDecoder,0L);
+        }
+        Snapshot(Report report,int fps,int width,int height,double latency,double rtt,String remoteEncoder,String localDecoder,long totalBytes){
+            this.report=report;this.fps=fps;this.width=width;this.height=height;this.latency=latency;this.rtt=rtt;this.remoteEncoder=remoteEncoder;this.localDecoder=localDecoder;this.totalBytes=totalBytes;
+        }
         String mode(){return report==null?"—":report.mode==0?L10n.tr("P2P 直连"):report.mode==1?L10n.tr("TURN 中继"):"—";}
         String resolution(){return width>0&&height>0?width+" × "+height:"—";}
     }
@@ -35,12 +40,18 @@ final class RemoteNetworkStatistics {
     private Report report;
     private String remoteEncoder="";
     private double reportTime,rttTime,averageRtt=Double.NaN;
-    private long lastFrameId;
+    private long lastFrameId, totalBytes;
     private int width,height;
     private final ArrayDeque<Frame> frames=new ArrayDeque<>();
     static double now(){return System.nanoTime()/1_000_000_000.0;}
     synchronized void receiveRemoteEncoder(String encoder){remoteEncoder=encoder;}
     synchronized void receive(Report value,double now){
+        if(reportTime>0&&value.traffic[3]!=null){
+            double dt=Math.min(3.0,Math.max(0.0,now-reportTime));
+            long inbound=Math.max(0L,value.traffic[3].inbound);
+            long outbound=Math.max(0L,value.traffic[3].outbound);
+            totalBytes+=Math.round(((inbound+outbound)/8.0)*dt);
+        }
         report=value;reportTime=now;
         if(!Double.isFinite(value.rtt)||value.rtt<0||value.rtt>2000)return;
         averageRtt=Double.isFinite(averageRtt)&&now-rttTime<3?averageRtt+.25*(value.rtt-averageRtt):value.rtt;rttTime=now;
@@ -56,9 +67,16 @@ final class RemoteNetworkStatistics {
     synchronized Snapshot snapshot(double now){
         prune(now);double total=0;int count=0;
         for(Frame frame:frames)if(Double.isFinite(frame.latency)){total+=frame.latency;count++;}
-        return new Snapshot(now-reportTime<3?report:null,frames.size(),width,height,count==0?Double.NaN:total/count,now-rttTime<3?averageRtt:Double.NaN,remoteEncoder,report==null?"":report.decoder);
+        return new Snapshot(now-reportTime<3?report:null,frames.size(),width,height,count==0?Double.NaN:total/count,now-rttTime<3?averageRtt:Double.NaN,remoteEncoder,report==null?"":report.decoder,totalBytes);
     }
     private void prune(double now){while(!frames.isEmpty()&&now-frames.peekFirst().time>=1)frames.removeFirst();}
+    static String bytes(long value){
+        if(value<0)return "0 B";
+        if(value<1024)return value+" B";
+        if(value<1024*1024)return String.format(Locale.ROOT,"%.1f KB",value/1024.0);
+        if(value<1024L*1024*1024)return String.format(Locale.ROOT,"%.2f MB",value/(1024.0*1024.0));
+        return String.format(Locale.ROOT,"%.2f GB",value/(1024.0*1024.0*1024.0));
+    }
     static String bitrate(long value){return value<0?"—":value>=1_000_000?String.format(Locale.ROOT,"%.1f Mbps",value/1_000_000.0):value>=1000?String.format(Locale.ROOT,"%.0f Kbps",value/1000.0):value+" bps";}
     static String loss(double value){return Double.isFinite(value)&&value>=0?String.format(Locale.ROOT,"%.1f%%",value*100):"—";}
     static String latency(double value){return !Double.isFinite(value)||value<0?"—":value<1?"<1 ms":String.format(Locale.ROOT,"%.0f ms",value);}

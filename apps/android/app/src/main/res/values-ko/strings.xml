@@ -446,4 +446,113 @@
     <string name="text_fe51a8c86091b1e6" formatted="false">"HTTP 프록시"</string>
     <string name="text_77ce4903b926b0cc" formatted="false">"비워 두면 직접 연결합니다."</string>
     <string name="text_d6c060d1b567d3bd" formatted="false">"프록시 주소가 올바르지 않습니다. proxy.example:8080 같은 HTTP 프록시를 입력하세요."</string>
+    <string name="text_fe04199042d5360d" formatted="false">"Windows 로그인 암호"</string>
+    <string name="text_cd910bbc06d07621" formatted="false">"Windows 로그인 암호가 올바르지 않습니다"</string>
+    <string name="text_d6a225f90ebe1c1f" formatted="false">"Windows 암호가 잘못되었습니다. 다시 입력하세요"</string>
+    <string name="text_de750733ac93576a" formatted="false">"Windows 잠금 화면 자동 잠금 해제"</string>
+    <string name="text_475675417c8f1d30" formatted="false">"작업 관리자 (Ctrl+Shift+Esc)"</string>
+    <string name="text_aca0a9c425a74c70" formatted="false">"세션 및 주변기기 설정"</string>
+    <string name="text_6ecae390dd1aba06" formatted="false">"모서리에서 화면 위치 고정"</string>
+    <string name="text_95d87a2f05a7e3e4" formatted="false">"창 전환 (Alt+Tab)"</string>
+    <string name="text_f96c57ac074bfd71" formatted="false">"원격 디스플레이 전환"</string>
+    <string name="text_10eba04e7163353e" formatted="false">"다음 잠금 시 자동 해제를 위해 암호화된 비밀번호 저장"</string>
+    <string name="text_00c8569fae697677" formatted="false">"좌/우 Ctrl / Alt / Shift / Win 구분"</string>
+    <string name="text_e91ce2357c82f3a0" formatted="false">"좌/우 보조키 구분 (Shift/Ctrl/Alt/Win)"</string>
+    <string name="text_458b6d8fcc39d175" formatted="false">"잠금 해제 요청 전송 실패. 다시 시도하세요"</string>
+    <string name="text_b021ee6302b6f61c" formatted="false">"내 기기"</string>
+    <string name="text_f9314ff3beeab8a9" formatted="false">"이름과 명령을 입력하세요"</string>
+    <string name="text_2601e4cd538301c4" formatted="false">"실행 명령 (예: code 또는 cmd)"</string>
+    <string name="text_6c01a96ea61d7b81" formatted="false">"키 매핑 활성화"</string>
+    <string name="text_b9ed5fb6df3391a0" formatted="false">"온라인 기기 {0}"</string>
+    <string name="text_caa01d776dcea0c7" formatted="false">"외부 키보드 직접 패스스루 모드"</string>
+    <string name="text_d987076d01d90579" formatted="false">"외부 물리 키보드 직접 전송"</string>
+    <string name="text_3c7f64a8995a0a4e" formatted="false">"외부 마우스 휠 감도"</string>
+    <string name="text_949926cfe6197f3c" formatted="false">"주변기기"</string>
+    <string name="text_44096f7d0552d9f7" formatted="false">"주변기기 및 입력"</string>
+    <string name="text_6692fe717b1706fd" formatted="false">"주변기기 실시간 진단"</string>
+    <string name="text_3e4f57cef26afaa0" formatted="false">"마우스 휠 감도"</string>
+    <string name="text_afb63a620bdcff15" formatted="false">"보안"</string>
+    <string name="text_a17305b75c69bff9" formatted="false">"다음 Windows 잠금 시 비밀번호를 다시 묻습니다"</string>
+    <string name="text_c12f385dbcc8ac3c" formatted="false">"PIP 모드"</string>
+    <string name="text_906fec90ace905e6" formatted="false">"화면 터치"</string>
+    <string name="text_eea954b92548c541" formatted="false">"사이드바 펼치기"</string>
+    <string name="text_3c0d93f66b28da96" formatted="false">"모든 창"</string>
+    <string name="text_da83602291d742a2" formatted="false">"모든 창 보기 (Win+Tab)"</string>
+    <string name="text_caff9a237dd76f36" formatted="false">"기기 ID가 복사되었습니다"</string>
+    <string name="text_85af86718254089b" formatted="false">"보기 전용 모드 시작됨"</string>
+    <string name="text_fd36e8a7b42d8513" formatted="false">"태블릿 터치 모드"</string>
+    <string name="text_91b3c1b567f6feae" formatted="false">"현재 보기 전용 모드입니다. 위에서 해제할 수 있습니다"</string>
+    <string name="text_479947bd2aabf3e1" formatted="false">"빠른 실행"</string>
+    <string name="text_0542b7f63404edef" formatted="false">"내 기기"</string>
+    <string name="text_b89a0e4584f27ab5" formatted="false">"터미널 열기"</string>
+    <string name="text_563494b8f5b07b53" formatted="false">"터미널 열기 (PowerShell)"</string>
+    <string name="text_79e69f2d520e97e7" formatted="false">"그룹별 기기 필터"</string>
+    <string name="text_ed31fbb483ee1b0a" formatted="false">"제어"</string>
+    <string name="text_28951bf376f8ea3c" formatted="false">"멀티 터치 지원. 터치 게임이나 직접 터치에 권장"</string>
+    <string name="text_ce1d67c2703c6d43" formatted="false">"사이드바 접기"</string>
+    <string name="text_f3c32e652f6592d1" formatted="false">"파일 전송"</string>
+    <string name="text_313caa84bb64cbfe" formatted="false">"파일 탐색기"</string>
+    <string name="text_e9c920892346b435" formatted="false">"파일 탐색기 (Win+E)"</string>
+    <string name="text_3cc493bc5b3b9b51" formatted="false">"신규"</string>
+    <string name="text_5809b1531fd7298a" formatted="false">"화면 회전"</string>
+    <string name="text_2cf33e17e3eced83" formatted="false">"표시 이름 (예: VS Code)"</string>
+    <string name="text_7765f27de80a8f21" formatted="false">"바탕 화면 보기 (Win+D)"</string>
+    <string name="text_3363c1e38679a323" formatted="false">"저장된 기기가 없습니다"</string>
+    <string name="text_2e412e23e7fdbd2d" formatted="false">"서버 상태"</string>
+    <string name="text_f9668f59abb58334" formatted="false">"이번 세션 데이터 사용량"</string>
+    <string name="text_bbdfdc529ff7ec0b" formatted="false">"Windows 잠금 화면 감지됨, 자동 잠금 해제 중…"</string>
+    <string name="text_5ca85b8d1bb4a49b" formatted="false">"텍스트 커서 감지됨 · 외부 키보드로 바로 입력 가능"</string>
+    <string name="text_e5e56ab14c8e93d1" formatted="false">"텍스트 입력 커서 감지 시 자동으로 키보드 열기/활성화"</string>
+    <string name="text_bc196d42c8798331" formatted="false">"입력 커서 감지 시 자동 키보드 팝업"</string>
+    <string name="text_ce9a76b1db7f5fb6" formatted="false">"잠금 해제 암호 확인 중…"</string>
+    <string name="text_41dd056c292a4af4" formatted="false">"앱 추가"</string>
+    <string name="text_f333ab750b5fe04b" formatted="false">"빠른 실행 앱 추가"</string>
+    <string name="text_16cc1b253c919b27" formatted="false">"저장된 자동 해제 비밀번호 지우기"</string>
+    <string name="text_3721ebb8771a228f" formatted="false">"입력창 클릭 시 자동 키보드 열기"</string>
+    <string name="text_de873a30086f43eb" formatted="false">"오프라인 기기 {0}"</string>
+    <string name="text_523f5860b6a76a50" formatted="false">"이 빠른 실행 항목을 삭제할까요?"</string>
+    <string name="text_290e6d356826d064" formatted="false">"주변기기 입력 대기 중…"</string>
+    <string name="text_0796c123249cf169" formatted="false">"시스템 빠른 실행"</string>
+    <string name="text_e2a76ef1f12e147f" formatted="false">"터미널"</string>
+    <string name="text_6d31bf3a5a347a04" formatted="false">"모바일 입력기를 우회해 물리 키 코드를 직접 전송합니다"</string>
+    <string name="text_2d985bc20752bfb0" formatted="false">"자동 잠금 해제 전송 실패. 비밀번호를 직접 입력하세요"</string>
+    <string name="text_a25b2ab7df66a818" formatted="false">"사용자 지정 명령 / 프로그램 (Win+R)…"</string>
+    <string name="text_6def7d507d3e682d" formatted="false">"사용자 지정 빠른 실행"</string>
+    <string name="text_cc1f51209af68d0b" formatted="false">"자연스러운 스크롤 (휠 방향 반전)"</string>
+    <string name="text_e4d66087a959211e" formatted="false">"보기 모드"</string>
+    <string name="text_b5c543307f0f156a" formatted="false">"원격 Windows 잠금 해제"</string>
+    <string name="text_b331f2b5a8abe133" formatted="false">"메모장"</string>
+    <string name="text_89850d8b5b7292c0" formatted="false">"이 그룹에 기기가 없습니다"</string>
+    <string name="text_192cc83eeebcd9e9" formatted="false">"이 기기 전용 세션 설정"</string>
+    <string name="text_31af81d5b1c531be" formatted="false">"상세 네트워크 상태"</string>
+    <string name="text_66bb62ebb9b9da52" formatted="false">"로그인 비밀번호를 입력하세요"</string>
+    <string name="text_7356a7649465fbe9" formatted="false">"9자리 기기 ID 또는 IP:포트 / 도메인 입력"</string>
+    <string name="text_bb90e5c49595acde" formatted="false">"연결한 기기가 여기에 저장되어 바탕화면, 파일 전송, 터미널을 바로 실행할 수 있습니다."</string>
+    <string name="text_56e8c17fe74cdf6f" formatted="false">"ID 또는 IP로 연결"</string>
+    <string name="text_12072d47dd8c1938" formatted="false">"데스크톱 연결 ›"</string>
+    <string name="text_2a7589810d57b9b7" formatted="false">"원격 데스크톱 연결"</string>
+    <string name="text_ae55da21388df109" formatted="false">"원격 Windows 잠금이 해제되었습니다"</string>
+    <string name="text_7867fffad32c880a" formatted="false">"원격 지원"</string>
+    <string name="text_9df63a8e115af503" formatted="false">"원격 Windows가 잠금 상태입니다. 로그인 비밀번호로 잠금을 해제하고 저장 시 다음부터 자동 해제됩니다."</string>
+    <string name="text_8ebdb7792cc98ea2" formatted="false">"잠긴 Windows 연결 시 암호화된 자격 증명으로 자동 잠금 해제"</string>
+    <string name="text_a32f6a0e909acd3f" formatted="false">"원격 기기 연결"</string>
+    <string name="text_5a767b28ce1b0564" formatted="false">"연결 끊기"</string>
+    <string name="text_d22cf9cff5ca8676" formatted="false">"PC 잠금 (Win+L)"</string>
+    <string name="text_acb32fcd5567e4bf" formatted="false">"마우스 / 키보드 / 잠금 해제 / 서버"</string>
+    <string name="text_a34dc213ad56b0db" formatted="false">"마우스 포인터"</string>
+    <string name="text_38844b135cf70dfc" formatted="false">"더보기"</string>
+    <string name="text_7a8a11ead50742a2" formatted="false">"추가"</string>
+    <string name="text_70fba17fffb72f1a" formatted="false">"잠금 해제"</string>
+    <string name="text_ef14d9d0f1f8a9e0" formatted="false">"저장된 비밀번호 삭제"</string>
+    <string name="text_c747780550b2278b" formatted="false">"지금 잠금 해제 비밀번호 입력"</string>
+    <string name="text_66399f35cd72cb06" formatted="false">"잠금 화면 비밀번호 설정"</string>
+    <string name="text_9a5caa438c35ce53" formatted="false">"이 기기의 잠금 화면 자동 해제 비밀번호를 삭제했습니다"</string>
+    <string name="text_4aec844c571bffcf" formatted="false">"잠금 해제 비밀번호를 암호화하여 저장했습니다"</string>
+    <string name="text_55b5f8a29b051e91" formatted="false">"원격 Windows 잠금 화면이 감지되었습니다. 아래를 눌러 비밀번호를 입력해 해제하세요."</string>
+    <string name="text_5537587191bf5a2a" formatted="false">"해제 비밀번호가 미리 저장되었으나 호스트 PC에 잠금 해제 구성 요소가 없습니다(업데이트된 PC 버전 설치 필요)."</string>
+    <string name="text_c6cb47b105f1300b" formatted="false">"호스트 PC에 Windows 잠금 해제 구성 요소가 없습니다(업데이트된 PC 버전 설치 필요). 여기서 비밀번호를 미리 설정할 수 있습니다."</string>
+    <string name="text_b0af04d9944d813e" formatted="false">"잠금 해제 비밀번호가 암호화되어 저장되었습니다(잠긴 상태에서 연결 시 자동 해제)."</string>
+    <string name="text_1a8e3d40176e3026" formatted="false">"저장된 잠금 해제 비밀번호가 없습니다. 아래에서 미리 설정하거나 잠금 화면 연결 시 입력하세요."</string>
+    <string name="text_49122543847efb89" formatted="false">"현재 Windows 호스트의 로그인 비밀번호를 기기 키스토어에 암호화 저장하여 잠금 화면 연결 시 자동으로 해제합니다."</string>
+    <string name="text_71a07da3d58e30d7" formatted="false">"안내: 이 호스트 PC에 잠금 화면 자격 증명 서비스가 아직 활성화되지 않았습니다. 업데이트된 PC 버전을 설치해야 자동 해제됩니다."</string>
 </resources>

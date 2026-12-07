@@ -446,4 +446,113 @@
     <string name="text_fe51a8c86091b1e6" formatted="false">"HTTP-прокси"</string>
     <string name="text_77ce4903b926b0cc" formatted="false">"Оставьте поле пустым для прямого подключения."</string>
     <string name="text_d6c060d1b567d3bd" formatted="false">"Недопустимый адрес. Укажите HTTP-прокси, например proxy.example:8080."</string>
+    <string name="text_fe04199042d5360d" formatted="false">"Пароль входа Windows"</string>
+    <string name="text_cd910bbc06d07621" formatted="false">"Неверный пароль входа Windows"</string>
+    <string name="text_d6a225f90ebe1c1f" formatted="false">"Неверный пароль Windows, введите ещё раз"</string>
+    <string name="text_de750733ac93576a" formatted="false">"Авторазблокировка экрана входа Windows"</string>
+    <string name="text_475675417c8f1d30" formatted="false">"Диспетчер задач (Ctrl+Shift+Esc)"</string>
+    <string name="text_aca0a9c425a74c70" formatted="false">"Настройки сеанса и периферии"</string>
+    <string name="text_6ecae390dd1aba06" formatted="false">"Не сдвигать экран у краёв"</string>
+    <string name="text_95d87a2f05a7e3e4" formatted="false">"Переключить окно (Alt+Tab)"</string>
+    <string name="text_f96c57ac074bfd71" formatted="false">"Переключить удалённый монитор"</string>
+    <string name="text_10eba04e7163353e" formatted="false">"Сохранить пароль в зашифрованном виде для автовхода"</string>
+    <string name="text_00c8569fae697677" formatted="false">"Различать левый/правый Ctrl/Alt/Shift/Win"</string>
+    <string name="text_e91ce2357c82f3a0" formatted="false">"Левые/правые модификаторы (Shift/Ctrl/Alt/Win)"</string>
+    <string name="text_458b6d8fcc39d175" formatted="false">"Не удалось отправить запрос разблокировки"</string>
+    <string name="text_b021ee6302b6f61c" formatted="false">"Управляемые устройства"</string>
+    <string name="text_f9314ff3beeab8a9" formatted="false">"Название и команда не могут быть пустыми"</string>
+    <string name="text_2601e4cd538301c4" formatted="false">"Команда запуска (напр.: code или cmd)"</string>
+    <string name="text_6c01a96ea61d7b81" formatted="false">"Включить раскладку кнопок"</string>
+    <string name="text_b9ed5fb6df3391a0" formatted="false">"В сети: {0}"</string>
+    <string name="text_caa01d776dcea0c7" formatted="false">"Прямая передача физической клавиатуры"</string>
+    <string name="text_d987076d01d90579" formatted="false">"Прямой проброс физической клавиатуры"</string>
+    <string name="text_3c7f64a8995a0a4e" formatted="false">"Чувствительность колеса мыши"</string>
+    <string name="text_949926cfe6197f3c" formatted="false">"Периферия"</string>
+    <string name="text_44096f7d0552d9f7" formatted="false">"Периферия и ввод"</string>
+    <string name="text_6692fe717b1706fd" formatted="false">"Диагностика ввода"</string>
+    <string name="text_3e4f57cef26afaa0" formatted="false">"Чувствительность прокрутки"</string>
+    <string name="text_afb63a620bdcff15" formatted="false">"Безопасность"</string>
+    <string name="text_a17305b75c69bff9" formatted="false">"Сохранённый пароль разблокировки очищен"</string>
+    <string name="text_c12f385dbcc8ac3c" formatted="false">"Мини-окно"</string>
+    <string name="text_906fec90ace905e6" formatted="false">"Сенсорный экран"</string>
+    <string name="text_eea954b92548c541" formatted="false">"Развернуть панель"</string>
+    <string name="text_3c0d93f66b28da96" formatted="false">"Все окна"</string>
+    <string name="text_da83602291d742a2" formatted="false">"Показать все окна (Win+Tab)"</string>
+    <string name="text_caff9a237dd76f36" formatted="false">"ID устройства скопирован"</string>
+    <string name="text_85af86718254089b" formatted="false">"Включён режим только просмотра"</string>
+    <string name="text_fd36e8a7b42d8513" formatted="false">"Планшетный мультитач"</string>
+    <string name="text_91b3c1b567f6feae" formatted="false">"Режим только просмотра: нажмите «Просмотр» выше для управления"</string>
+    <string name="text_479947bd2aabf3e1" formatted="false">"Быстрый запуск"</string>
+    <string name="text_0542b7f63404edef" formatted="false">"Устройства"</string>
+    <string name="text_b89a0e4584f27ab5" formatted="false">"Открыть терминал"</string>
+    <string name="text_563494b8f5b07b53" formatted="false">"Открыть терминал (PowerShell)"</string>
+    <string name="text_79e69f2d520e97e7" formatted="false">"Фильтр по группе"</string>
+    <string name="text_ed31fbb483ee1b0a" formatted="false">"Управление"</string>
+    <string name="text_28951bf376f8ea3c" formatted="false">"Мультитач для игр и сенсорных приложений"</string>
+    <string name="text_ce1d67c2703c6d43" formatted="false">"Свернуть панель"</string>
+    <string name="text_f3c32e652f6592d1" formatted="false">"Передача файлов"</string>
+    <string name="text_313caa84bb64cbfe" formatted="false">"Проводник"</string>
+    <string name="text_e9c920892346b435" formatted="false">"Проводник (Win+E)"</string>
+    <string name="text_3cc493bc5b3b9b51" formatted="false">"Нов."</string>
+    <string name="text_5809b1531fd7298a" formatted="false">"Поворот"</string>
+    <string name="text_2cf33e17e3eced83" formatted="false">"Название (напр.: VS Code)"</string>
+    <string name="text_7765f27de80a8f21" formatted="false">"Показать рабочий стол (Win+D)"</string>
+    <string name="text_3363c1e38679a323" formatted="false">"Нет сохранённых устройств"</string>
+    <string name="text_2e412e23e7fdbd2d" formatted="false">"Статус сервера"</string>
+    <string name="text_f9668f59abb58334" formatted="false">"Трафик за сеанс"</string>
+    <string name="text_bbdfdc529ff7ec0b" formatted="false">"Обнаружен экран входа Windows, разблокировка…"</string>
+    <string name="text_5ca85b8d1bb4a49b" formatted="false">"Обнаружен курсор ввода · можно печатать с внешней клавиатуры"</string>
+    <string name="text_e5e56ab14c8e93d1" formatted="false">"Автоматически открывать клавиатуру при наведении на поле ввода"</string>
+    <string name="text_bc196d42c8798331" formatted="false">"Автооткрытие клавиатуры по курсору"</string>
+    <string name="text_ce9a76b1db7f5fb6" formatted="false">"Проверка пароля разблокировки…"</string>
+    <string name="text_41dd056c292a4af4" formatted="false">"Добавить программу"</string>
+    <string name="text_f333ab750b5fe04b" formatted="false">"Добавить в быстрый запуск"</string>
+    <string name="text_16cc1b253c919b27" formatted="false">"Удалить сохранённый пароль входа"</string>
+    <string name="text_3721ebb8771a228f" formatted="false">"Открывать клавиатуру при нажатии на поле ввода"</string>
+    <string name="text_de873a30086f43eb" formatted="false">"Не в сети: {0}"</string>
+    <string name="text_523f5860b6a76a50" formatted="false">"Удалить этот ярлык быстрого запуска?"</string>
+    <string name="text_290e6d356826d064" formatted="false">"Ожидание ввода с периферии…"</string>
+    <string name="text_0796c123249cf169" formatted="false">"Системные команды"</string>
+    <string name="text_e2a76ef1f12e147f" formatted="false">"Терминал"</string>
+    <string name="text_6d31bf3a5a347a04" formatted="false">"Отправлять нажатия напрямую в обход экранной клавиатуры"</string>
+    <string name="text_2d985bc20752bfb0" formatted="false">"Не удалось отправить автовход, введите пароль вручную"</string>
+    <string name="text_a25b2ab7df66a818" formatted="false">"Своя команда / программа (Win+R)…"</string>
+    <string name="text_6def7d507d3e682d" formatted="false">"Настроить быстрый запуск"</string>
+    <string name="text_cc1f51209af68d0b" formatted="false">"Естественная прокрутка (инверсия)"</string>
+    <string name="text_e4d66087a959211e" formatted="false">"Просмотр"</string>
+    <string name="text_b5c543307f0f156a" formatted="false">"Разблокировать удалённый Windows"</string>
+    <string name="text_b331f2b5a8abe133" formatted="false">"Блокнот"</string>
+    <string name="text_89850d8b5b7292c0" formatted="false">"В этой группе нет устройств"</string>
+    <string name="text_192cc83eeebcd9e9" formatted="false">"Индивидуальные настройки устройства"</string>
+    <string name="text_31af81d5b1c531be" formatted="false">"Подробная статистика сети"</string>
+    <string name="text_66bb62ebb9b9da52" formatted="false">"Введите пароль входа"</string>
+    <string name="text_7356a7649465fbe9" formatted="false">"Введите 9-значный ID или IP:порт / домен"</string>
+    <string name="text_bb90e5c49595acde" formatted="false">"Подключённые устройства сохраняются здесь для быстрого доступа к рабочему столу, файлам и терминалу."</string>
+    <string name="text_56e8c17fe74cdf6f" formatted="false">"Подключиться по ID или IP"</string>
+    <string name="text_12072d47dd8c1938" formatted="false">"Войти на экран ›"</string>
+    <string name="text_2a7589810d57b9b7" formatted="false">"Открыть удалённый рабочий стол"</string>
+    <string name="text_ae55da21388df109" formatted="false">"Удалённый Windows разблокирован"</string>
+    <string name="text_7867fffad32c880a" formatted="false">"Удалённая помощь"</string>
+    <string name="text_9df63a8e115af503" formatted="false">"Удалённый ПК на экране блокировки Windows. Введите пароль для разблокировки."</string>
+    <string name="text_8ebdb7792cc98ea2" formatted="false">"Автоматически разблокировать экран Windows сохранённым зашифрованным паролем"</string>
+    <string name="text_a32f6a0e909acd3f" formatted="false">"Подключиться к устройству"</string>
+    <string name="text_5a767b28ce1b0564" formatted="false">"Отключить"</string>
+    <string name="text_d22cf9cff5ca8676" formatted="false">"Блокировка ПК (Win+L)"</string>
+    <string name="text_acb32fcd5567e4bf" formatted="false">"Мышь, клавиатура, вход и сервер"</string>
+    <string name="text_a34dc213ad56b0db" formatted="false">"Курсор мыши"</string>
+    <string name="text_38844b135cf70dfc" formatted="false">"Ещё"</string>
+    <string name="text_7a8a11ead50742a2" formatted="false">"Добавить"</string>
+    <string name="text_70fba17fffb72f1a" formatted="false">"Разблокировать"</string>
+    <string name="text_ef14d9d0f1f8a9e0" formatted="false">"Удалить сохранённый пароль"</string>
+    <string name="text_c747780550b2278b" formatted="false">"Ввести пароль разблокировки сейчас"</string>
+    <string name="text_66399f35cd72cb06" formatted="false">"Задать пароль экрана блокировки"</string>
+    <string name="text_9a5caa438c35ce53" formatted="false">"Сохранённый пароль разблокировки Windows для этого устройства удалён"</string>
+    <string name="text_4aec844c571bffcf" formatted="false">"Пароль разблокировки зашифрован и сохранён"</string>
+    <string name="text_55b5f8a29b051e91" formatted="false">"Обнаружен экран блокировки Windows. Нажмите ниже, чтобы ввести пароль."</string>
+    <string name="text_5537587191bf5a2a" formatted="false">"Пароль сохранён, но на ПК не установлен компонент разблокировки Windows (требуется обновлённая версия для ПК)."</string>
+    <string name="text_c6cb47b105f1300b" formatted="false">"На ПК не установлен компонент разблокировки Windows (нужна обновлённая версия). Вы можете заранее задать пароль здесь."</string>
+    <string name="text_b0af04d9944d813e" formatted="false">"Пароль разблокировки зашифрован и сохранён (срабатывает при подключении к заблокированному ПК)."</string>
+    <string name="text_1a8e3d40176e3026" formatted="false">"Пароль разблокировки не сохранён. Задайте его ниже или введите при подключении к экрану блокировки."</string>
+    <string name="text_49122543847efb89" formatted="false">"Зашифровать и сохранить пароль входа Windows в Keystore устройства для автоматической разблокировки при подключении."</string>
+    <string name="text_71a07da3d58e30d7" formatted="false">"Примечание: на этом ПК ещё не включён компонент разблокировки; установите обновлённую версию для ПК."</string>
 </resources>

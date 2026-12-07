@@ -36,4 +36,31 @@ int main() {
   stats.rtt_ms = -1; stats.srtp_active = false;
   json = android_controller::NetworkReport(stats, MiniRtcTraversalUnknown);
   assert(json.at("mode") == 2 && json.at("srtp") == false && json.at("rtt") == -1);
+
+  // Precise wheel_delta round-trip for absolute and relative mouse packets.
+  const auto abs_wheel = android_controller::AbsoluteMouseMessage(0.25f, 0.75f, 7, 0, -60);
+  RemoteAction abs_decoded{};
+  assert(abs_decoded.from_json(abs_wheel) && abs_decoded.type == mouse);
+  assert(abs_decoded.m.flag == MouseFlag::wheel_vertical && abs_decoded.m.wheel_delta == -60);
+  assert(!abs_decoded.m.relative && std::abs(abs_decoded.m.x - 0.25f) < .001f);
+
+  const auto rel_wheel = android_controller::RelativeMouseMessage(8, 0.f, 0.f, 0, 90);
+  RemoteAction rel_decoded{};
+  assert(rel_decoded.from_json(rel_wheel) && rel_decoded.type == mouse);
+  assert(rel_decoded.m.relative && rel_decoded.m.flag == MouseFlag::wheel_horizontal &&
+         rel_decoded.m.wheel_delta == 90);
+  assert(android_controller::AbsoluteMouseMessage(0.5f, 0.5f, 7, 0, 40000).empty());
+
+  // Cursor state extraction from mouse stream (including embedded I-beam text cursor).
+  RemoteAction cursor_action{};
+  cursor_action.type = cursor_state;
+  cursor_action.cs.seq = 42;
+  cursor_action.cs.visible = false;
+  cursor_action.cs.render_mode = CursorRenderMode::embedded;
+  cursor_action.cs.shape = RemoteCursorShape::text;
+  const auto cursor_evt = android_controller::CursorStateEventFromMouseMessage(cursor_action.to_json());
+  assert(cursor_evt && cursor_evt->at("shape") == static_cast<int>(RemoteCursorShape::text));
+  assert(cursor_evt->at("visible") == false &&
+         cursor_evt->at("render_mode") == static_cast<int>(CursorRenderMode::embedded));
+  assert(!android_controller::CursorStateEventFromMouseMessage(abs_wheel).has_value());
 }

@@ -446,4 +446,113 @@
     <string name="text_fe51a8c86091b1e6" formatted="false">"HTTP 代理"</string>
     <string name="text_77ce4903b926b0cc" formatted="false">"留空时直接连接。"</string>
     <string name="text_d6c060d1b567d3bd" formatted="false">"代理地址无效。请输入网络管理员提供的 HTTP 代理，例如 proxy.example:8080。"</string>
+    <string name="text_fe04199042d5360d" formatted="false">"Windows 登录密码"</string>
+    <string name="text_cd910bbc06d07621" formatted="false">"Windows 登录密码错误"</string>
+    <string name="text_d6a225f90ebe1c1f" formatted="false">"Windows 登录密码错误，请重新输入"</string>
+    <string name="text_de750733ac93576a" formatted="false">"Windows 锁屏自动解锁"</string>
+    <string name="text_475675417c8f1d30" formatted="false">"任务管理器 (Ctrl+Shift+Esc)"</string>
+    <string name="text_aca0a9c425a74c70" formatted="false">"会话与外设设置"</string>
+    <string name="text_6ecae390dd1aba06" formatted="false">"光标贴边保持画面原位"</string>
+    <string name="text_95d87a2f05a7e3e4" formatted="false">"切换窗口 (Alt+Tab)"</string>
+    <string name="text_f96c57ac074bfd71" formatted="false">"切换远端显示器"</string>
+    <string name="text_10eba04e7163353e" formatted="false">"加密保存密码，下次锁屏时自动解锁"</string>
+    <string name="text_00c8569fae697677" formatted="false">"区分左右 Ctrl / Alt / Shift / Win"</string>
+    <string name="text_e91ce2357c82f3a0" formatted="false">"区分左右修饰键 (Shift/Ctrl/Alt/Win)"</string>
+    <string name="text_458b6d8fcc39d175" formatted="false">"发送解锁请求失败，请重试"</string>
+    <string name="text_b021ee6302b6f61c" formatted="false">"可控设备"</string>
+    <string name="text_f9314ff3beeab8a9" formatted="false">"名称和命令不能为空"</string>
+    <string name="text_2601e4cd538301c4" formatted="false">"启动命令（例如：code 或 cmd）"</string>
+    <string name="text_6c01a96ea61d7b81" formatted="false">"启用按键映射"</string>
+    <string name="text_b9ed5fb6df3391a0" formatted="false">"在线设备 {0}"</string>
+    <string name="text_caa01d776dcea0c7" formatted="false">"外接物理键盘直通模式"</string>
+    <string name="text_d987076d01d90579" formatted="false">"外接物理键盘直通远端"</string>
+    <string name="text_3c7f64a8995a0a4e" formatted="false">"外接鼠标滚轮灵敏度"</string>
+    <string name="text_949926cfe6197f3c" formatted="false">"外设"</string>
+    <string name="text_44096f7d0552d9f7" formatted="false">"外设与交互"</string>
+    <string name="text_6692fe717b1706fd" formatted="false">"外设实时探测"</string>
+    <string name="text_3e4f57cef26afaa0" formatted="false">"外设滚轮灵敏度"</string>
+    <string name="text_afb63a620bdcff15" formatted="false">"安全"</string>
+    <string name="text_a17305b75c69bff9" formatted="false">"将在下次遇到 Windows 锁屏时重新询问密码"</string>
+    <string name="text_c12f385dbcc8ac3c" formatted="false">"小窗模式"</string>
+    <string name="text_906fec90ace905e6" formatted="false">"屏幕触控"</string>
+    <string name="text_eea954b92548c541" formatted="false">"展开侧边栏"</string>
+    <string name="text_3c0d93f66b28da96" formatted="false">"展示所有窗口"</string>
+    <string name="text_da83602291d742a2" formatted="false">"展示所有窗口 (Win+Tab)"</string>
+    <string name="text_caff9a237dd76f36" formatted="false">"已复制本机 ID"</string>
+    <string name="text_85af86718254089b" formatted="false">"已进入仅观看模式"</string>
+    <string name="text_fd36e8a7b42d8513" formatted="false">"平板触控模式"</string>
+    <string name="text_91b3c1b567f6feae" formatted="false">"当前处于仅观看模式，可随时点击上方关闭仅观看"</string>
+    <string name="text_479947bd2aabf3e1" formatted="false">"快速启动"</string>
+    <string name="text_0542b7f63404edef" formatted="false">"我的设备"</string>
+    <string name="text_b89a0e4584f27ab5" formatted="false">"打开终端"</string>
+    <string name="text_563494b8f5b07b53" formatted="false">"打开终端 (PowerShell)"</string>
+    <string name="text_79e69f2d520e97e7" formatted="false">"按分组筛选设备"</string>
+    <string name="text_ed31fbb483ee1b0a" formatted="false">"操作"</string>
+    <string name="text_28951bf376f8ea3c" formatted="false">"支持多点触控，建议玩触屏版游戏或直接点触应用时开启"</string>
+    <string name="text_ce1d67c2703c6d43" formatted="false">"收起侧边栏"</string>
+    <string name="text_f3c32e652f6592d1" formatted="false">"文件传输"</string>
+    <string name="text_313caa84bb64cbfe" formatted="false">"文件资源管理器"</string>
+    <string name="text_e9c920892346b435" formatted="false">"文件资源管理器 (Win+E)"</string>
+    <string name="text_3cc493bc5b3b9b51" formatted="false">"新"</string>
+    <string name="text_5809b1531fd7298a" formatted="false">"旋转屏幕"</string>
+    <string name="text_2cf33e17e3eced83" formatted="false">"显示名称（例如：VS Code）"</string>
+    <string name="text_7765f27de80a8f21" formatted="false">"显示桌面 (Win+D)"</string>
+    <string name="text_3363c1e38679a323" formatted="false">"暂无已保存的可控设备"</string>
+    <string name="text_2e412e23e7fdbd2d" formatted="false">"服务器状态"</string>
+    <string name="text_f9668f59abb58334" formatted="false">"本次连接已使用数据流量"</string>
+    <string name="text_bbdfdc529ff7ec0b" formatted="false">"检测到 Windows 锁屏，正在自动解锁…"</string>
+    <string name="text_5ca85b8d1bb4a49b" formatted="false">"检测到文本输入光标 · 外接键盘已可直接输入"</string>
+    <string name="text_e5e56ab14c8e93d1" formatted="false">"检测到文本输入光标时自动弹起软键盘或激活物理键盘"</string>
+    <string name="text_bc196d42c8798331" formatted="false">"检测到输入光标自动弹出键盘"</string>
+    <string name="text_ce9a76b1db7f5fb6" formatted="false">"正在验证解锁密码…"</string>
+    <string name="text_41dd056c292a4af4" formatted="false">"添加应用"</string>
+    <string name="text_f333ab750b5fe04b" formatted="false">"添加快速启动应用"</string>
+    <string name="text_16cc1b253c919b27" formatted="false">"清除自动解锁密码"</string>
+    <string name="text_3721ebb8771a228f" formatted="false">"点击远端输入框自动弹键盘"</string>
+    <string name="text_de873a30086f43eb" formatted="false">"离线设备 {0}"</string>
+    <string name="text_523f5860b6a76a50" formatted="false">"移除该快速启动应用？"</string>
+    <string name="text_290e6d356826d064" formatted="false">"等待外设输入…"</string>
+    <string name="text_0796c123249cf169" formatted="false">"系统快捷操作"</string>
+    <string name="text_e2a76ef1f12e147f" formatted="false">"终端"</string>
+    <string name="text_6d31bf3a5a347a04" formatted="false">"绕过手机输入法直接下发硬件键码；用手机输入中文时可临时关闭"</string>
+    <string name="text_2d985bc20752bfb0" formatted="false">"自动解锁指令发送失败，请手动输入密码"</string>
+    <string name="text_a25b2ab7df66a818" formatted="false">"自定义命令行 / 程序 (Win+R)…"</string>
+    <string name="text_6def7d507d3e682d" formatted="false">"自定义快速启动"</string>
+    <string name="text_cc1f51209af68d0b" formatted="false">"自然滚动（反转滚轮方向）"</string>
+    <string name="text_e4d66087a959211e" formatted="false">"观看模式"</string>
+    <string name="text_b5c543307f0f156a" formatted="false">"解锁远程 Windows"</string>
+    <string name="text_b331f2b5a8abe133" formatted="false">"记事本"</string>
+    <string name="text_89850d8b5b7292c0" formatted="false">"该分组暂无设备"</string>
+    <string name="text_192cc83eeebcd9e9" formatted="false">"该设备专属会话设置"</string>
+    <string name="text_31af81d5b1c531be" formatted="false">"详细网络状态"</string>
+    <string name="text_66bb62ebb9b9da52" formatted="false">"请输入登录密码"</string>
+    <string name="text_7356a7649465fbe9" formatted="false">"输入 9 位设备 ID，或局域网 IP:端口 / 域名"</string>
+    <string name="text_bb90e5c49595acde" formatted="false">"输入对端设备 ID 或 IP 地址连接后，设备会自动保存在这里，支持一键进入桌面、文件传输或终端。"</string>
+    <string name="text_56e8c17fe74cdf6f" formatted="false">"输入设备 ID 或 IP 连接"</string>
+    <string name="text_12072d47dd8c1938" formatted="false">"进入桌面 ›"</string>
+    <string name="text_2a7589810d57b9b7" formatted="false">"进入远程桌面"</string>
+    <string name="text_ae55da21388df109" formatted="false">"远程 Windows 已解锁"</string>
+    <string name="text_7867fffad32c880a" formatted="false">"远程协助"</string>
+    <string name="text_9df63a8e115af503" formatted="false">"远端 Windows 处于锁屏界面。输入系统登录密码解锁，可选保存以供下次自动解锁。"</string>
+    <string name="text_8ebdb7792cc98ea2" formatted="false">"连接已锁屏 Windows 电脑时使用加密凭据自动解锁"</string>
+    <string name="text_a32f6a0e909acd3f" formatted="false">"连接远程设备"</string>
+    <string name="text_5a767b28ce1b0564" formatted="false">"退出远控"</string>
+    <string name="text_d22cf9cff5ca8676" formatted="false">"锁定电脑 (Win+L)"</string>
+    <string name="text_acb32fcd5567e4bf" formatted="false">"鼠标/键盘/解锁/服务器"</string>
+    <string name="text_a34dc213ad56b0db" formatted="false">"鼠标指针"</string>
+    <string name="text_38844b135cf70dfc" formatted="false">"更多"</string>
+    <string name="text_7a8a11ead50742a2" formatted="false">"添加"</string>
+    <string name="text_70fba17fffb72f1a" formatted="false">"解锁"</string>
+    <string name="text_ef14d9d0f1f8a9e0" formatted="false">"清除已保存密码"</string>
+    <string name="text_c747780550b2278b" formatted="false">"立即输入解锁密码"</string>
+    <string name="text_66399f35cd72cb06" formatted="false">"设置锁屏解锁密码"</string>
+    <string name="text_9a5caa438c35ce53" formatted="false">"已清除该设备的锁屏自动解锁密码"</string>
+    <string name="text_4aec844c571bffcf" formatted="false">"已加密保存锁屏解锁密码"</string>
+    <string name="text_55b5f8a29b051e91" formatted="false">"检测到远端处于 Windows 锁屏，可点击下方立即输入密码解锁。"</string>
+    <string name="text_5537587191bf5a2a" formatted="false">"已预设解锁密码；当前电脑端暂未安装锁屏凭据组件（需升级并安装定制版电脑端后，锁屏连接方可自动解锁）。"</string>
+    <string name="text_c6cb47b105f1300b" formatted="false">"当前电脑端暂未安装锁屏凭据组件（需升级并安装定制版电脑端后，锁屏连接方可自动解锁）；可先在此预设密码。"</string>
+    <string name="text_b0af04d9944d813e" formatted="false">"已加密保存解锁密码（以锁屏状态连接该 Windows 电脑时将自动解锁；已连接后锁屏可重连触发）。"</string>
+    <string name="text_1a8e3d40176e3026" formatted="false">"尚未保存锁屏解锁密码（可点击下方预先设置，或锁屏连接时在弹窗中输入）。"</string>
+    <string name="text_49122543847efb89" formatted="false">"预先使用设备密钥库加密保存当前 Windows 主机的登录密码；当以锁屏状态连接支持该功能的电脑端时将自动解锁。"</string>
+    <string name="text_71a07da3d58e30d7" formatted="false">"提示：当前电脑端暂未启用锁屏凭据服务，需安装升级后的电脑端才会自动解锁。"</string>
 </resources>

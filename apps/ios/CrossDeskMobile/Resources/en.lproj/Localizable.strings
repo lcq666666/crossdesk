@@ -416,3 +416,15 @@
 "HTTP 代理" = "HTTP proxy";
 "proxy:8080（留空直连）" = "proxy:8080 (leave blank for direct access)";
 "代理地址无效。请输入网络管理员提供的 HTTP 代理，例如 proxy.example:8080。" = "Invalid proxy address. Enter an HTTP proxy such as proxy.example:8080.";
+"清除已保存密码" = "Clear saved password";
+"立即输入解锁密码" = "Enter unlock password now";
+"设置锁屏解锁密码" = "Set lock screen password";
+"已清除该设备的锁屏自动解锁密码" = "Cleared saved Windows lock screen password for this device";
+"已加密保存锁屏解锁密码" = "Lock screen password encrypted and saved";
+"检测到远端处于 Windows 锁屏，可点击下方立即输入密码解锁。" = "Remote Windows lock screen detected. Tap below to enter the password and unlock now.";
+"已预设解锁密码；当前电脑端暂未安装锁屏凭据组件（需升级并安装定制版电脑端后，锁屏连接方可自动解锁）。" = "Unlock password preset saved; this desktop host lacks the Windows unlock credential component (install the updated desktop build for auto-unlock).";
+"当前电脑端暂未安装锁屏凭据组件（需升级并安装定制版电脑端后，锁屏连接方可自动解锁）；可先在此预设密码。" = "This desktop host lacks the Windows unlock credential component (install the updated desktop build for auto-unlock). You can preset the password here now.";
+"已加密保存解锁密码（以锁屏状态连接该 Windows 电脑时将自动解锁；已连接后锁屏可重连触发）。" = "Unlock password encrypted and saved (auto-unlock triggers when connecting while Windows is locked; reconnect after locking).";
+"尚未保存锁屏解锁密码（可点击下方预先设置，或锁屏连接时在弹窗中输入）。" = "No lock screen password saved yet. Tap below to preset it or enter when prompted on lock screen.";
+"预先使用设备密钥库加密保存当前 Windows 主机的登录密码；当以锁屏状态连接支持该功能的电脑端时将自动解锁。" = "Encrypt and store this Windows host's login password in Android Keystore for automatic unlock when connecting to the lock screen.";
+"提示：当前电脑端暂未启用锁屏凭据服务，需安装升级后的电脑端才会自动解锁。" = "Note: This desktop host does not have the lock screen credential provider enabled yet; install the updated desktop build for auto-unlock.";

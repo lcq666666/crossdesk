@@ -446,4 +446,113 @@
     <string name="text_fe51a8c86091b1e6" formatted="false">"Proxy HTTP"</string>
     <string name="text_77ce4903b926b0cc" formatted="false">"Deja el campo vacío para conectarte directamente."</string>
     <string name="text_d6c060d1b567d3bd" formatted="false">"Dirección de proxy no válida. Introduzca un proxy HTTP, como proxy.example:8080."</string>
+    <string name="text_fe04199042d5360d" formatted="false">"Contraseña de Windows"</string>
+    <string name="text_cd910bbc06d07621" formatted="false">"Contraseña de Windows incorrecta"</string>
+    <string name="text_d6a225f90ebe1c1f" formatted="false">"Contraseña de Windows incorrecta, introdúcela de nuevo"</string>
+    <string name="text_de750733ac93576a" formatted="false">"Desbloquear automáticamente la pantalla de Windows"</string>
+    <string name="text_475675417c8f1d30" formatted="false">"Administrador de tareas (Ctrl+Mayús+Esc)"</string>
+    <string name="text_aca0a9c425a74c70" formatted="false">"Ajustes de sesión y periféricos"</string>
+    <string name="text_6ecae390dd1aba06" formatted="false">"Mantener la vista fija en los bordes"</string>
+    <string name="text_95d87a2f05a7e3e4" formatted="false">"Cambiar ventana (Alt+Tab)"</string>
+    <string name="text_f96c57ac074bfd71" formatted="false">"Cambiar pantalla remota"</string>
+    <string name="text_10eba04e7163353e" formatted="false">"Guardar contraseña cifrada para autodesbloqueo"</string>
+    <string name="text_00c8569fae697677" formatted="false">"Distinguir Ctrl/Alt/Mayús/Win izq. y der."</string>
+    <string name="text_e91ce2357c82f3a0" formatted="false">"Modificadores izq./der. (Shift/Ctrl/Alt/Win)"</string>
+    <string name="text_458b6d8fcc39d175" formatted="false">"Error al enviar la solicitud de desbloqueo"</string>
+    <string name="text_b021ee6302b6f61c" formatted="false">"Dispositivos"</string>
+    <string name="text_f9314ff3beeab8a9" formatted="false">"El nombre y el comando son obligatorios"</string>
+    <string name="text_2601e4cd538301c4" formatted="false">"Comando (ej. code o cmd)"</string>
+    <string name="text_6c01a96ea61d7b81" formatted="false">"Habilitar mapeo de teclas"</string>
+    <string name="text_b9ed5fb6df3391a0" formatted="false">"En línea {0}"</string>
+    <string name="text_caa01d776dcea0c7" formatted="false">"Modo directo para teclado físico"</string>
+    <string name="text_d987076d01d90579" formatted="false">"Teclado físico directo al host"</string>
+    <string name="text_3c7f64a8995a0a4e" formatted="false">"Sensibilidad de la rueda"</string>
+    <string name="text_949926cfe6197f3c" formatted="false">"Periféricos"</string>
+    <string name="text_44096f7d0552d9f7" formatted="false">"Periféricos e interacción"</string>
+    <string name="text_6692fe717b1706fd" formatted="false">"Diagnóstico en vivo"</string>
+    <string name="text_3e4f57cef26afaa0" formatted="false">"Sensibilidad de rueda"</string>
+    <string name="text_afb63a620bdcff15" formatted="false">"Seguridad"</string>
+    <string name="text_a17305b75c69bff9" formatted="false">"Se solicitará la contraseña en el próximo bloqueo"</string>
+    <string name="text_c12f385dbcc8ac3c" formatted="false">"Ventana flotante"</string>
+    <string name="text_906fec90ace905e6" formatted="false">"Pantalla táctil"</string>
+    <string name="text_eea954b92548c541" formatted="false">"Expandir barra lateral"</string>
+    <string name="text_3c0d93f66b28da96" formatted="false">"Todas las ventanas"</string>
+    <string name="text_da83602291d742a2" formatted="false">"Mostrar todas las ventanas (Win+Tab)"</string>
+    <string name="text_caff9a237dd76f36" formatted="false">"ID del dispositivo copiado"</string>
+    <string name="text_85af86718254089b" formatted="false">"Modo solo visualización activo"</string>
+    <string name="text_fd36e8a7b42d8513" formatted="false">"Modo táctil tableta"</string>
+    <string name="text_91b3c1b567f6feae" formatted="false">"Modo solo lectura activo. Pulsa arriba para desactivar"</string>
+    <string name="text_479947bd2aabf3e1" formatted="false">"Inicio rápido"</string>
+    <string name="text_0542b7f63404edef" formatted="false">"Dispositivos"</string>
+    <string name="text_b89a0e4584f27ab5" formatted="false">"Abrir terminal"</string>
+    <string name="text_563494b8f5b07b53" formatted="false">"Abrir Terminal (PowerShell)"</string>
+    <string name="text_79e69f2d520e97e7" formatted="false">"Filtrar por grupo"</string>
+    <string name="text_ed31fbb483ee1b0a" formatted="false">"Controles"</string>
+    <string name="text_28951bf376f8ea3c" formatted="false">"Multitáctil recomendado para juegos o apps táctiles"</string>
+    <string name="text_ce1d67c2703c6d43" formatted="false">"Contraer barra lateral"</string>
+    <string name="text_f3c32e652f6592d1" formatted="false">"Archivos"</string>
+    <string name="text_313caa84bb64cbfe" formatted="false">"Explorador"</string>
+    <string name="text_e9c920892346b435" formatted="false">"Explorador (Win+E)"</string>
+    <string name="text_3cc493bc5b3b9b51" formatted="false">"Nuevo"</string>
+    <string name="text_5809b1531fd7298a" formatted="false">"Rotar"</string>
+    <string name="text_2cf33e17e3eced83" formatted="false">"Nombre visible (ej. VS Code)"</string>
+    <string name="text_7765f27de80a8f21" formatted="false">"Mostrar escritorio (Win+D)"</string>
+    <string name="text_3363c1e38679a323" formatted="false">"Aún no hay dispositivos guardados"</string>
+    <string name="text_2e412e23e7fdbd2d" formatted="false">"Estado del servidor"</string>
+    <string name="text_f9668f59abb58334" formatted="false">"Tráfico de la sesión"</string>
+    <string name="text_bbdfdc529ff7ec0b" formatted="false">"Pantalla de bloqueo detectada, desbloqueando…"</string>
+    <string name="text_5ca85b8d1bb4a49b" formatted="false">"Cursor de texto detectado · Teclado físico listo"</string>
+    <string name="text_e5e56ab14c8e93d1" formatted="false">"Abrir teclado o activar teclado físico al tocar campos de texto"</string>
+    <string name="text_bc196d42c8798331" formatted="false">"Abrir teclado automáticamente en texto"</string>
+    <string name="text_ce9a76b1db7f5fb6" formatted="false">"Verificando contraseña…"</string>
+    <string name="text_41dd056c292a4af4" formatted="false">"Añadir aplicación"</string>
+    <string name="text_f333ab750b5fe04b" formatted="false">"Añadir acceso rápido"</string>
+    <string name="text_16cc1b253c919b27" formatted="false">"Borrar contraseña guardada"</string>
+    <string name="text_3721ebb8771a228f" formatted="false">"Abrir teclado al tocar campos de texto"</string>
+    <string name="text_de873a30086f43eb" formatted="false">"Sin conexión {0}"</string>
+    <string name="text_523f5860b6a76a50" formatted="false">"¿Eliminar este acceso rápido?"</string>
+    <string name="text_290e6d356826d064" formatted="false">"Esperando entrada de periféricos…"</string>
+    <string name="text_0796c123249cf169" formatted="false">"Atajos del sistema"</string>
+    <string name="text_e2a76ef1f12e147f" formatted="false">"Terminal"</string>
+    <string name="text_6d31bf3a5a347a04" formatted="false">"Enviar teclas físicas directamente omitiendo el IME móvil"</string>
+    <string name="text_2d985bc20752bfb0" formatted="false">"Error en el desbloqueo automático, introduce la contraseña"</string>
+    <string name="text_a25b2ab7df66a818" formatted="false">"Comando personalizado (Win+R)…"</string>
+    <string name="text_6def7d507d3e682d" formatted="false">"Inicio rápido personalizado"</string>
+    <string name="text_cc1f51209af68d0b" formatted="false">"Desplazamiento natural (invertido)"</string>
+    <string name="text_e4d66087a959211e" formatted="false">"Solo ver"</string>
+    <string name="text_b5c543307f0f156a" formatted="false">"Desbloquear Windows remoto"</string>
+    <string name="text_b331f2b5a8abe133" formatted="false">"Bloc de notas"</string>
+    <string name="text_89850d8b5b7292c0" formatted="false">"No hay dispositivos en este grupo"</string>
+    <string name="text_192cc83eeebcd9e9" formatted="false">"Ajustes específicos del dispositivo"</string>
+    <string name="text_31af81d5b1c531be" formatted="false">"Detalles de red"</string>
+    <string name="text_66bb62ebb9b9da52" formatted="false">"Introduce la contraseña de inicio"</string>
+    <string name="text_7356a7649465fbe9" formatted="false">"Introduce el ID de 9 dígitos o IP:puerto / dominio"</string>
+    <string name="text_bb90e5c49595acde" formatted="false">"Los dispositivos conectados se guardan aquí para acceso directo."</string>
+    <string name="text_56e8c17fe74cdf6f" formatted="false">"Conectar por ID o IP"</string>
+    <string name="text_12072d47dd8c1938" formatted="false">"Entrar al escritorio ›"</string>
+    <string name="text_2a7589810d57b9b7" formatted="false">"Abrir escritorio remoto"</string>
+    <string name="text_ae55da21388df109" formatted="false">"Windows remoto desbloqueado"</string>
+    <string name="text_7867fffad32c880a" formatted="false">"Asistencia"</string>
+    <string name="text_9df63a8e115af503" formatted="false">"El equipo Windows está bloqueado. Introduce su contraseña para desbloquear."</string>
+    <string name="text_8ebdb7792cc98ea2" formatted="false">"Desbloquear Windows automáticamente con credenciales cifradas"</string>
+    <string name="text_a32f6a0e909acd3f" formatted="false">"Conectar dispositivo"</string>
+    <string name="text_5a767b28ce1b0564" formatted="false">"Salir"</string>
+    <string name="text_d22cf9cff5ca8676" formatted="false">"Bloquear PC (Win+L)"</string>
+    <string name="text_acb32fcd5567e4bf" formatted="false">"Ratón, teclado, desbloqueo y servidor"</string>
+    <string name="text_a34dc213ad56b0db" formatted="false">"Puntero de ratón"</string>
+    <string name="text_38844b135cf70dfc" formatted="false">"Más"</string>
+    <string name="text_7a8a11ead50742a2" formatted="false">"Agregar"</string>
+    <string name="text_70fba17fffb72f1a" formatted="false">"Desbloquear"</string>
+    <string name="text_ef14d9d0f1f8a9e0" formatted="false">"Borrar contraseña guardada"</string>
+    <string name="text_c747780550b2278b" formatted="false">"Introducir contraseña ahora"</string>
+    <string name="text_66399f35cd72cb06" formatted="false">"Configurar contraseña de bloqueo"</string>
+    <string name="text_9a5caa438c35ce53" formatted="false">"Contraseña de desbloqueo de Windows borrada para este dispositivo"</string>
+    <string name="text_4aec844c571bffcf" formatted="false">"Contraseña cifrada y guardada"</string>
+    <string name="text_55b5f8a29b051e91" formatted="false">"Pantalla de bloqueo de Windows detectada. Pulsa abajo para desbloquear ahora."</string>
+    <string name="text_5537587191bf5a2a" formatted="false">"Contraseña preconfigurada; falta el componente de desbloqueo en el PC (instala la versión actualizada de escritorio)."</string>
+    <string name="text_c6cb47b105f1300b" formatted="false">"El PC no tiene el componente de desbloqueo de Windows (requiere versión actualizada). Puedes preconfigurar la contraseña aquí."</string>
+    <string name="text_b0af04d9944d813e" formatted="false">"Contraseña cifrada y guardada (se desbloquea automáticamente al conectar con Windows bloqueado)."</string>
+    <string name="text_1a8e3d40176e3026" formatted="false">"Aún no hay contraseña guardada. Configúrala abajo o introdúcela al conectar."</string>
+    <string name="text_49122543847efb89" formatted="false">"Cifra y guarda la contraseña de Windows en el almacén de claves para desbloquear automáticamente."</string>
+    <string name="text_71a07da3d58e30d7" formatted="false">"Nota: El proveedor de credenciales aún no está activo en este PC; instala la versión actualizada."</string>
 </resources>

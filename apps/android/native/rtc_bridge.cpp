@@ -3,6 +3,7 @@
 #include <android/native_window_jni.h>
 #include <libyuv.h>
 #include <minirtc.h>
+#include <openssl/crypto.h>
 #include <remote_action.h>
 #include <app_version.h>
 #include <stream_names.h>
@@ -68,6 +69,19 @@ struct Session {
   std::atomic<int> display{0};
   std::atomic<bool> surface_ready{false};
   std::atomic<uint64_t> video_generation{0};
+  std::atomic<int> last_cursor_shape{-1};
+  std::mutex unlock_mutex;
+  std::string last_challenge_nonce;
+  std::optional<mobile_controller::DeviceTrustIdentity::WindowsUnlockOffer> pending_unlock_offer;
+  std::string UnlockRoute() const {
+    if (remote.find(':') != std::string::npos) {
+      const auto binding = direct.UnlockChannelBinding();
+      if (binding.empty()) return {};
+      return json::array({"lan", binding}).dump();
+    }
+    const bool self_hosted = (host != "api.crossdesk.cn" || port != 9099);
+    return json::array({"signal", self_hosted, host, port, remote}).dump();
+  }
   std::mutex render_mutex;
   ANativeWindow* window = nullptr;
   uint32_t width = 0, height = 0;
@@ -221,11 +235,71 @@ void Data(const char* data, size_t size, const char*, size_t,
   const std::string name(stream, stream_size);
   if (name == kFileStream) { ctx->owner->files.Receive(data, size); return; }
   if (name == kFileFeedbackStream) { ctx->owner->files.Ack(data, size); return; }
+  if (name == kMouseStream) {
+    if (auto cursor_event = android_controller::CursorStateEventFromMouseMessage(
+            std::string_view(data, size))) {
+      const int shape = cursor_event->value("shape", 0);
+      if (ctx->owner->last_cursor_shape.exchange(shape) != shape) {
+        ctx->owner->Event(13, *cursor_event);
+      }
+    }
+    return;
+  }
   if (name == kControlStream) {
-    if (auto proof = ctx->owner->trust->ChallengeResponse(std::string_view(data, size),
-            ctx->owner->controller_login.substr(2), "CrossDesk Android")) {
+    const std::string_view payload(data, size);
+    if (auto proof = ctx->owner->trust->ChallengeResponse(payload,
+            ctx->owner->controller_login.substr(2), "CrossDesk Android", true)) {
+      if (!proof->empty()) {
+        const auto parsed = json::parse(*proof, nullptr, false);
+        if (parsed.is_object() && parsed.contains("nonce") && parsed["nonce"].is_string()) {
+          std::lock_guard<std::mutex> lock(ctx->owner->unlock_mutex);
+          ctx->owner->last_challenge_nonce = parsed["nonce"].get<std::string>();
+        }
+      }
       ctx->owner->Send(kControlStream, *proof);
       return;
+    }
+    if (payload.find("device_trust_windows_unlock") != std::string_view::npos) {
+      const auto parsed = json::parse(payload.begin(), payload.end(), nullptr, false);
+      if (parsed.is_object() && parsed.value("type", "") == "device_trust_windows_unlock") {
+        const auto op = parsed.value("op", "");
+        if (op == "offer") {
+          std::string expected_nonce;
+          {
+            std::lock_guard<std::mutex> lock(ctx->owner->unlock_mutex);
+            expected_nonce = ctx->owner->last_challenge_nonce;
+          }
+          const auto route = ctx->owner->UnlockRoute();
+          if (auto offer = mobile_controller::DeviceTrustIdentity::VerifyWindowsUnlockOffer(
+                  payload, route, expected_nonce)) {
+            {
+              std::lock_guard<std::mutex> lock(ctx->owner->unlock_mutex);
+              ctx->owner->pending_unlock_offer = *offer;
+            }
+            ctx->owner->Event(12, {{"op", "offer"}, {"nonce", offer->nonce},
+                                   {"host", offer->host_key}, {"account", offer->account}});
+          }
+        } else if (op == "result") {
+          std::optional<mobile_controller::DeviceTrustIdentity::WindowsUnlockOffer> offer;
+          {
+            std::lock_guard<std::mutex> lock(ctx->owner->unlock_mutex);
+            offer = ctx->owner->pending_unlock_offer;
+          }
+          if (offer) {
+            if (auto status = mobile_controller::DeviceTrustIdentity::VerifyWindowsUnlockResult(
+                    payload, *offer)) {
+              if (*status == "accepted" || *status == "expired") {
+                std::lock_guard<std::mutex> lock(ctx->owner->unlock_mutex);
+                ctx->owner->pending_unlock_offer.reset();
+              }
+              ctx->owner->Event(12, {{"op", "result"}, {"status", *status},
+                                     {"nonce", offer->nonce}, {"host", offer->host_key},
+                                     {"account", offer->account}});
+            }
+          }
+        }
+        return;
+      }
     }
     RemoteAction action{};
     if (action.from_json(std::string(data, size))) {
@@ -466,7 +540,7 @@ extern "C" JNIEXPORT void JNICALL JNI_METHOD(nReady)(JNIEnv* env, jclass, jlong 
     if (!env->ExceptionCheck())
       ParseDisplayResolutionPreferences(bytes, action.preferred_display_resolutions);
   }
-  s->Send(kControlStream, mobile_controller::DeviceTrustIdentity::Advertise(action.to_json()));
+  s->Send(kControlStream, mobile_controller::DeviceTrustIdentity::Advertise(action.to_json(), true));
   FreeRemoteAction(action);
 }
 extern "C" JNIEXPORT void JNICALL JNI_METHOD(nTouch)(
@@ -489,13 +563,41 @@ extern "C" JNIEXPORT void JNICALL JNI_METHOD(nTouch)(
   session->Send(kMouseStream, frame.to_json());
 }
 extern "C" JNIEXPORT void JNICALL JNI_METHOD(nPointer)(
-    JNIEnv*, jclass, jlong handle, jfloat x, jfloat y, jint flag, jint wheel) {
-  auto* s = From(handle); if (!s || flag < 0 || flag > 8) return;
-  RemoteAction action{}; action.type = mouse;
-  action.m = {std::clamp(x, 0.f, 1.f), std::clamp(y, 0.f, 1.f), wheel, static_cast<MouseFlag>(flag)};
-  s->game_pointer.x = action.m.x; s->game_pointer.y = action.m.y;
+    JNIEnv*, jclass, jlong handle, jfloat x, jfloat y, jint flag, jint wheel, jint wheel_delta) {
+  auto* s = From(handle); if (!s) return;
+  const std::string message =
+      android_controller::AbsoluteMouseMessage(x, y, flag, wheel, wheel_delta);
+  if (message.empty()) return;
+  s->game_pointer.x = std::clamp(x, 0.f, 1.f);
+  s->game_pointer.y = std::clamp(y, 0.f, 1.f);
   s->TrackMouseButton(flag, Session::ButtonState::absolute_down);
-  s->Send(kMouseStream, action.to_json());
+  s->Send(kMouseStream, message);
+}
+extern "C" JNIEXPORT jboolean JNICALL JNI_METHOD(nSubmitWindowsUnlock)(
+    JNIEnv* env, jclass, jlong handle, jstring nonce, jbyteArray password_bytes) {
+  auto* s = From(handle);
+  if (!s || !s->controller || s->stopping || !nonce || !password_bytes) return false;
+  const auto size = env->GetArrayLength(password_bytes);
+  if (size <= 0 || size > 1024) return false;
+  std::string password(static_cast<size_t>(size), '\0');
+  struct Clean {
+    std::string& value;
+    ~Clean() {
+      if (!value.empty()) OPENSSL_cleanse(value.data(), value.size());
+    }
+  } clean{password};
+  env->GetByteArrayRegion(password_bytes, 0, size, reinterpret_cast<jbyte*>(password.data()));
+  if (env->ExceptionCheck()) return false;
+  std::optional<mobile_controller::DeviceTrustIdentity::WindowsUnlockOffer> offer;
+  {
+    std::lock_guard<std::mutex> lock(s->unlock_mutex);
+    offer = s->pending_unlock_offer;
+  }
+  const auto expected_nonce = String(env, nonce);
+  if (!offer || offer->nonce != expected_nonce) return false;
+  const auto submit = mobile_controller::DeviceTrustIdentity::SealWindowsUnlockSubmit(*offer, password);
+  if (!submit) return false;
+  return MiniRtcSendReliableDataFrame(s->controller, submit->data(), submit->size(), kControlStream) == 0;
 }
 extern "C" JNIEXPORT jstring JNICALL JNI_METHOD(gameLayout)(JNIEnv* env, jclass, jbyteArray request) {
   if (!request || env->GetArrayLength(request) > 1024 * 1024) return nullptr;
@@ -511,9 +613,10 @@ extern "C" JNIEXPORT void JNICALL JNI_METHOD(nGameInput)(
   }
 }
 extern "C" JNIEXPORT void JNICALL JNI_METHOD(nPointerRelative)(
-    JNIEnv*, jclass, jlong handle, jint flag, jfloat dx, jfloat dy, jint wheel) {
+    JNIEnv*, jclass, jlong handle, jint flag, jfloat dx, jfloat dy, jint wheel, jint wheel_delta) {
   auto* s = From(handle); if (!s) return;
-  const std::string message = android_controller::RelativeMouseMessage(flag, dx, dy, wheel);
+  const std::string message =
+      android_controller::RelativeMouseMessage(flag, dx, dy, wheel, wheel_delta);
   if (message.empty()) return;
   s->TrackMouseButton(flag, Session::ButtonState::relative_down);
   s->Send(kMouseStream, message);

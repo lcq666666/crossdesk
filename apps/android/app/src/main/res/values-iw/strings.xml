@@ -446,4 +446,113 @@
     <string name="text_fe51a8c86091b1e6" formatted="false">"שרת Proxy מסוג HTTP"</string>
     <string name="text_77ce4903b926b0cc" formatted="false">"לחיבור ישיר יש להשאיר את השדה ריק."</string>
     <string name="text_d6c060d1b567d3bd" formatted="false">"כתובת ה־Proxy אינה תקינה. יש להזין כתובת HTTP Proxy, למשל proxy.example:8080."</string>
+    <string name="text_fe04199042d5360d" formatted="false">"סיסמת הכניסה של Windows"</string>
+    <string name="text_cd910bbc06d07621" formatted="false">"סיסמת הכניסה ל-Windows שגויה"</string>
+    <string name="text_d6a225f90ebe1c1f" formatted="false">"סיסמת Windows שגויה, נסה להזין שוב"</string>
+    <string name="text_de750733ac93576a" formatted="false">"שחרור אוטומטי של מסך הנעילה ב-Windows"</string>
+    <string name="text_475675417c8f1d30" formatted="false">"מנהל המשימות (Ctrl+Shift+Esc)"</string>
+    <string name="text_aca0a9c425a74c70" formatted="false">"הגדרות הפעלה וציוד היקפי"</string>
+    <string name="text_6ecae390dd1aba06" formatted="false">"שמור על התצוגה קבועה בקצוות"</string>
+    <string name="text_95d87a2f05a7e3e4" formatted="false">"החלף חלון (Alt+Tab)"</string>
+    <string name="text_f96c57ac074bfd71" formatted="false">"החלף צג מרוחק"</string>
+    <string name="text_10eba04e7163353e" formatted="false">"שמור סיסמה מוצפנת לשחרור אוטומטי"</string>
+    <string name="text_00c8569fae697677" formatted="false">"הבחן בין Ctrl/Alt/Shift/Win ימני ושמאלי"</string>
+    <string name="text_e91ce2357c82f3a0" formatted="false">"מקשי שינוי שמאל/ימין (Shift/Ctrl/Alt/Win)"</string>
+    <string name="text_458b6d8fcc39d175" formatted="false">"שליחת בקשת השחרור נכשלה, נסה שוב"</string>
+    <string name="text_b021ee6302b6f61c" formatted="false">"התקנים בשליטה"</string>
+    <string name="text_f9314ff3beeab8a9" formatted="false">"השם והפקודה אינם יכולים להיות ריקים"</string>
+    <string name="text_2601e4cd538301c4" formatted="false">"פקודת הפעלה (למשל code או cmd)"</string>
+    <string name="text_6c01a96ea61d7b81" formatted="false">"הפעל מיפוי מקשים"</string>
+    <string name="text_b9ed5fb6df3391a0" formatted="false">"מחוברים {0}"</string>
+    <string name="text_caa01d776dcea0c7" formatted="false">"מעבר ישיר למקלדת חומרה חיצונית"</string>
+    <string name="text_d987076d01d90579" formatted="false">"העברה ישירה של מקלדת חומרה"</string>
+    <string name="text_3c7f64a8995a0a4e" formatted="false">"רגישות גלגלת עכבר חיצוני"</string>
+    <string name="text_949926cfe6197f3c" formatted="false">"ציוד היקפי"</string>
+    <string name="text_44096f7d0552d9f7" formatted="false">"ציוד היקפי וקלט"</string>
+    <string name="text_6692fe717b1706fd" formatted="false">"אבחון קלט בזמן אמת"</string>
+    <string name="text_3e4f57cef26afaa0" formatted="false">"רגישות גלגלת"</string>
+    <string name="text_afb63a620bdcff15" formatted="false">"אבטחה"</string>
+    <string name="text_a17305b75c69bff9" formatted="false">"הסיסמה השמורה נמחקה; תתבקש להזין אותה שוב"</string>
+    <string name="text_c12f385dbcc8ac3c" formatted="false">"תמונה בתוך תמונה"</string>
+    <string name="text_906fec90ace905e6" formatted="false">"מסך מגע"</string>
+    <string name="text_eea954b92548c541" formatted="false">"הרחב סרגל צד"</string>
+    <string name="text_3c0d93f66b28da96" formatted="false">"כל החלונות"</string>
+    <string name="text_da83602291d742a2" formatted="false">"הצג את כל החלונות (Win+Tab)"</string>
+    <string name="text_caff9a237dd76f36" formatted="false">"מזהה ההתקן הועתק"</string>
+    <string name="text_85af86718254089b" formatted="false">"מצב צפייה בלבד פעיל"</string>
+    <string name="text_fd36e8a7b42d8513" formatted="false">"מצב מגע לטאבלט"</string>
+    <string name="text_91b3c1b567f6feae" formatted="false">"מצב צפייה בלבד פעיל; לחץ למעלה לביטול"</string>
+    <string name="text_479947bd2aabf3e1" formatted="false">"הפעלה מהירה"</string>
+    <string name="text_0542b7f63404edef" formatted="false">"התקנים"</string>
+    <string name="text_b89a0e4584f27ab5" formatted="false">"פתח מסוף"</string>
+    <string name="text_563494b8f5b07b53" formatted="false">"פתח מסוף (PowerShell)"</string>
+    <string name="text_79e69f2d520e97e7" formatted="false">"סנן התקנים לפי קבוצה"</string>
+    <string name="text_ed31fbb483ee1b0a" formatted="false">"בקרה"</string>
+    <string name="text_28951bf376f8ea3c" formatted="false">"תמיכה במגע מרובה למשחקים ואפליקציות מגע"</string>
+    <string name="text_ce1d67c2703c6d43" formatted="false">"כווץ סרגל צד"</string>
+    <string name="text_f3c32e652f6592d1" formatted="false">"העברת קבצים"</string>
+    <string name="text_313caa84bb64cbfe" formatted="false">"סייר הקבצים"</string>
+    <string name="text_e9c920892346b435" formatted="false">"סייר הקבצים (Win+E)"</string>
+    <string name="text_3cc493bc5b3b9b51" formatted="false">"חדש"</string>
+    <string name="text_5809b1531fd7298a" formatted="false">"סובב מסך"</string>
+    <string name="text_2cf33e17e3eced83" formatted="false">"שם תצוגה (למשל VS Code)"</string>
+    <string name="text_7765f27de80a8f21" formatted="false">"הצג שולחן עבודה (Win+D)"</string>
+    <string name="text_3363c1e38679a323" formatted="false">"עדיין אין התקנים שמורים"</string>
+    <string name="text_2e412e23e7fdbd2d" formatted="false">"מצב שרת"</string>
+    <string name="text_f9668f59abb58334" formatted="false">"נפח תעבורה בהפעלה זו"</string>
+    <string name="text_bbdfdc529ff7ec0b" formatted="false">"זוהה מסך נעילה של Windows, משחרר…"</string>
+    <string name="text_5ca85b8d1bb4a49b" formatted="false">"זוהה סמן טקסט · מקלדת החומרה מוכנה להקלדה"</string>
+    <string name="text_e5e56ab14c8e93d1" formatted="false">"פתח מקלדת או הפעל מקלדת חומרה בזיהוי שדה טקסט"</string>
+    <string name="text_bc196d42c8798331" formatted="false">"הצג מקלדת אוטומטית בסמן טקסט"</string>
+    <string name="text_ce9a76b1db7f5fb6" formatted="false">"מאמת סיסמת שחרור…"</string>
+    <string name="text_41dd056c292a4af4" formatted="false">"הוסף יישום"</string>
+    <string name="text_f333ab750b5fe04b" formatted="false">"הוסף יישום להפעלה מהירה"</string>
+    <string name="text_16cc1b253c919b27" formatted="false">"נקה סיסמת שחרור שמורה"</string>
+    <string name="text_3721ebb8771a228f" formatted="false">"פתח מקלדת אוטומטית בלחיצה על שדה טקסט"</string>
+    <string name="text_de873a30086f43eb" formatted="false">"לא מקוונים {0}"</string>
+    <string name="text_523f5860b6a76a50" formatted="false">"להסיר קיצור דרך זה מההפעלה המהירה?"</string>
+    <string name="text_290e6d356826d064" formatted="false">"ממתין לקלט מציוד היקפי…"</string>
+    <string name="text_0796c123249cf169" formatted="false">"קיצורי מערכת"</string>
+    <string name="text_e2a76ef1f12e147f" formatted="false">"מסוף"</string>
+    <string name="text_6d31bf3a5a347a04" formatted="false">"עוקף את מקלדת הטלפון ושולח קודי מקשים ישירות"</string>
+    <string name="text_2d985bc20752bfb0" formatted="false">"שליחת השחרור האוטומטי נכשלה, הזן סיסמה ידנית"</string>
+    <string name="text_a25b2ab7df66a818" formatted="false">"פקודה / תוכנית מותאמת אישית (Win+R)…"</string>
+    <string name="text_6def7d507d3e682d" formatted="false">"הפעלה מהירה מותאמת אישית"</string>
+    <string name="text_cc1f51209af68d0b" formatted="false">"גלילה טבעית (הפוך כיוון גלגלת)"</string>
+    <string name="text_e4d66087a959211e" formatted="false">"מצב צפייה"</string>
+    <string name="text_b5c543307f0f156a" formatted="false">"שחרר נעילת Windows מרוחק"</string>
+    <string name="text_b331f2b5a8abe133" formatted="false">"פנקס רשימות"</string>
+    <string name="text_89850d8b5b7292c0" formatted="false">"אין התקנים בקבוצה זו"</string>
+    <string name="text_192cc83eeebcd9e9" formatted="false">"הגדרות הפעלה ספציפיות להתקן"</string>
+    <string name="text_31af81d5b1c531be" formatted="false">"פרטי רשת מתקדמים"</string>
+    <string name="text_66bb62ebb9b9da52" formatted="false">"אנא הזן סיסמת כניסה"</string>
+    <string name="text_7356a7649465fbe9" formatted="false">"הזן מזהה בן 9 ספרות או כתובת IP:פורט / דומיין"</string>
+    <string name="text_bb90e5c49595acde" formatted="false">"התקנים מחוברים נשמרים כאן לגישה מהירה לשולחן העבודה, קבצים ומסוף."</string>
+    <string name="text_56e8c17fe74cdf6f" formatted="false">"התחבר לפי מזהה או IP"</string>
+    <string name="text_12072d47dd8c1938" formatted="false">"כניסה לשולחן העבודה ›"</string>
+    <string name="text_2a7589810d57b9b7" formatted="false">"היכנס לשולחן העבודה המרוחק"</string>
+    <string name="text_ae55da21388df109" formatted="false">"נעילת ה-Windows המרוחק שוחררה"</string>
+    <string name="text_7867fffad32c880a" formatted="false">"סיוע מרחוק"</string>
+    <string name="text_9df63a8e115af503" formatted="false">"מחשב ה-Windows המרוחק נעול. הזן סיסמה לשחרור ושמור לאפשרות שחרור אוטומטי."</string>
+    <string name="text_8ebdb7792cc98ea2" formatted="false">"שחרר אוטומטית מחשבי Windows נעולים עם פרטי התחברות מוצפנים"</string>
+    <string name="text_a32f6a0e909acd3f" formatted="false">"התחבר להתקן מרוחק"</string>
+    <string name="text_5a767b28ce1b0564" formatted="false">"נתק"</string>
+    <string name="text_d22cf9cff5ca8676" formatted="false">"נעל מחשב (Win+L)"</string>
+    <string name="text_acb32fcd5567e4bf" formatted="false">"עכבר, מקלדת, שחרור ושרת"</string>
+    <string name="text_a34dc213ad56b0db" formatted="false">"סמן עכבר"</string>
+    <string name="text_38844b135cf70dfc" formatted="false">"עוד"</string>
+    <string name="text_7a8a11ead50742a2" formatted="false">"הוספה"</string>
+    <string name="text_70fba17fffb72f1a" formatted="false">"ביטול נעילה"</string>
+    <string name="text_ef14d9d0f1f8a9e0" formatted="false">"נקה סיסמה שמורה"</string>
+    <string name="text_c747780550b2278b" formatted="false">"הזן סיסמת ביטול נעילה כעת"</string>
+    <string name="text_66399f35cd72cb06" formatted="false">"הגדר סיסמת מסך נעילה"</string>
+    <string name="text_9a5caa438c35ce53" formatted="false">"סיסמת ביטול הנעילה השמורה של Windows נמחקה עבור מכשיר זה"</string>
+    <string name="text_4aec844c571bffcf" formatted="false">"סיסמת ביטול הנעילה הוצפנה ונשמרה"</string>
+    <string name="text_55b5f8a29b051e91" formatted="false">"זוהה מסך נעילה של Windows במחשב המרוחק. הקש למטה להזנת הסיסמה."</string>
+    <string name="text_5537587191bf5a2a" formatted="false">"הסיסמה נשמרה מראש; למחשב המרוחק חסר רכיב ביטול הנעילה של Windows (נדרש עדכון גרסת שולחן העבודה)."</string>
+    <string name="text_c6cb47b105f1300b" formatted="false">"למחשב המרוחק חסר רכיב ביטול הנעילה של Windows (נדרשת גרסה מעודכנת). ניתן להגדיר סיסמה מראש כאן."</string>
+    <string name="text_b0af04d9944d813e" formatted="false">"סיסמת ביטול הנעילה הוצפנה ונשמרה (תופעל אוטומטית בעת התחברות למחשב נעול)."</string>
+    <string name="text_1a8e3d40176e3026" formatted="false">"טרם נשמרה סיסמת ביטול נעילה. הקש למטה להגדרה מראש או הזן בחלון הנעילה."</string>
+    <string name="text_49122543847efb89" formatted="false">"הצפן ושמור את סיסמת הכניסה ל-Windows במאגר המפתחות של המכשיר לביטול נעילה אוטומטי."</string>
+    <string name="text_71a07da3d58e30d7" formatted="false">"הערה: ספק האישורים למסך הנעילה אינו פעיל עדיין במחשב זה; התקן את הגרסה המעודכנת."</string>
 </resources>

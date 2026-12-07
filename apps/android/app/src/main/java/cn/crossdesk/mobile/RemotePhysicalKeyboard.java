@@ -14,26 +14,39 @@ import java.util.function.IntPredicate;
 final class RemotePhysicalKeyboard {
     interface Sender { void key(int code, boolean down); }
 
-    private static final int TAB = 0x09, SHIFT = 0x10, CTRL = 0x11, ALT = 0x12, WIN = 0x5B;
+    private static final int TAB = 0x09, SHIFT = 0x10, CTRL = 0x11, ALT = 0x12, WIN = 0x5B, RWIN = 0x5C;
+    private static final int LSHIFT = 0xA0, RSHIFT = 0xA1, LCTRL = 0xA2, RCTRL = 0xA3, LALT = 0xA4, RALT = 0xA5;
     private static final int SCAN_ESC = 1; // Linux input-event-codes.h: KEY_ESC
     private final Sender sender;
     private final Map<Long, Press> presses = new HashMap<>();
     // Different keys/devices can own the same remote code. Keep first-down order for cleanup.
     private final Set<Integer> held = new LinkedHashSet<>();
-    private boolean rightCtrlAsWin, altCapsAsAltTab;
+    private boolean rightCtrlAsWin, altCapsAsAltTab, sideSpecificModifiers = true, directPassthrough = true;
 
     RemotePhysicalKeyboard(Sender sender) { this.sender = sender; }
 
     void setRightCtrlAsWin(boolean enabled) { rightCtrlAsWin = enabled; }
     void setAltCapsAsAltTab(boolean enabled) { altCapsAsAltTab = enabled; }
+    void setSideSpecificModifiers(boolean enabled) { sideSpecificModifiers = enabled; }
+    void setDirectPassthrough(boolean enabled) { directPassthrough = enabled; }
+    boolean isDirectPassthrough() { return directPassthrough; }
 
-    boolean hasShortcutModifier() { return held.contains(CTRL) || held.contains(ALT) || held.contains(WIN); }
+    boolean hasShortcutModifier() {
+        return held.contains(CTRL) || held.contains(LCTRL) || held.contains(RCTRL)
+                || held.contains(ALT) || held.contains(LALT) || held.contains(RALT)
+                || held.contains(WIN) || held.contains(RWIN);
+    }
     boolean isHeld(int code) { return held.contains(code); }
 
     boolean down(KeyEvent event, boolean hardware, IntPredicate forwardNewPress) {
-        int device = event.getDeviceId(), key = event.getKeyCode();
+        return down(event.getDeviceId(), event.getKeyCode(), event.getRepeatCount(),
+                isEscBack(event), hardware, forwardNewPress);
+    }
+
+    boolean down(int device, int key, int repeatCount, boolean escBack, boolean hardware,
+                 IntPredicate forwardNewPress) {
         long id = identity(device, key);
-        if (event.getRepeatCount() != 0) {
+        if (repeatCount != 0) {
             Press existing = presses.get(id);
             if (existing == null) return false;
             if (existing.repeatable) sender.key(existing.code, true);
@@ -44,10 +57,12 @@ final class RemotePhysicalKeyboard {
 
         boolean capsAsTab = hardware && altCapsAsAltTab && key == KeyEvent.KEYCODE_CAPS_LOCK
                 && (isPhysicalAlt(device, KeyEvent.KEYCODE_ALT_LEFT) || isPhysicalAlt(device, KeyEvent.KEYCODE_ALT_RIGHT));
-        int code = KeyMap.windowsCode(key);
+        int code = (hardware && sideSpecificModifiers)
+                ? KeyMap.physicalWindowsCode(key)
+                : KeyMap.windowsCode(key);
         if (capsAsTab) code = TAB;
         else if (hardware && rightCtrlAsWin && key == KeyEvent.KEYCODE_CTRL_RIGHT) code = WIN;
-        else if (isEscBack(event)) code = 0x1B;
+        else if (escBack) code = 0x1B;
         if (code == 0 || !forwardNewPress.test(code)) return false;
 
         // Alt is already held remotely. Replace only Caps, and cycle once per press even if
@@ -86,7 +101,7 @@ final class RemotePhysicalKeyboard {
 
     private boolean isPhysicalAlt(int device, int key) {
         Press press = presses.get(identity(device, key));
-        return press != null && press.hardware && press.code == ALT;
+        return press != null && press.hardware && (press.code == ALT || press.code == LALT || press.code == RALT);
     }
 
     // A compatibility layer can preserve the physical scan code but lose the device ID.
@@ -96,7 +111,8 @@ final class RemotePhysicalKeyboard {
     }
 
     private static boolean modifier(int code) {
-        return code == SHIFT || code == CTRL || code == ALT || code == WIN;
+        return code == SHIFT || code == CTRL || code == ALT || code == WIN || code == RWIN
+                || (code >= LSHIFT && code <= RALT);
     }
 
     private static long identity(int device, int key) { return ((long) device << 32) | (key & 0xffffffffL); }

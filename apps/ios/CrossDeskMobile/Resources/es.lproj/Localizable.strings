@@ -416,3 +416,15 @@
 "HTTP 代理" = "Proxy HTTP";
 "proxy:8080（留空直连）" = "proxy:8080 (vacío para conexión directa)";
 "代理地址无效。请输入网络管理员提供的 HTTP 代理，例如 proxy.example:8080。" = "Dirección de proxy no válida. Introduzca un proxy HTTP, como proxy.example:8080.";
+"清除已保存密码" = "Borrar contraseña guardada";
+"立即输入解锁密码" = "Introducir contraseña ahora";
+"设置锁屏解锁密码" = "Configurar contraseña de bloqueo";
+"已清除该设备的锁屏自动解锁密码" = "Contraseña de desbloqueo de Windows borrada para este dispositivo";
+"已加密保存锁屏解锁密码" = "Contraseña cifrada y guardada";
+"检测到远端处于 Windows 锁屏，可点击下方立即输入密码解锁。" = "Pantalla de bloqueo de Windows detectada. Pulsa abajo para desbloquear ahora.";
+"已预设解锁密码；当前电脑端暂未安装锁屏凭据组件（需升级并安装定制版电脑端后，锁屏连接方可自动解锁）。" = "Contraseña preconfigurada; falta el componente de desbloqueo en el PC (instala la versión actualizada de escritorio).";
+"当前电脑端暂未安装锁屏凭据组件（需升级并安装定制版电脑端后，锁屏连接方可自动解锁）；可先在此预设密码。" = "El PC no tiene el componente de desbloqueo de Windows (requiere versión actualizada). Puedes preconfigurar la contraseña aquí.";
+"已加密保存解锁密码（以锁屏状态连接该 Windows 电脑时将自动解锁；已连接后锁屏可重连触发）。" = "Contraseña cifrada y guardada (se desbloquea automáticamente al conectar con Windows bloqueado).";
+"尚未保存锁屏解锁密码（可点击下方预先设置，或锁屏连接时在弹窗中输入）。" = "Aún no hay contraseña guardada. Configúrala abajo o introdúcela al conectar.";
+"预先使用设备密钥库加密保存当前 Windows 主机的登录密码；当以锁屏状态连接支持该功能的电脑端时将自动解锁。" = "Cifra y guarda la contraseña de Windows en el almacén de claves para desbloquear automáticamente.";
+"提示：当前电脑端暂未启用锁屏凭据服务，需安装升级后的电脑端才会自动解锁。" = "Nota: El proveedor de credenciales aún no está activo en este PC; instala la versión actualizada.";

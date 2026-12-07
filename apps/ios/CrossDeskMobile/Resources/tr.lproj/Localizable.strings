@@ -416,3 +416,15 @@
 "HTTP 代理" = "HTTP proxy";
 "proxy:8080（留空直连）" = "proxy:8080 (doğrudan bağlantı için boş bırakın)";
 "代理地址无效。请输入网络管理员提供的 HTTP 代理，例如 proxy.example:8080。" = "Geçersiz proxy adresi. proxy.example:8080 gibi bir HTTP proxy girin.";
+"清除已保存密码" = "Kayıtlı parolayı temizle";
+"立即输入解锁密码" = "Kilit açma parolasını şimdi gir";
+"设置锁屏解锁密码" = "Kilit ekranı parolasını ayarla";
+"已清除该设备的锁屏自动解锁密码" = "Bu cihaz için kayıtlı Windows kilit parolası temizlendi";
+"已加密保存锁屏解锁密码" = "Kilit açma parolası şifrelenip kaydedildi";
+"检测到远端处于 Windows 锁屏，可点击下方立即输入密码解锁。" = "Uzak Windows kilit ekranı algılandı. Kilidi açmak için aşağıya dokunun.";
+"已预设解锁密码；当前电脑端暂未安装锁屏凭据组件（需升级并安装定制版电脑端后，锁屏连接方可自动解锁）。" = "Parola kaydedildi; bilgisayarda Windows kilit açma bileşeni eksik (güncel masaüstü sürümü gerekir).";
+"当前电脑端暂未安装锁屏凭据组件（需升级并安装定制版电脑端后，锁屏连接方可自动解锁）；可先在此预设密码。" = "Bilgisayarda Windows kilit açma bileşeni eksik (güncel masaüstü sürümü gerekir). Parolayı şimdi buradan kaydedebilirsiniz.";
+"已加密保存解锁密码（以锁屏状态连接该 Windows 电脑时将自动解锁；已连接后锁屏可重连触发）。" = "Kilit açma parolası şifrelenip kaydedildi (kilitli Windows'a bağlanırken otomatik açılır).";
+"尚未保存锁屏解锁密码（可点击下方预先设置，或锁屏连接时在弹窗中输入）。" = "Henüz kayıtlı kilit açma parolası yok. Aşağıdan ayarlayın veya kilit ekranında girin.";
+"预先使用设备密钥库加密保存当前 Windows 主机的登录密码；当以锁屏状态连接支持该功能的电脑端时将自动解锁。" = "Kilit ekranına bağlanırken otomatik açmak için bu Windows parolasını şifreli olarak kaydedin.";
+"提示：当前电脑端暂未启用锁屏凭据服务，需安装升级后的电脑端才会自动解锁。" = "Not: Bu bilgisayarda kilit ekranı kimlik bilgisi sağlayıcısı henüz etkin değil; güncel masaüstü sürümünü kurun.";

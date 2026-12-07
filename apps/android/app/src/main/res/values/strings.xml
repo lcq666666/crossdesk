@@ -446,4 +446,113 @@
     <string name="text_fe51a8c86091b1e6" formatted="false">"HTTP proxy"</string>
     <string name="text_77ce4903b926b0cc" formatted="false">"Leave blank to connect directly."</string>
     <string name="text_d6c060d1b567d3bd" formatted="false">"Invalid proxy address. Enter an HTTP proxy such as proxy.example:8080."</string>
+    <string name="text_fe04199042d5360d" formatted="false">"Windows login password"</string>
+    <string name="text_cd910bbc06d07621" formatted="false">"Incorrect Windows login password"</string>
+    <string name="text_d6a225f90ebe1c1f" formatted="false">"Incorrect Windows password, please try again"</string>
+    <string name="text_de750733ac93576a" formatted="false">"Auto-unlock Windows lock screen"</string>
+    <string name="text_475675417c8f1d30" formatted="false">"Task Manager (Ctrl+Shift+Esc)"</string>
+    <string name="text_aca0a9c425a74c70" formatted="false">"Session &amp; peripheral settings"</string>
+    <string name="text_6ecae390dd1aba06" formatted="false">"Keep viewport still at edges"</string>
+    <string name="text_95d87a2f05a7e3e4" formatted="false">"Switch window (Alt+Tab)"</string>
+    <string name="text_f96c57ac074bfd71" formatted="false">"Switch remote display"</string>
+    <string name="text_10eba04e7163353e" formatted="false">"Save encrypted password for auto-unlock"</string>
+    <string name="text_00c8569fae697677" formatted="false">"Distinguish Left/Right Ctrl/Alt/Shift/Win"</string>
+    <string name="text_e91ce2357c82f3a0" formatted="false">"Left/Right modifier keys (Shift/Ctrl/Alt/Win)"</string>
+    <string name="text_458b6d8fcc39d175" formatted="false">"Failed to send unlock request, please retry"</string>
+    <string name="text_b021ee6302b6f61c" formatted="false">"Devices"</string>
+    <string name="text_f9314ff3beeab8a9" formatted="false">"Name and command cannot be empty"</string>
+    <string name="text_2601e4cd538301c4" formatted="false">"Command (e.g. code or cmd)"</string>
+    <string name="text_6c01a96ea61d7b81" formatted="false">"Enable key mapping"</string>
+    <string name="text_b9ed5fb6df3391a0" formatted="false">"Online {0}"</string>
+    <string name="text_caa01d776dcea0c7" formatted="false">"Hardware keyboard direct passthrough"</string>
+    <string name="text_d987076d01d90579" formatted="false">"Direct physical keyboard passthrough"</string>
+    <string name="text_3c7f64a8995a0a4e" formatted="false">"External wheel sensitivity"</string>
+    <string name="text_949926cfe6197f3c" formatted="false">"Peripherals"</string>
+    <string name="text_44096f7d0552d9f7" formatted="false">"Peripherals &amp; Interaction"</string>
+    <string name="text_6692fe717b1706fd" formatted="false">"Live Peripheral Probe"</string>
+    <string name="text_3e4f57cef26afaa0" formatted="false">"Mouse wheel sensitivity"</string>
+    <string name="text_afb63a620bdcff15" formatted="false">"Security"</string>
+    <string name="text_a17305b75c69bff9" formatted="false">"Saved unlock password cleared"</string>
+    <string name="text_c12f385dbcc8ac3c" formatted="false">"PiP"</string>
+    <string name="text_906fec90ace905e6" formatted="false">"Touchscreen"</string>
+    <string name="text_eea954b92548c541" formatted="false">"Expand sidebar"</string>
+    <string name="text_3c0d93f66b28da96" formatted="false">"All Windows"</string>
+    <string name="text_da83602291d742a2" formatted="false">"Show all windows (Win+Tab)"</string>
+    <string name="text_caff9a237dd76f36" formatted="false">"Device ID copied"</string>
+    <string name="text_85af86718254089b" formatted="false">"View-only mode active"</string>
+    <string name="text_fd36e8a7b42d8513" formatted="false">"Tablet Multi-Touch"</string>
+    <string name="text_91b3c1b567f6feae" formatted="false">"Currently in view-only mode; tap View-only above to resume control"</string>
+    <string name="text_479947bd2aabf3e1" formatted="false">"Quick Launch"</string>
+    <string name="text_0542b7f63404edef" formatted="false">"Devices"</string>
+    <string name="text_b89a0e4584f27ab5" formatted="false">"Open Terminal"</string>
+    <string name="text_563494b8f5b07b53" formatted="false">"Open Terminal (PowerShell)"</string>
+    <string name="text_79e69f2d520e97e7" formatted="false">"Filter devices by group"</string>
+    <string name="text_ed31fbb483ee1b0a" formatted="false">"Controls"</string>
+    <string name="text_28951bf376f8ea3c" formatted="false">"Multi-touch input; recommended for touch-enabled games or apps"</string>
+    <string name="text_ce1d67c2703c6d43" formatted="false">"Collapse sidebar"</string>
+    <string name="text_f3c32e652f6592d1" formatted="false">"File Transfer"</string>
+    <string name="text_313caa84bb64cbfe" formatted="false">"File Explorer"</string>
+    <string name="text_e9c920892346b435" formatted="false">"File Explorer (Win+E)"</string>
+    <string name="text_3cc493bc5b3b9b51" formatted="false">"New"</string>
+    <string name="text_5809b1531fd7298a" formatted="false">"Rotate"</string>
+    <string name="text_2cf33e17e3eced83" formatted="false">"Display name (e.g. VS Code)"</string>
+    <string name="text_7765f27de80a8f21" formatted="false">"Show Desktop (Win+D)"</string>
+    <string name="text_3363c1e38679a323" formatted="false">"No saved devices yet"</string>
+    <string name="text_2e412e23e7fdbd2d" formatted="false">"Server Status"</string>
+    <string name="text_f9668f59abb58334" formatted="false">"Session data usage"</string>
+    <string name="text_bbdfdc529ff7ec0b" formatted="false">"Windows lock screen detected, unlocking…"</string>
+    <string name="text_5ca85b8d1bb4a49b" formatted="false">"Text cursor detected · Hardware keyboard ready"</string>
+    <string name="text_e5e56ab14c8e93d1" formatted="false">"Open soft keyboard or activate hardware input at text cursors"</string>
+    <string name="text_bc196d42c8798331" formatted="false">"Auto-open keyboard on text cursor"</string>
+    <string name="text_ce9a76b1db7f5fb6" formatted="false">"Verifying Windows password…"</string>
+    <string name="text_41dd056c292a4af4" formatted="false">"Add App"</string>
+    <string name="text_f333ab750b5fe04b" formatted="false">"Add Quick Launch App"</string>
+    <string name="text_16cc1b253c919b27" formatted="false">"Clear saved unlock password"</string>
+    <string name="text_3721ebb8771a228f" formatted="false">"Auto-open keyboard when tapping text fields"</string>
+    <string name="text_de873a30086f43eb" formatted="false">"Offline {0}"</string>
+    <string name="text_523f5860b6a76a50" formatted="false">"Remove this quick launch shortcut?"</string>
+    <string name="text_290e6d356826d064" formatted="false">"Waiting for peripheral input…"</string>
+    <string name="text_0796c123249cf169" formatted="false">"System Shortcuts"</string>
+    <string name="text_e2a76ef1f12e147f" formatted="false">"Terminal"</string>
+    <string name="text_6d31bf3a5a347a04" formatted="false">"Bypass phone IME and send raw keycodes; toggle off if using mobile IME"</string>
+    <string name="text_2d985bc20752bfb0" formatted="false">"Auto-unlock failed to send, please enter password"</string>
+    <string name="text_a25b2ab7df66a818" formatted="false">"Custom command / app (Win+R)…"</string>
+    <string name="text_6def7d507d3e682d" formatted="false">"Custom Quick Launch"</string>
+    <string name="text_cc1f51209af68d0b" formatted="false">"Natural scrolling (reverse wheel)"</string>
+    <string name="text_e4d66087a959211e" formatted="false">"View Only"</string>
+    <string name="text_b5c543307f0f156a" formatted="false">"Unlock Remote Windows"</string>
+    <string name="text_b331f2b5a8abe133" formatted="false">"Notepad"</string>
+    <string name="text_89850d8b5b7292c0" formatted="false">"No devices in this group"</string>
+    <string name="text_192cc83eeebcd9e9" formatted="false">"Device-specific settings"</string>
+    <string name="text_31af81d5b1c531be" formatted="false">"Network Details"</string>
+    <string name="text_66bb62ebb9b9da52" formatted="false">"Please enter login password"</string>
+    <string name="text_7356a7649465fbe9" formatted="false">"Enter 9-digit device ID, or LAN IP:port / domain"</string>
+    <string name="text_bb90e5c49595acde" formatted="false">"Connected devices are saved here automatically for one-tap desktop, file transfer, or terminal access."</string>
+    <string name="text_56e8c17fe74cdf6f" formatted="false">"Connect by ID or IP"</string>
+    <string name="text_12072d47dd8c1938" formatted="false">"Enter Desktop ›"</string>
+    <string name="text_2a7589810d57b9b7" formatted="false">"Enter remote desktop"</string>
+    <string name="text_ae55da21388df109" formatted="false">"Remote Windows unlocked"</string>
+    <string name="text_7867fffad32c880a" formatted="false">"Remote Assist"</string>
+    <string name="text_9df63a8e115af503" formatted="false">"The remote Windows PC is locked. Enter its login password to unlock and optionally save for future auto-unlock."</string>
+    <string name="text_8ebdb7792cc98ea2" formatted="false">"Automatically unlock locked Windows PCs with encrypted Keystore credentials"</string>
+    <string name="text_a32f6a0e909acd3f" formatted="false">"Connect to Device"</string>
+    <string name="text_5a767b28ce1b0564" formatted="false">"Disconnect"</string>
+    <string name="text_d22cf9cff5ca8676" formatted="false">"Lock PC (Win+L)"</string>
+    <string name="text_acb32fcd5567e4bf" formatted="false">"Mouse, keyboard, unlock &amp; server"</string>
+    <string name="text_a34dc213ad56b0db" formatted="false">"Mouse Pointer"</string>
+    <string name="text_38844b135cf70dfc" formatted="false">"More"</string>
+    <string name="text_7a8a11ead50742a2" formatted="false">"Add"</string>
+    <string name="text_70fba17fffb72f1a" formatted="false">"Unlock"</string>
+    <string name="text_ef14d9d0f1f8a9e0" formatted="false">"Clear saved password"</string>
+    <string name="text_c747780550b2278b" formatted="false">"Enter unlock password now"</string>
+    <string name="text_66399f35cd72cb06" formatted="false">"Set lock screen password"</string>
+    <string name="text_9a5caa438c35ce53" formatted="false">"Cleared saved Windows lock screen password for this device"</string>
+    <string name="text_4aec844c571bffcf" formatted="false">"Lock screen password encrypted and saved"</string>
+    <string name="text_55b5f8a29b051e91" formatted="false">"Remote Windows lock screen detected. Tap below to enter the password and unlock now."</string>
+    <string name="text_5537587191bf5a2a" formatted="false">"Unlock password preset saved; this desktop host lacks the Windows unlock credential component (install the updated desktop build for auto-unlock)."</string>
+    <string name="text_c6cb47b105f1300b" formatted="false">"This desktop host lacks the Windows unlock credential component (install the updated desktop build for auto-unlock). You can preset the password here now."</string>
+    <string name="text_b0af04d9944d813e" formatted="false">"Unlock password encrypted and saved (auto-unlock triggers when connecting while Windows is locked; reconnect after locking)."</string>
+    <string name="text_1a8e3d40176e3026" formatted="false">"No lock screen password saved yet. Tap below to preset it or enter when prompted on lock screen."</string>
+    <string name="text_49122543847efb89" formatted="false">"Encrypt and store this Windows host\'s login password in Android Keystore for automatic unlock when connecting to the lock screen."</string>
+    <string name="text_71a07da3d58e30d7" formatted="false">"Note: This desktop host does not have the lock screen credential provider enabled yet; install the updated desktop build for auto-unlock."</string>
 </resources>

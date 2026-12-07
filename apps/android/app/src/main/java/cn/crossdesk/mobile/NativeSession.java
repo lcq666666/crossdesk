@@ -40,6 +40,9 @@ final class NativeSession implements AutoCloseable {
         default void announcementFailed(String requestId) { }
         default void hostKeyChanged(String expected, String observed) { ended(L10n.tr("直连证书无效")); }
         default void passwordRejected() { ended(L10n.tr("远端密码错误")); }
+        default void cursorShapeChanged(int shape) { }
+        default void windowsUnlockOffer(String nonce, String hostKey, String account) { }
+        default void windowsUnlockResult(String status, String nonce, String hostKey, String account) { }
     }
     // Serializes all peer creation/API calls/destruction, including across activities.
     private static final ExecutorService RTC = Executors.newSingleThreadExecutor(r -> new Thread(r, "CrossDesk RTC"));
@@ -63,7 +66,8 @@ final class NativeSession implements AutoCloseable {
         execute(() -> { if (!closed && handle != 0) nVerifySignaling(handle); });
     }
     private boolean signalReady, joining, started;
-    private volatile boolean connected, supportsTextInput, supportsRelativeMouse, supportsNativeTouch, supportsNativePen;
+    private volatile boolean connected, supportsTextInput, supportsRelativeMouse, supportsNativeTouch, supportsNativePen, supportsPreciseWheel;
+    private volatile boolean hostWindowsUnlockSupported, hostWindowsUnlockProbe;
     private volatile RemoteMouseInput.WheelBackend wheelBackend = RemoteMouseInput.WheelBackend.DEFAULT;
     RemoteMouseInput.WheelBackend wheelBackend() { return wheelBackend; }
     // Checked on submission so releases queued before switching retain their RTC order.
@@ -274,6 +278,10 @@ final class NativeSession implements AutoCloseable {
                         supportsNativePen = info.optBoolean("supports_native_pen", false);
                         supportsNativeTouch = info.optBoolean("supports_native_touch", false);
                         supportsRelativeMouse = info.optBoolean("supports_relative_mouse", false);
+                        supportsPreciseWheel = info.optBoolean("supports_precise_wheel", false);
+                        hostWindowsUnlockSupported = info.optBoolean("supports_windows_unlock", hostWindowsUnlockSupported);
+                        hostWindowsUnlockProbe = info.optBoolean("windows_unlock_probe", false);
+                        if (hostWindowsUnlockProbe) hostWindowsUnlockSupported = true;
                         if ("linux".equals(info.optString("platform"))) {
                             // Linux hosts predating the backend hint use the X11 wheel convention here.
                             wheelBackend = info.optBoolean("uses_wayland_pointer")
@@ -307,6 +315,21 @@ final class NativeSession implements AutoCloseable {
                     double progress=event.getDouble("progress");boolean sending=event.getBoolean("sending");
                     ui(()->{if(sending&&(progress<0||progress>=1))sendingFile=false;
                         listener.fileTransfer(name,progress,sending,path.isEmpty()?null:new File(path));});
+                } else if (type == 12) {
+                    hostWindowsUnlockSupported = true;
+                    String op = event.optString("op");
+                    String nonce = event.optString("nonce");
+                    String hostKey = event.optString("host");
+                    String account = event.optString("account");
+                    if ("offer".equals(op)) {
+                        ui(() -> listener.windowsUnlockOffer(nonce, hostKey, account));
+                    } else if ("result".equals(op)) {
+                        String status = event.optString("status");
+                        ui(() -> listener.windowsUnlockResult(status, nonce, hostKey, account));
+                    }
+                } else if (type == 13) {
+                    int shape = event.optInt("shape", 0);
+                    ui(() -> listener.cursorShapeChanged(shape));
                 }
             } catch (Exception error) {
                 if (type == 3) fail(L10n.tr("设备身份保存失败，请检查安全存储"));
@@ -347,14 +370,35 @@ final class NativeSession implements AutoCloseable {
         });
     }
     void surface(Surface value) { execute(() -> { surface = value; if (handle != 0) nSurface(handle, value); }); }
+    boolean supportsPreciseWheel() { return supportsPreciseWheel; }
+    boolean hostWindowsUnlockSupported() { return hostWindowsUnlockSupported; }
+    boolean hostWindowsUnlockProbe() { return hostWindowsUnlockProbe; }
     void pointer(float x, float y, int flag, int wheel) {
+        pointerWheel(x, y, flag, wheel, 0);
+    }
+    void pointerWheel(float x, float y, int flag, int wheel, int wheelDelta) {
         if (viewOnly) return;
-        execute(() -> { if (connected) nPointer(handle, x, y, flag, wheel); });
+        execute(() -> { if (connected) nPointer(handle, x, y, flag, wheel, wheelDelta); });
     }
     void pointerRelative(int flag, float dx, float dy, int wheel) {
+        pointerRelativeWheel(flag, dx, dy, wheel, 0);
+    }
+    void pointerRelativeWheel(int flag, float dx, float dy, int wheel, int wheelDelta) {
         if (viewOnly) return;
         execute(() -> {
-            if (connected && supportsRelativeMouse) nPointerRelative(handle, flag, dx, dy, wheel);
+            if (connected && supportsRelativeMouse) nPointerRelative(handle, flag, dx, dy, wheel, wheelDelta);
+        });
+    }
+    void submitWindowsUnlock(String nonce, String password, java.util.function.Consumer<Boolean> completion) {
+        if (password == null || password.isEmpty() || nonce == null || nonce.isEmpty()) {
+            if (completion != null) ui(() -> completion.accept(false));
+            return;
+        }
+        byte[] bytes = password.getBytes(StandardCharsets.UTF_8);
+        execute(() -> {
+            boolean sent = connected && handle != 0 && nSubmitWindowsUnlock(handle, nonce, bytes);
+            java.util.Arrays.fill(bytes, (byte) 0);
+            if (completion != null) ui(() -> completion.accept(sent));
         });
     }
     static native String gameLayout(byte[] request);
@@ -488,9 +532,10 @@ final class NativeSession implements AutoCloseable {
     private static native boolean nConnect(long handle, String identity, String remote, String password, String expectedKey, boolean saved);
     private static native void nReady(long handle,byte[] displayResolutions);
     private static native void nTouch(long handle, int display, float[] points, boolean pen);
-    private static native void nPointer(long handle, float x, float y, int flag, int wheel);
+    private static native void nPointer(long handle, float x, float y, int flag, int wheel, int wheelDelta);
+    private static native boolean nSubmitWindowsUnlock(long handle, String nonce, byte[] passwordUtf8);
     private static native void nGameInput(long handle, int control, float x, float y, int binding, boolean relative);
-    private static native void nPointerRelative(long handle,int flag,float dx,float dy,int wheel);
+    private static native void nPointerRelative(long handle,int flag,float dx,float dy,int wheel,int wheelDelta);
     private static native void nKey(long handle, int code, boolean down);
     private static native void nText(long handle,byte[] text);
     private static native void nControl(long handle, int type, int value);

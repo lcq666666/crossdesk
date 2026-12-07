@@ -6,7 +6,12 @@ import java.util.Set;
 
 /** Shared button ownership and cursor position for the video surface and mouse bar. */
 final class RemoteMouseInput {
-    interface Sender { void send(float x, float y, int flag, int wheel); }
+    interface Sender {
+        void send(float x, float y, int flag, int wheel);
+        default void sendWheel(float x, float y, int flag, int wheel, int wheelDelta) {
+            send(x, y, flag, wheel != 0 ? wheel : Integer.compare(wheelDelta, 0));
+        }
+    }
     interface RelativeMotion { void move(float dx, float dy); }
     RelativeMotion relativeMotion;
     private final Sender sender;
@@ -92,10 +97,18 @@ final class RemoteMouseInput {
         if (dx != 0) send(8, dx);
         if (dy != 0) send(7, dy);
     }
+    void wheelPrecise(int dx, int dy, int deltaX, int deltaY) {
+        if (dx != 0 || deltaX != 0) sender.sendWheel(x, y, 8, dx, deltaX);
+        if (dy != 0 || deltaY != 0) sender.sendWheel(x, y, 7, dy, deltaY);
+    }
     enum WheelBackend { DEFAULT, X11, WAYLAND }
 
     void wheelAt(float x, float y, int dx, int dy, WheelBackend backend) {
-        if (dx == 0 && dy == 0) return;
+        wheelAt(x, y, dx, dy, 0, 0, backend);
+    }
+
+    void wheelAt(float x, float y, int dx, int dy, int deltaX, int deltaY, WheelBackend backend) {
+        if (dx == 0 && dy == 0 && deltaX == 0 && deltaY == 0) return;
         if (backend == WheelBackend.DEFAULT) {
             this.x = x;
             this.y = y;
@@ -104,7 +117,12 @@ final class RemoteMouseInput {
             move(x, y);
         }
         // X11 button 6 scrolls left. The Wayland portal's positive vertical axis scrolls down.
-        wheel(backend == WheelBackend.X11 ? -dx : dx, backend == WheelBackend.WAYLAND ? -dy : dy);
+        int outX = backend == WheelBackend.X11 ? -dx : dx;
+        int outY = backend == WheelBackend.WAYLAND ? -dy : dy;
+        int outDeltaX = backend == WheelBackend.X11 ? -deltaX : deltaX;
+        int outDeltaY = backend == WheelBackend.WAYLAND ? -deltaY : deltaY;
+        if (outDeltaX != 0 || outDeltaY != 0) wheelPrecise(outX, outY, outDeltaX, outDeltaY);
+        else wheel(outX, outY);
     }
     void releaseAll() {
         int previous = buttons();

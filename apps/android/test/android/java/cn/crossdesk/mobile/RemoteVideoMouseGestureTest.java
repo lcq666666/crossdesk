@@ -220,6 +220,43 @@ public class RemoteVideoMouseGestureTest {
         });
     }
 
+    @Test public void hardwareMouseWheelWorksInRelativeAbsoluteAndGameMode() throws Exception {
+        main(() -> {
+            Fixture f = new Fixture();
+            f.preciseWheel = true;
+            for (boolean gameMode : new boolean[]{false, true}) {
+                f.view.setGameMode(gameMode);
+                for (boolean relative : new boolean[]{false, true}) {
+                    f.view.setRelative(relative);
+                    f.wheelPackets.clear();
+                    f.sendHardwareScroll(0f, 0.25f);
+                    f.sendHardwareScroll(0f, 0.25f);
+                    assertTrue(f.wheelPackets.size() >= 1);
+                    int totalDelta = 0;
+                    for (int[] pkt : f.wheelPackets) {
+                        assertEquals(7, pkt[0]);
+                        totalDelta += pkt[2];
+                    }
+                    assertEquals(60, totalDelta);
+
+                    f.wheelPackets.clear();
+                    f.view.setNaturalScroll(true);
+                    f.sendHardwareScroll(0f, 1.0f);
+                    assertEquals(1, f.wheelPackets.size());
+                    assertEquals(7, f.wheelPackets.get(0)[0]);
+                    assertEquals(-120, f.wheelPackets.get(0)[2]);
+                    f.view.setNaturalScroll(false);
+
+                    f.wheelPackets.clear();
+                    f.sendHardwareScroll(1.0f, 0f);
+                    assertEquals(1, f.wheelPackets.size());
+                    assertEquals(8, f.wheelPackets.get(0)[0]);
+                    assertEquals(-120, f.wheelPackets.get(0)[2]);
+                }
+            }
+        });
+    }
+
     @Test public void nativeTouchStillSendsRawContactsInsteadOfMousePackets() throws Exception {
         main(() -> {
             Fixture f = new Fixture();
@@ -246,6 +283,8 @@ public class RemoteVideoMouseGestureTest {
         final View surface, cursor;
         final float density;
         final List<float[]> packets = new ArrayList<>(), contacts = new ArrayList<>();
+        final List<int[]> wheelPackets = new ArrayList<>();
+        boolean preciseWheel;
         long down, elapsed;
 
         Fixture() {
@@ -293,9 +332,30 @@ public class RemoteVideoMouseGestureTest {
             finally { event.recycle(); }
         }
 
+        void sendHardwareScroll(float hscroll, float vscroll) {
+            PointerProperties[] props = new PointerProperties[]{new PointerProperties()};
+            props[0].id = 0;
+            props[0].toolType = TOOL_TYPE_MOUSE;
+            PointerCoords[] points = new PointerCoords[]{new PointerCoords()};
+            points[0].x = 300 * density;
+            points[0].y = 300 * density;
+            points[0].setAxisValue(AXIS_HSCROLL, hscroll);
+            points[0].setAxisValue(AXIS_VSCROLL, vscroll);
+            MotionEvent event = MotionEvent.obtain(down, down + elapsed, ACTION_SCROLL, 1, props, points,
+                    0, 0, 1, 1, 7, 0, InputDevice.SOURCE_MOUSE, 0);
+            elapsed += 10;
+            try { assertTrue(view.dispatchGenericMotionEvent(event)); }
+            finally { event.recycle(); }
+        }
+
         @Override public boolean supportsNativeTouch() { return true; }
         @Override public boolean supportsRelativeMouse() { return true; }
+        @Override public boolean supportsPreciseWheel() { return preciseWheel; }
         @Override public void pointer(float x, float y, int flag, int wheel) { packets.add(new float[]{x, y, flag, wheel}); }
+        @Override public void pointerWheel(float x, float y, int flag, int wheel, int wheelDelta) {
+            wheelPackets.add(new int[]{flag, wheel, wheelDelta});
+            packets.add(new float[]{x, y, flag, wheel});
+        }
         @Override public void touch(float[] points) { contacts.add(points); }
         @Override public void surface(Surface surface) { }
     }

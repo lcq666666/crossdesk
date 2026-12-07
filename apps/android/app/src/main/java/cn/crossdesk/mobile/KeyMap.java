@@ -51,7 +51,30 @@ final class KeyMap {
             case KeyEvent.KEYCODE_PERIOD -> 0xBE;
             case KeyEvent.KEYCODE_SLASH -> 0xBF;
             case KeyEvent.KEYCODE_GRAVE -> 0xC0;
+            case KeyEvent.KEYCODE_MENU -> 0x5D;
+            case KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE -> 0xB3;
+            case KeyEvent.KEYCODE_MEDIA_STOP -> 0xB2;
+            case KeyEvent.KEYCODE_MEDIA_NEXT -> 0xB0;
+            case KeyEvent.KEYCODE_MEDIA_PREVIOUS -> 0xB1;
+            case KeyEvent.KEYCODE_VOLUME_UP -> 0xAF;
+            case KeyEvent.KEYCODE_VOLUME_DOWN -> 0xAE;
+            case KeyEvent.KEYCODE_VOLUME_MUTE -> 0xAD;
             default -> 0;
+        };
+    }
+
+    /** Side-specific Windows VK codes for physical keyboards (left/right Shift, Ctrl, Alt, Win). */
+    static int physicalWindowsCode(int code) {
+        return switch (code) {
+            case KeyEvent.KEYCODE_SHIFT_LEFT -> 0xA0;
+            case KeyEvent.KEYCODE_SHIFT_RIGHT -> 0xA1;
+            case KeyEvent.KEYCODE_CTRL_LEFT -> 0xA2;
+            case KeyEvent.KEYCODE_CTRL_RIGHT -> 0xA3;
+            case KeyEvent.KEYCODE_ALT_LEFT -> 0xA4;
+            case KeyEvent.KEYCODE_ALT_RIGHT -> 0xA5;
+            case KeyEvent.KEYCODE_META_LEFT -> 0x5B;
+            case KeyEvent.KEYCODE_META_RIGHT -> 0x5C;
+            default -> windowsCode(code);
         };
     }
     // High bit is the Shift modifier; zero means use the clipboard for this text.

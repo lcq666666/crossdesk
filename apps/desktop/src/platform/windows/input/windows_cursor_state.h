@@ -28,8 +28,8 @@ class WindowsCursorState {
                          : showing ? CursorRenderMode::separate
                                    : CursorRenderMode::hidden;
     state->visible = state->render_mode == CursorRenderMode::separate;
-    state->shape = state->visible ? ShapeFromWindowsCursor(info.hCursor)
-                                  : RemoteCursorShape::none;
+    state->shape = showing ? ShapeFromWindowsCursor(info.hCursor)
+                           : RemoteCursorShape::none;
     state->hidden_reason = CursorHiddenReason::unspecified;
     if (!showing && !embedded) {
       state->hidden_reason = (info.flags & CURSOR_SUPPRESSED)

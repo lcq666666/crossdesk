@@ -255,6 +255,24 @@ function setup_targets()
                 "apps/desktop/src/log", "libs/wire/include")
             add_files("apps/desktop/tests/windows_keyboard_capturer_test.cpp")
             add_syslinks("user32")
+
+        target("windows_cursor_state_test")
+            set_kind("binary")
+            set_default(false)
+            add_deps("crossdesk_wire")
+            add_includedirs("apps/desktop/src", "apps/desktop/src/gui",
+                "apps/desktop/src/gui/runtime", "apps/desktop/src/common",
+                "libs/wire/include")
+            add_files("apps/desktop/tests/windows_cursor_state_test.cpp")
+            add_syslinks("user32")
+
+        target("windows_keyboard_input_test")
+            set_kind("binary")
+            set_default(false)
+            add_includedirs("apps/desktop/src", "apps/desktop/src/platform/windows/input",
+                "apps/desktop/src/platform/common/input", "apps/desktop/src/common")
+            add_files("apps/desktop/tests/windows_keyboard_input_test.cpp")
+            add_syslinks("user32")
     end
 
     if is_os("macosx") then

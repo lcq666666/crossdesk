@@ -26,6 +26,7 @@ struct LockedConsole {
   DWORD pid = 0;
 };
 bool ConsoleLocked();
+bool ProviderInstalled();
 LockedConsole CurrentLock();
 enum class Outcome { pending, accepted, rejected, expired };
 struct HostRequest;

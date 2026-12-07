@@ -19,7 +19,10 @@ void PublishSharedCursorState(CursorRenderMode mode, RemoteCursorShape shape,
   ++g_cursor_state.generation;
   g_cursor_state.visible = mode == CursorRenderMode::separate;
   g_cursor_state.bitmap = std::move(bitmap);
-  g_cursor_state.shape = g_cursor_state.visible ? shape : RemoteCursorShape::none;
+  g_cursor_state.shape =
+      (mode == CursorRenderMode::separate || mode == CursorRenderMode::embedded)
+          ? shape
+          : RemoteCursorShape::none;
   g_cursor_state.render_mode = mode;
   g_cursor_state.hidden_reason = mode == CursorRenderMode::hidden
       ? CursorHiddenReason::system_hidden

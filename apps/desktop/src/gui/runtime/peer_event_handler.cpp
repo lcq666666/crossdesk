@@ -32,6 +32,7 @@
 
 #if _WIN32
 #include "interactive_state.h"
+#include "platform/windows/unlock/windows_unlock.h"
 #include "service_host.h"
 #endif
 
@@ -772,6 +773,9 @@ std::string GuiRuntime::BuildHostInformation(bool advertise_trust,
   // Older desktop builds advertise native directory RPC, but their Web
   // control router cannot carry it. Negotiate the Web route independently.
   information["host_info"]["supports_web_file_browser"] = UserSessionFeaturesAvailable();
+#ifdef _WIN32
+  information["host_info"]["supports_windows_unlock"] = windows_unlock::ProviderInstalled();
+#endif
   if (advertise_trust) information["device_trust_version"] = 1;
   return information.dump();
 }

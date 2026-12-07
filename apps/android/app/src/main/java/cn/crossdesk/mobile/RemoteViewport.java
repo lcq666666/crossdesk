@@ -6,7 +6,7 @@ final class RemoteViewport {
     private static final float MINIMUM_VISIBLE_HEIGHT_FRACTION = .2f;
     private int baseWidth, baseHeight, baseLeft, baseTop, containerWidth, containerHeight;
     private boolean edgePanned;
-    private boolean fixedPicture;
+    private boolean fixedPicture = true;
     private int keyboardInset;
     private float keyboardMargin, keyboardMouseOffset;
     private float lastInputY = Float.NaN, keyboardAnchorY = Float.NaN, pinchLift = Float.NaN;
@@ -48,7 +48,13 @@ final class RemoteViewport {
     boolean fixedPicture() { return fixedPicture; }
     void setFixedPicture(boolean value) {
         fixedPicture = value;
-        if (value) clearMouseBarAdjustment();
+        if (value) {
+            clearMouseBarAdjustment();
+            edgePanned = false;
+            keyboardMouseOffset = 0;
+            keyboardAnchorY = Float.NaN;
+            constrainOffset();
+        }
     }
 
     void recordPrimaryInput(float y) { lastInputY = y; }
@@ -83,6 +89,7 @@ final class RemoteViewport {
 
     // Translate the desktop just enough to keep the hot spot and its attached keys reachable.
     void fitMouseBar(float x, float y, float maxX, float maxY) {
+        if (fixedPicture) return;
         float px = left() + x * width(), py = basePictureTop() + y * height();
         offsetX += clamp(px, 0, maxX) - px;
         float adjustment = clamp(py, 0, maxY) - py;

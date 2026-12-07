@@ -48,6 +48,40 @@ public class WindowsUnlockAndTrafficTest {
     }
 
     @Test
+    public void lockScreenStagesAndRelativeWheelBackendRouteCleanly() {
+        RemotePrivacyScreen privacy = new RemotePrivacyScreen();
+        privacy.setInteractiveStage("lock-screen");
+        assertTrue(privacy.isLockedStage());
+        privacy.setInteractiveStage("credential-ui");
+        assertTrue(privacy.isLockedStage());
+        privacy.setInteractiveStage("user-desktop");
+        assertFalse(privacy.isLockedStage());
+
+        List<int[]> absoluteCalls = new ArrayList<>();
+        List<int[]> relativeCalls = new ArrayList<>();
+        RemoteMouseInput input = new RemoteMouseInput(new RemoteMouseInput.Sender() {
+            @Override public void send(float x, float y, int flag, int wheel) {
+                absoluteCalls.add(new int[]{flag, wheel});
+            }
+            @Override public void sendRelativeWheel(int flag, int wheel, int wheelDelta) {
+                relativeCalls.add(new int[]{flag, wheel, wheelDelta});
+            }
+        });
+        input.wheelRelative(1, -1, 120, -120, RemoteMouseInput.WheelBackend.DEFAULT);
+        input.wheelRelative(1, -1, 120, -120, RemoteMouseInput.WheelBackend.X11);
+        input.wheelRelative(1, -1, 120, -120, RemoteMouseInput.WheelBackend.WAYLAND);
+
+        assertTrue(absoluteCalls.isEmpty());
+        assertEquals(6, relativeCalls.size());
+        assertArrayEquals(new int[]{8, 1, 120}, relativeCalls.get(0));
+        assertArrayEquals(new int[]{7, -1, -120}, relativeCalls.get(1));
+        assertArrayEquals(new int[]{8, -1, -120}, relativeCalls.get(2));
+        assertArrayEquals(new int[]{7, -1, -120}, relativeCalls.get(3));
+        assertArrayEquals(new int[]{8, 1, 120}, relativeCalls.get(4));
+        assertArrayEquals(new int[]{7, 1, 120}, relativeCalls.get(5));
+    }
+
+    @Test
     public void sessionTrafficCounterAccumulatesAndFormatsBytes() throws Exception {
         RemoteNetworkStatistics stats = new RemoteNetworkStatistics();
         JSONObject r1 = new JSONObject("{\"mode\":0,\"srtp\":true,\"rtt\":15,"

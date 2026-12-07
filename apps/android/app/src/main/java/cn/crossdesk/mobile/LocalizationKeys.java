@@ -561,6 +561,43 @@ final class LocalizationKeys {
         IDS.put("尚未保存锁屏解锁密码（可点击下方预先设置，或锁屏连接时在弹窗中输入）。", R.string.text_1a8e3d40176e3026);
         IDS.put("预先使用设备密钥库加密保存当前 Windows 主机的登录密码；当以锁屏状态连接支持该功能的电脑端时将自动解锁。", R.string.text_49122543847efb89);
         IDS.put("提示：当前电脑端暂未启用锁屏凭据服务，需安装升级后的电脑端才会自动解锁。", R.string.text_71a07da3d58e30d7);
+        IDS.put("解锁远程电脑", R.string.text_16cf3a542b7095f9);
+        IDS.put("设置解锁方式", R.string.text_52bdcc107c7bf648);
+        IDS.put("Windows Hello PIN", R.string.text_40148dc0fc57290c);
+        IDS.put("账户密码", R.string.text_f883c1ac46d18cd3);
+        IDS.put("清除解锁凭据", R.string.text_a3ef8f4ebd455de9);
+        IDS.put("连接已锁屏 Windows 电脑时自动解锁（支持 PIN 自动键入或账户密码直解）", R.string.text_c6695584e181b1bb);
+        IDS.put("PIN 仅支持数字或英文字符", R.string.text_a58ac71e08a07bae);
+        IDS.put("PIN 包含暂不支持的字符，请手动输入", R.string.text_4bd03c3595e3be67);
+        IDS.put("PIN 自动输入后仍未解锁，请检查 PIN 或在锁屏界面手动输入", R.string.text_7ff812e7a65c5cbc);
+        IDS.put("Windows / 微软账户登录密码", R.string.text_75ebcadfdbf7a79b);
+        IDS.put("Windows Hello PIN 码", R.string.text_988dddc906a85b2e);
+        IDS.put("使用 Windows / 微软账户密码直解：必须填写系统账户真实密码，请勿填写 4~6 位数字 PIN。", R.string.text_5360ad95232b6e30);
+        IDS.put("使用 Windows Hello PIN 解锁：锁屏时自动唤醒画面并键入 PIN 码（适配常用 PIN 登录的 Windows 10/11）。", R.string.text_60656a53be562269);
+        IDS.put("加密保存凭据，下次锁屏时自动解锁", R.string.text_6f1ee03e5862f9c0);
+        IDS.put("已加密保存 PIN，Windows 锁屏时将自动解锁", R.string.text_25c9e63fe01542e6);
+        IDS.put("已加密保存账户解锁密码", R.string.text_0057263510330996);
+        IDS.put("已清除该设备的锁屏解锁凭据", R.string.text_23e7878e431b48b0);
+        IDS.put("已预设账户密码；当前电脑端暂未安装锁屏凭据组件（需升级电脑端，或改用 PIN 解锁模式）。", R.string.text_4d57532b4ec26ddb);
+        IDS.put("开启 Windows 锁屏自动解锁", R.string.text_e308c357265b9816);
+        IDS.put("当前处于锁屏状态，已启用 Windows Hello PIN 自动键入，也可点击下方手动解锁。", R.string.text_06da07fc94ebceb6);
+        IDS.put("当前处于锁屏状态，请填写 Windows Hello PIN 码并开启自动键入。", R.string.text_6798674337abe891);
+        IDS.put("当前方式：Windows Hello PIN（尚未保存，请点击下方设置您的锁屏 PIN）。", R.string.text_38ce5acec1116e67);
+        IDS.put("当前方式：Windows Hello PIN（已加密保存，锁屏时将自动唤醒并键入 PIN 解锁）。", R.string.text_6a7723f2f85bd235);
+        IDS.put("当前方式：账户密码（已加密保存；以锁屏状态连接时将通过凭据直解）。", R.string.text_35e1a7d8930b9d2e);
+        IDS.put("当前方式：账户密码（请填写 Windows / 微软账户登录密码，勿填 PIN）。", R.string.text_4d87b7a748c3e66d);
+        IDS.put("当前未收到系统凭据验证通道，若电脑使用 PIN 请切换上方为 PIN 模式", R.string.text_06fe18ca6f79d7f1);
+        IDS.put("当前电脑端暂未安装锁屏凭据组件；建议切换为 PIN 解锁，或升级电脑端后预设账户密码。", R.string.text_087b23afbede8a6d);
+        IDS.put("检测到 Windows 锁屏，正在自动输入 PIN 解锁…", R.string.text_dceab8d7c327f831);
+        IDS.put("检测到纯数字输入：若这是 4~8 位 PIN 码，请选上方「Windows Hello PIN」，否则会提示用户名或密码不正确。", R.string.text_dd5c37fb4f1849ce);
+        IDS.put("检测到远端处于 Windows 锁屏，可点击下方立即输入账户密码解锁（请勿填 PIN）。", R.string.text_42ea3f905aafac5c);
+        IDS.put("正在自动键入 PIN 解锁…", R.string.text_66d308ddb0ba3dd6);
+        IDS.put("正在验证账户密码…", R.string.text_14f0c5f4068dde07);
+        IDS.put("设置锁屏解锁方式", R.string.text_da4aacb27ee7e9d5);
+        IDS.put("请输入 Windows Hello PIN 码", R.string.text_7a7620279b53973b);
+        IDS.put("请输入账户登录密码", R.string.text_5c0bb0045ca712c8);
+        IDS.put("账户密码校验失败（如您平时使用 PIN 解锁，请改用 PIN 模式）", R.string.text_7d5ccd8f46f9dec4);
+        IDS.put("账户密码校验失败：请填写 Windows/微软账户密码，或切换为 PIN 模式", R.string.text_6bd666bf48794d3e);
     }
     private LocalizationKeys() {}
 }

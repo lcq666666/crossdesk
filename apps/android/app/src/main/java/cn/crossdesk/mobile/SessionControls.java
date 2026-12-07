@@ -58,7 +58,7 @@ final class SessionControls extends FrameLayout {
         default void setAltCapsAsAltTab(boolean enabled) { }
         default boolean mouseBarFollowsPointer() { return false; }
         default void setMouseBarFollowsPointer(boolean enabled) { }
-        default boolean fixedPicture() { return false; }
+        default boolean fixedPicture() { return true; }
         default void setFixedPicture(boolean enabled) { }
         default void keyboardOpenChanged(boolean open) { }
     }
@@ -828,7 +828,7 @@ final class SessionControls extends FrameLayout {
             ui.gap(card, 10);
         }
         addDarkSwitchRow(card, L10n.tr("Windows 锁屏自动解锁"),
-                L10n.tr("连接已锁屏 Windows 电脑时使用加密凭据自动解锁"),
+                L10n.tr("连接已锁屏 Windows 电脑时自动解锁（支持 PIN 自动键入或账户密码直解）"),
                 actions.autoUnlockWindows(), actions::setAutoUnlockWindows);
         ui.gap(card, 8);
         windowsUnlockSummaryLabel = ui.text("", 11, false);
@@ -843,7 +843,7 @@ final class SessionControls extends FrameLayout {
         windowsUnlockConfigButton.setBackground(ui.background(DARK_WELL, 10));
         windowsUnlockConfigButton.setMinHeight(ui.dp(36));
         unlockActions.addView(windowsUnlockConfigButton, new LinearLayout.LayoutParams(0, ui.dp(36), 1));
-        windowsUnlockForgetButton = ui.action(L10n.tr("清除已保存密码"), 0xFFFF8A80, () -> {
+        windowsUnlockForgetButton = ui.action(L10n.tr("清除解锁凭据"), 0xFFFF8A80, () -> {
             actions.forgetWindowsUnlock();
             refreshSecurityPage();
         });
@@ -869,8 +869,8 @@ final class SessionControls extends FrameLayout {
         windowsUnlockSummaryLabel.setText(summary);
         windowsUnlockSummaryLabel.setVisibility(summary.isEmpty() ? GONE : VISIBLE);
         if (windowsUnlockConfigButton != null) {
-            windowsUnlockConfigButton.setText(L10n.tr(actions.hasPendingWindowsUnlock()
-                    ? "立即输入解锁密码" : "设置锁屏解锁密码"));
+            windowsUnlockConfigButton.setText(L10n.tr(actions.hasPendingWindowsUnlock() || privacy.isLockedStage()
+                    ? "解锁远程电脑" : "设置解锁方式"));
         }
         if (windowsUnlockForgetButton != null) {
             windowsUnlockForgetButton.setVisibility(actions.hasSavedWindowsUnlock() ? VISIBLE : GONE);

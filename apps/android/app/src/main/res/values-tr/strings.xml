@@ -555,4 +555,41 @@
     <string name="text_1a8e3d40176e3026" formatted="false">"Henüz kayıtlı kilit açma parolası yok. Aşağıdan ayarlayın veya kilit ekranında girin."</string>
     <string name="text_49122543847efb89" formatted="false">"Kilit ekranına bağlanırken otomatik açmak için bu Windows parolasını şifreli olarak kaydedin."</string>
     <string name="text_71a07da3d58e30d7" formatted="false">"Not: Bu bilgisayarda kilit ekranı kimlik bilgisi sağlayıcısı henüz etkin değil; güncel masaüstü sürümünü kurun."</string>
+    <string name="text_16cf3a542b7095f9" formatted="false">"Uzak PC kilidini aç"</string>
+    <string name="text_52bdcc107c7bf648" formatted="false">"Kilit açma yöntemi"</string>
+    <string name="text_40148dc0fc57290c" formatted="false">"Windows Hello PIN"</string>
+    <string name="text_f883c1ac46d18cd3" formatted="false">"Hesap parolası"</string>
+    <string name="text_a3ef8f4ebd455de9" formatted="false">"Kayıtlı bilgileri sil"</string>
+    <string name="text_c6695584e181b1bb" formatted="false">"Kilitli Windows PC\'lere bağlanırken PIN veya hesap parolasıyla otomatik kilit aç."</string>
+    <string name="text_a58ac71e08a07bae" formatted="false">"PIN yalnızca rakam ve ASCII karakterleri destekler"</string>
+    <string name="text_4bd03c3595e3be67" formatted="false">"PIN desteklenmeyen karakterler içeriyor, lütfen elle girin"</string>
+    <string name="text_7ff812e7a65c5cbc" formatted="false">"PIN girişinden sonra kilit açılmadı; PIN\'i kontrol edin veya elle girin"</string>
+    <string name="text_75ebcadfdbf7a79b" formatted="false">"Windows / Microsoft hesabı parolası"</string>
+    <string name="text_988dddc906a85b2e" formatted="false">"Windows Hello PIN kodu"</string>
+    <string name="text_5360ad95232b6e30" formatted="false">"Hesap parolası modu: PIN yerine gerçek Windows/Microsoft hesap parolanızı girin."</string>
+    <string name="text_60656a53be562269" formatted="false">"Windows Hello PIN modu: Kilit ekranını uyandırır ve PIN kodunuzu otomatik yazar."</string>
+    <string name="text_6f1ee03e5862f9c0" formatted="false">"Sonraki kilit açma için kimlik bilgilerini şifreli kaydet"</string>
+    <string name="text_25c9e63fe01542e6" formatted="false">"Şifreli PIN, Windows kilit ekranı otomatik açılışı için kaydedildi"</string>
+    <string name="text_0057263510330996" formatted="false">"Şifreli hesap parolası kaydedildi"</string>
+    <string name="text_23e7878e431b48b0" formatted="false">"Bu bilgisayar için kayıtlı kilit açma bilgileri silindi"</string>
+    <string name="text_4d57532b4ec26ddb" formatted="false">"Parola kaydedildi; bilgisayarda kimlik doğrulama bileşeni yok (güncelleyin veya PIN modunu kullanın)."</string>
+    <string name="text_e308c357265b9816" formatted="false">"Windows kilit ekranı otomatik açmayı etkinleştir"</string>
+    <string name="text_06da07fc94ebceb6" formatted="false">"PC kilit ekranında ve otomatik PIN yazma etkin; gerekirse aşağıdan elle açın."</string>
+    <string name="text_6798674337abe891" formatted="false">"PC kilitli; açmak için aşağıya Windows Hello PIN kodunuzu girin."</string>
+    <string name="text_38ce5acec1116e67" formatted="false">"Yöntem: Windows Hello PIN (henüz kaydedilmedi; ayarlamak için dokunun)."</string>
+    <string name="text_6a7723f2f85bd235" formatted="false">"Yöntem: Windows Hello PIN (kayıtlı; ekranı uyandırıp PIN\'i otomatik yazar)."</string>
+    <string name="text_35e1a7d8930b9d2e" formatted="false">"Yöntem: Hesap parolası (kimlik sağlayıcısı ile otomatik kilit açma için kayıtlı)."</string>
+    <string name="text_4d87b7a748c3e66d" formatted="false">"Yöntem: Hesap parolası (PIN değil, Windows/Microsoft hesap parolası)."</string>
+    <string name="text_06fe18ca6f79d7f1" formatted="false">"Kimlik doğrulama kanalı yok; PIN kullanıyorsanız yukarıdan PIN moduna geçin"</string>
+    <string name="text_087b23afbede8a6d" formatted="false">"Bilgisayarda kilit açma bileşeni yok; PIN modunu kullanın veya bilgisayar uygulamasını güncelleyin."</string>
+    <string name="text_dceab8d7c327f831" formatted="false">"Windows kilit ekranı algılandı, PIN otomatik giriliyor…"</string>
+    <string name="text_dd5c37fb4f1849ce" formatted="false">"Yalnızca rakam girildi: Bu bir Windows Hello PIN\'i ise yukarıdan \"Windows Hello PIN\" seçin."</string>
+    <string name="text_42ea3f905aafac5c" formatted="false">"Uzak PC kilitli; hesap parolasıyla (PIN değil) açmak için aşağıya dokunun."</string>
+    <string name="text_66d308ddb0ba3dd6" formatted="false">"Kilit açmak için PIN yazılıyor…"</string>
+    <string name="text_14f0c5f4068dde07" formatted="false">"Hesap parolası doğrulanıyor…"</string>
+    <string name="text_da4aacb27ee7e9d5" formatted="false">"Kilit açma ayarları"</string>
+    <string name="text_7a7620279b53973b" formatted="false">"Lütfen Windows Hello PIN kodunu girin"</string>
+    <string name="text_5c0bb0045ca712c8" formatted="false">"Lütfen hesap parolasını girin"</string>
+    <string name="text_7d5ccd8f46f9dec4" formatted="false">"Hesap parolası reddedildi (PIN ile giriş yapıyorsanız PIN moduna geçin)"</string>
+    <string name="text_6bd666bf48794d3e" formatted="false">"Parola hatalı: Windows/Microsoft hesap parolası girin veya PIN moduna geçin"</string>
 </resources>

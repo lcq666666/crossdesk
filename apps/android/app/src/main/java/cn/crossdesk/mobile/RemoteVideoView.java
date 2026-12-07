@@ -42,6 +42,7 @@ final class RemoteVideoView extends FrameLayout implements SurfaceHolder.Callbac
         default void pointerWheel(float x, float y, int flag, int wheel, int wheelDelta) {
             pointer(x, y, flag, wheel != 0 ? wheel : Integer.compare(wheelDelta, 0));
         }
+        default void pointerRelativeWheel(int flag, int wheel, int wheelDelta) { }
         void surface(Surface surface);
         void touch(float[] points);
         // dev 分支的查看模式由真实会话提供；测试替身未实现时按可控制处理。
@@ -270,6 +271,7 @@ final class RemoteVideoView extends FrameLayout implements SurfaceHolder.Callbac
             @Override public RemoteMouseInput.WheelBackend wheelBackend() { return session.wheelBackend(); }
             @Override public void pointer(float x, float y, int flag, int wheel) { session.pointer(x, y, flag, wheel); }
             @Override public void pointerWheel(float x, float y, int flag, int wheel, int wheelDelta) { session.pointerWheel(x, y, flag, wheel, wheelDelta); }
+            @Override public void pointerRelativeWheel(int flag, int wheel, int wheelDelta) { session.pointerRelativeWheel(flag, 0f, 0f, wheel, wheelDelta); }
             @Override public void surface(Surface surface) { session.surface(surface); }
             @Override public void touch(float[] points) { session.touch(points, false); }
             @Override public boolean isViewOnly() { return session.isViewOnly(); }
@@ -287,6 +289,11 @@ final class RemoteVideoView extends FrameLayout implements SurfaceHolder.Callbac
         mouseInput = new RemoteMouseInput(new RemoteMouseInput.Sender() {
             @Override public void send(float x, float y, int flag, int wheel) { sendMouse(x, y, flag, wheel, 0); }
             @Override public void sendWheel(float x, float y, int flag, int wheel, int wheelDelta) { sendMouse(x, y, flag, wheel, wheelDelta); }
+            @Override public void sendRelativeWheel(int flag, int wheel, int wheelDelta) {
+                lastTapTime = -1;
+                if (remoteNonTapListener != null) remoteNonTapListener.run();
+                session.pointerRelativeWheel(flag, wheel, wheelDelta);
+            }
         });
         mouseInput.relativeMotion = this::moveRelative;
         setBackgroundColor(Color.BLACK);
@@ -597,6 +604,10 @@ final class RemoteVideoView extends FrameLayout implements SurfaceHolder.Callbac
         return isRawTouchpadScroll(event) && hardwareMouse(event);
     }
 
+    boolean forwardExternalScroll(MotionEvent event) {
+        return event.getActionMasked() == MotionEvent.ACTION_SCROLL && hardwareMouse(event);
+    }
+
     private void setHardwarePointerDevice(int device) {
         if (hardwarePointerDevice == device) return;
         hardwarePointerDevice = device;
@@ -634,6 +645,10 @@ final class RemoteVideoView extends FrameLayout implements SurfaceHolder.Callbac
     }
 
     private void addHardwareWheel(float dx, float dy) {
+        addHardwareWheel(dx, dy, false);
+    }
+
+    private void addHardwareWheel(float dx, float dy, boolean fromHover) {
         if (!Float.isFinite(dx) || !Float.isFinite(dy)) return;
         boolean precise = session.supportsPreciseWheel();
         HardwareWheelAccumulator.Result res = wheelAccumulator.accumulate(dx, dy, precise);
@@ -643,7 +658,13 @@ final class RemoteVideoView extends FrameLayout implements SurfaceHolder.Callbac
                     res == null ? "累积中" : (precise ? ("delta=" + res.deltaX + "," + res.deltaY) : ("step=" + res.stepsX + "," + res.stepsY))));
         }
         if (res == null || res.isEmpty()) return;
-        mouseInput.wheelAt(x, y, res.stepsX, res.stepsY, res.deltaX, res.deltaY, session.wheelBackend());
+        if (!fromHover && relative && session.supportsRelativeMouse()) {
+            mouseInput.wheelRelative(res.stepsX, res.stepsY, res.deltaX, res.deltaY, session.wheelBackend());
+            return;
+        }
+        boolean useBar = !fromHover && virtualMouse != null && !Float.isNaN(virtualX) && hardwarePointerDevice == NO_MOUSE;
+        mouseInput.wheelAt(useBar ? virtualX : x, useBar ? virtualY : y,
+                res.stepsX, res.stepsY, res.deltaX, res.deltaY, session.wheelBackend());
     }
 
     @android.annotation.TargetApi(34)
@@ -701,19 +722,22 @@ final class RemoteVideoView extends FrameLayout implements SurfaceHolder.Callbac
         if (action == MotionEvent.ACTION_SCROLL) {
             float dx = event.getAxisValue(MotionEvent.AXIS_HSCROLL);
             float dy = event.getAxisValue(MotionEvent.AXIS_VSCROLL);
+            for (int i = 0; i < event.getHistorySize(); i++) {
+                dx += event.getHistoricalAxisValue(MotionEvent.AXIS_HSCROLL, i);
+                dy += event.getHistoricalAxisValue(MotionEvent.AXIS_VSCROLL, i);
+            }
             if (!Float.isFinite(dx) || !Float.isFinite(dy) || (dx == 0 && dy == 0)) return true;
             if (hardwareDragDevice == device && trackpadPress == TrackpadPress.PENDING) clearHardwarePress();
             boolean rawTouchpad = isRawTouchpadScroll(event);
-            if (!rawTouchpad && !gameMode && !relative && viewport.contains(event.getX(), event.getY())) {
-                if (hardwarePointerDevice != device) {
-                    x = viewport.normalizedX(event.getX());
-                    y = viewport.normalizedY(event.getY());
-                }
+            boolean fromHover = !rawTouchpad && !gameMode && viewport.contains(event.getX(), event.getY());
+            if (fromHover) {
+                x = viewport.normalizedX(event.getX());
+                y = viewport.normalizedY(event.getY());
             }
-            if (hardwarePointerDevice != device) {
+            if (!rawTouchpad && hardwarePointerDevice != device) {
                 setHardwarePointerDevice(device);
             }
-            addHardwareWheel(dx, dy);
+            addHardwareWheel(dx, dy, fromHover);
             return true;
         }
         if (gameMode) return false;

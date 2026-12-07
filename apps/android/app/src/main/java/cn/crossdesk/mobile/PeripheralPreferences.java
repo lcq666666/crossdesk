@@ -10,6 +10,20 @@ final class PeripheralPreferences {
     static final String SIDE_SPECIFIC_MODIFIERS = "sideSpecificModifiers";
     static final String AUTO_POPUP_KEYBOARD = "autoPopupKeyboard";
     static final String AUTO_UNLOCK_WINDOWS = "autoUnlockWindows";
+    static final String WINDOWS_UNLOCK_MODE = "windowsUnlockMode";
+    static final int UNLOCK_MODE_PASSWORD = 0;
+    static final int UNLOCK_MODE_PIN = 1;
+
+    static int windowsUnlockMode(SharedPreferences prefs) {
+        return prefs == null ? UNLOCK_MODE_PIN : prefs.getInt(WINDOWS_UNLOCK_MODE, UNLOCK_MODE_PIN);
+    }
+
+    static void setWindowsUnlockMode(SharedPreferences prefs, int mode) {
+        if (prefs != null) {
+            prefs.edit().putInt(WINDOWS_UNLOCK_MODE,
+                    mode == UNLOCK_MODE_PASSWORD ? UNLOCK_MODE_PASSWORD : UNLOCK_MODE_PIN).apply();
+        }
+    }
 
     static float wheelSensitivity(SharedPreferences prefs) {
         return prefs == null ? 1.0f : Math.max(0.25f, Math.min(3.0f, prefs.getFloat(WHEEL_SENSITIVITY, 1.0f)));

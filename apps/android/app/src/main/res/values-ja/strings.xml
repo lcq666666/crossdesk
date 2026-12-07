@@ -555,4 +555,41 @@
     <string name="text_1a8e3d40176e3026" formatted="false">"ロック解除パスワードは未保存です。下から事前設定するか、ロック画面接続時に入力してください。"</string>
     <string name="text_49122543847efb89" formatted="false">"この Windows ホストのログインパスワードを端末キーストアで暗号化保存し、ロック画面への接続時に自動解除します。"</string>
     <string name="text_71a07da3d58e30d7" formatted="false">"ヒント：接続先PCでロック画面資格情報サービスが有効でないため、更新版のインストール後に自動解除が動作します。"</string>
+    <string name="text_16cf3a542b7095f9" formatted="false">"リモート PC をロック解除"</string>
+    <string name="text_52bdcc107c7bf648" formatted="false">"ロック解除方法"</string>
+    <string name="text_40148dc0fc57290c" formatted="false">"Windows Hello PIN"</string>
+    <string name="text_f883c1ac46d18cd3" formatted="false">"アカウントパスワード"</string>
+    <string name="text_a3ef8f4ebd455de9" formatted="false">"保存済み資格情報を消去"</string>
+    <string name="text_c6695584e181b1bb" formatted="false">"ロックされた Windows PC への接続時に PIN 自動入力またはアカウントパスワードで自動解除します。"</string>
+    <string name="text_a58ac71e08a07bae" formatted="false">"PIN には数字または半角英数記号のみ指定できます"</string>
+    <string name="text_4bd03c3595e3be67" formatted="false">"PIN に未対応の文字が含まれています。手動で入力してください"</string>
+    <string name="text_7ff812e7a65c5cbc" formatted="false">"PIN 自動入力後もロックが解除されませんでした。PIN を確認するか直接入力してください"</string>
+    <string name="text_75ebcadfdbf7a79b" formatted="false">"Windows / Microsoft アカウントのパスワード"</string>
+    <string name="text_988dddc906a85b2e" formatted="false">"Windows Hello PIN コード"</string>
+    <string name="text_5360ad95232b6e30" formatted="false">"アカウントパスワードで解除：PIN ではなく Windows / Microsoft アカウントの本パスワードを入力してください。"</string>
+    <string name="text_60656a53be562269" formatted="false">"Windows Hello PIN モード：ロック画面を起こして PIN を自動入力します（Windows 10/11 向け）。"</string>
+    <string name="text_6f1ee03e5862f9c0" formatted="false">"資格情報を暗号化して保存し、次回ロック時に自動解除する"</string>
+    <string name="text_25c9e63fe01542e6" formatted="false">"暗号化された PIN を保存しました。ロック時に自動解除します"</string>
+    <string name="text_0057263510330996" formatted="false">"暗号化されたアカウントパスワードを保存しました"</string>
+    <string name="text_23e7878e431b48b0" formatted="false">"このデバイスのロック解除資格情報を消去しました"</string>
+    <string name="text_4d57532b4ec26ddb" formatted="false">"パスワード設定済み。ホスト側に解除コンポーネントがないため、更新するか PIN モードをお使いください。"</string>
+    <string name="text_e308c357265b9816" formatted="false">"Windows ロック画面の自動解除を有効にする"</string>
+    <string name="text_06da07fc94ebceb6" formatted="false">"ロック画面です（PIN 自動入力が有効）。必要に応じて下から手動解除できます。"</string>
+    <string name="text_6798674337abe891" formatted="false">"ロック画面です。Windows Hello PIN を入力して自動入力を有効にしてください。"</string>
+    <string name="text_38ce5acec1116e67" formatted="false">"方式：Windows Hello PIN（未保存です。下から設定してください）。"</string>
+    <string name="text_6a7723f2f85bd235" formatted="false">"方式：Windows Hello PIN（暗号化保存済み。ロック時に自動で起こして PIN を入力します）。"</string>
+    <string name="text_35e1a7d8930b9d2e" formatted="false">"方式：アカウントパスワード（暗号化保存済み。資格情報プロバイダーで解除します）。"</string>
+    <string name="text_4d87b7a748c3e66d" formatted="false">"方式：アカウントパスワード（PIN ではなく Windows / Microsoft アカウントの本パスワード）。"</string>
+    <string name="text_06fe18ca6f79d7f1" formatted="false">"資格情報チャネルが未接続です。PIN ログインの場合は上で PIN モードに切り替えてください"</string>
+    <string name="text_087b23afbede8a6d" formatted="false">"PC に資格情報コンポーネントがありません。PIN モードにするか PC 版を更新してください。"</string>
+    <string name="text_dceab8d7c327f831" formatted="false">"Windows ロック画面を検出、PIN を自動入力中…"</string>
+    <string name="text_dd5c37fb4f1849ce" formatted="false">"数字のみの入力です：Windows Hello PIN の場合は上で「Windows Hello PIN」を選択してください。"</string>
+    <string name="text_42ea3f905aafac5c" formatted="false">"リモート Windows はロック中です。下からアカウントパスワードで解除できます（PIN 不可）。"</string>
+    <string name="text_66d308ddb0ba3dd6" formatted="false">"PIN を自動入力中…"</string>
+    <string name="text_14f0c5f4068dde07" formatted="false">"アカウントパスワードを確認中…"</string>
+    <string name="text_da4aacb27ee7e9d5" formatted="false">"ロック画面解除の設定"</string>
+    <string name="text_7a7620279b53973b" formatted="false">"Windows Hello PIN を入力してください"</string>
+    <string name="text_5c0bb0045ca712c8" formatted="false">"アカウントのパスワードを入力してください"</string>
+    <string name="text_7d5ccd8f46f9dec4" formatted="false">"パスワードが拒否されました（PIN ログインの場合は PIN モードをご利用ください）"</string>
+    <string name="text_6bd666bf48794d3e" formatted="false">"認証失敗：Windows/Microsoft パスワードを入力するか PIN モードへ切り替えてください"</string>
 </resources>

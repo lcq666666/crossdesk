@@ -57,6 +57,10 @@ int main() {
   ok &= ExpectContains("mouse_controller.cpp", mouse_controller,
                        "INPUT ip = {0};");
   ok &= ExpectContains("mouse_controller.cpp", mouse_controller,
+                       "INPUT wheel_ip = {0};");
+  ok &= ExpectContains("mouse_controller.cpp", mouse_controller,
+                       "wheel_ip.mi.dwFlags = wheel_flag;");
+  ok &= ExpectContains("mouse_controller.cpp", mouse_controller,
                        "SendInput failed for mouse");
   return ok ? 0 : 1;
 }

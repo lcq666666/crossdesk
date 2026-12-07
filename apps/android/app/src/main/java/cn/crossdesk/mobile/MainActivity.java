@@ -55,6 +55,9 @@ public final class MainActivity extends Activity implements NativeSession.Listen
     private WindowsUnlockStore unlockStore;
     private AlertDialog windowsUnlockDialog;
     private boolean windowsUnlockAttemptedAuto, windowsUnlockRejectedOnce, savePendingUnlockPassword, pendingUnlockFromPreset;
+    private boolean pinAutoAttemptedForCurrentLock, pinUnlockSuccessPending;
+    private Runnable pinUnlockTask;
+    private static final String PIN_ACCOUNT = "__windows_hello_pin__";
     private String pendingUnlockNonce = "", pendingUnlockHostKey = "", pendingUnlockAccount = "", pendingUnlockCandidate = "";
     private TextView status, identitySummary;
     private AnnouncementInbox announcementInbox;
@@ -707,7 +710,7 @@ public final class MainActivity extends Activity implements NativeSession.Listen
         video.setSessionGestureExclusion(!isInMultiWindowMode() && !isInPictureInPictureMode());
         video.setRelative(sessionDefaults.getBoolean("relativeMouse",true));
         video.setMouseBarFollowsPointer(sessionDefaults.getBoolean(MOUSE_BAR_FOLLOWS_POINTER, false));
-        video.setFixedPicture(sessionDefaults.getBoolean(FIXED_PICTURE, false));
+        video.setFixedPicture(sessionDefaults.getBoolean(FIXED_PICTURE, true));
         video.setWheelSensitivity(PeripheralPreferences.wheelSensitivity(sessionDefaults));
         video.setNaturalScroll(PeripheralPreferences.naturalScroll(sessionDefaults));
         VirtualMousePreference virtualMousePreference = new VirtualMousePreference(sessionDefaults);
@@ -788,7 +791,9 @@ public final class MainActivity extends Activity implements NativeSession.Listen
                 if (unlockStore != null) unlockStore.forgetAll(serverKey(), connectedRemote);
                 windowsUnlockRejectedOnce = false;
                 pendingUnlockFromPreset = false;
-                toast(L10n.tr("已清除该设备的锁屏自动解锁密码"));
+                pinAutoAttemptedForCurrentLock = false;
+                cancelPendingPinUnlock();
+                toast(L10n.tr("已清除该设备的锁屏解锁凭据"));
                 if (controls != null) controls.refreshSecurityPage();
             }
             public boolean rightCtrlAsWin() { return sessionDefaults.getBoolean(RIGHT_CTRL_AS_WIN, false); }
@@ -806,7 +811,7 @@ public final class MainActivity extends Activity implements NativeSession.Listen
                 sessionDefaults.edit().putBoolean(MOUSE_BAR_FOLLOWS_POINTER, enabled).apply();
                 if (video != null) video.setMouseBarFollowsPointer(enabled);
             }
-            public boolean fixedPicture() { return sessionDefaults.getBoolean(FIXED_PICTURE, false); }
+            public boolean fixedPicture() { return sessionDefaults.getBoolean(FIXED_PICTURE, true); }
             public void setFixedPicture(boolean enabled) {
                 sessionDefaults.edit().putBoolean(FIXED_PICTURE, enabled).apply();
                 if (video != null) video.setFixedPicture(enabled);
@@ -847,8 +852,10 @@ public final class MainActivity extends Activity implements NativeSession.Listen
     private void end(String reason){
         releaseKeys();
         dismissPrivacyUnlockDialog();
+        cancelPendingPinUnlock();
         dismissWindowsUnlockDialog();
         windowsUnlockAttemptedAuto=false;windowsUnlockRejectedOnce=false;savePendingUnlockPassword=false;pendingUnlockFromPreset=false;
+        pinAutoAttemptedForCurrentLock=false;pinUnlockSuccessPending=false;
         pendingUnlockNonce="";pendingUnlockHostKey="";pendingUnlockAccount="";pendingUnlockCandidate="";
         pendingConnectViewOnly=false;pendingPostConnectAction="";postConnectActionScheduled=false;
         mainHandler.removeCallbacks(autoKeyboardSettleTask);
@@ -930,7 +937,7 @@ public final class MainActivity extends Activity implements NativeSession.Listen
                     edit.putFloat(PeripheralPreferences.WHEEL_SENSITIVITY, PeripheralPreferences.wheelSensitivity(preferences));
                 }
                 for (String key : new String[]{"videoPreference", RemoteVideoSettings.DEFAULT_QUALITY,
-                        RemoteVideoSettings.DEFAULT_FRAME_RATE}) {
+                        RemoteVideoSettings.DEFAULT_FRAME_RATE, PeripheralPreferences.WINDOWS_UNLOCK_MODE}) {
                     if (preferences.contains(key)) edit.putInt(key, preferences.getInt(key, 0));
                 }
             }
@@ -984,7 +991,7 @@ public final class MainActivity extends Activity implements NativeSession.Listen
                 L10n.tr("放大后可用三指拖动画面。"));
         panning.setPadding(dp(12), dp(12), dp(12), dp(12));
         SegmentedControl edgeMode = segments(new String[]{L10n.tr("自动平移"), L10n.tr("保持原位")},
-                defaults.getBoolean(FIXED_PICTURE, false) ? 1 : 0, true,
+                defaults.getBoolean(FIXED_PICTURE, true) ? 1 : 0, true,
                 index -> defaults.edit().putBoolean(FIXED_PICTURE, index == 1).apply());
         edgeMode.enableSliding();
         panning.addView(edgeMode);
@@ -1442,6 +1449,8 @@ public final class MainActivity extends Activity implements NativeSession.Listen
         if(session==null||ready)return;ready=true;if(progressDialog!=null){progressDialog.dismiss();progressDialog=null;}
         try{history.save(serverKey(),connectedRemote,connectedRemote,hostPlatform,rememberPassword,pendingPassword,session.verifiedKey);}catch(Exception error){toast(L10n.tr("密码保存失败，本次连接仍可使用"));}pendingPassword="";
         windowsUnlockAttemptedAuto=false;windowsUnlockRejectedOnce=false;pendingUnlockCandidate="";pendingUnlockFromPreset=false;
+        pinAutoAttemptedForCurrentLock=false;pinUnlockSuccessPending=false;
+        cancelPendingPinUnlock();
         autoKeyboardTrigger.reset();
         boolean enterViewOnly=pendingConnectViewOnly;pendingConnectViewOnly=false;
         if(enterViewOnly)session.setViewOnly(true);
@@ -1665,70 +1674,155 @@ public final class MainActivity extends Activity implements NativeSession.Listen
         if (session != null && !session.verifiedKey.isEmpty()) return session.verifiedKey;
         return history.fingerprint(serverKey(), connectedRemote);
     }
+    private int resolvedWindowsUnlockMode() {
+        if (sessionDefaults != null && sessionDefaults.contains(PeripheralPreferences.WINDOWS_UNLOCK_MODE)) {
+            return PeripheralPreferences.windowsUnlockMode(sessionDefaults);
+        }
+        if (unlockStore != null && loadSavedPin().isEmpty()
+                && !unlockStore.resolveForOffer(serverKey(), connectedRemote,
+                        activeUnlockHostKey(), pendingUnlockAccount).password.isEmpty()) {
+            return PeripheralPreferences.UNLOCK_MODE_PASSWORD;
+        }
+        return PeripheralPreferences.UNLOCK_MODE_PIN;
+    }
+    private String loadSavedPin() {
+        if (unlockStore == null) return "";
+        String key = activeUnlockHostKey();
+        String pin = key.isEmpty() ? "" : unlockStore.load(serverKey(), connectedRemote, key, PIN_ACCOUNT);
+        if (!pin.isEmpty()) return pin;
+        String fallback = unlockStore.load(serverKey(), connectedRemote, WindowsUnlockStore.FALLBACK_HOST, PIN_ACCOUNT);
+        if (!fallback.isEmpty() && !key.isEmpty()) {
+            unlockStore.save(serverKey(), connectedRemote, key, PIN_ACCOUNT, fallback);
+            unlockStore.forget(serverKey(), connectedRemote, WindowsUnlockStore.FALLBACK_HOST, PIN_ACCOUNT);
+        }
+        return fallback;
+    }
+    private boolean saveSavedPin(String pin) {
+        if (unlockStore == null || pin == null || pin.isEmpty()) return false;
+        String key = activeUnlockHostKey();
+        String hostKey = key.isEmpty() ? WindowsUnlockStore.FALLBACK_HOST : key;
+        boolean ok = unlockStore.save(serverKey(), connectedRemote, hostKey, PIN_ACCOUNT, pin);
+        if (ok && !key.isEmpty()) {
+            unlockStore.forget(serverKey(), connectedRemote, WindowsUnlockStore.FALLBACK_HOST, PIN_ACCOUNT);
+        }
+        return ok;
+    }
+    private void cancelPendingPinUnlock() {
+        if (pinUnlockTask != null) {
+            mainHandler.removeCallbacks(pinUnlockTask);
+            pinUnlockTask = null;
+        }
+    }
+    private void schedulePinTask(Runnable step, long delayMs) {
+        cancelPendingPinUnlock();
+        pinUnlockTask = () -> {
+            pinUnlockTask = null;
+            step.run();
+        };
+        mainHandler.postDelayed(pinUnlockTask, delayMs);
+    }
+    private static boolean hasValidPinChars(String secret) {
+        if (secret == null || secret.isEmpty()) return false;
+        for (int i = 0; i < secret.length(); i++) {
+            if (KeyMap.ascii(secret.charAt(i)) == 0) return false;
+        }
+        return true;
+    }
+    private static boolean looksNumericPin(String secret) {
+        if (secret == null || secret.length() < 4 || secret.length() > 12) return false;
+        for (int i = 0; i < secret.length(); i++) {
+            char ch = secret.charAt(i);
+            if (ch < '0' || ch > '9') return false;
+        }
+        return true;
+    }
+    private void startPinUnlockSequence(String pin) {
+        if (!ready || session == null || session.isClosed() || session.isViewOnly() || !hasValidPinChars(pin)) return;
+        pinAutoAttemptedForCurrentLock = true;
+        pinUnlockSuccessPending = true;
+        Runnable checkAfterTyping = () -> {
+            if (!ready || session == null || session.isClosed()) return;
+            if (!session.privacyScreen.isLockedStage()) return;
+            // Alphanumeric / custom-length PINs can require Return while numeric PINs auto-submit.
+            session.key(0x0D, true);
+            session.key(0x0D, false);
+            schedulePinTask(() -> {
+                if (ready && session != null && !session.isClosed() && session.privacyScreen.isLockedStage()) {
+                    pinUnlockSuccessPending = false;
+                    toast(L10n.tr("PIN 自动输入后仍未解锁，请检查 PIN 或在锁屏界面手动输入"));
+                }
+            }, 1800);
+        };
+        Runnable typeDigits = () -> {
+            if (!ready || session == null || session.isClosed()) return;
+            if (!session.typeAsciiCharacters(pin)) {
+                pinUnlockSuccessPending = false;
+                toast(L10n.tr("PIN 包含暂不支持的字符，请手动输入"));
+                return;
+            }
+            schedulePinTask(checkAfterTyping, 450);
+        };
+        String stage = session.privacyScreen.interactiveStage;
+        if ("credential-ui".equals(stage)) {
+            schedulePinTask(typeDigits, 250);
+            return;
+        }
+        if ("lock-screen".equals(stage)) {
+            // Wake LockApp curtain into the default Windows Hello PIN field without typing into it.
+            session.key(0x20, true);
+            session.key(0x20, false);
+        }
+        final int[] attempts = {0};
+        Runnable[] waitCredentialUi = new Runnable[1];
+        waitCredentialUi[0] = () -> {
+            if (!ready || session == null || session.isClosed()) return;
+            if (!session.privacyScreen.isLockedStage()) {
+                pinUnlockSuccessPending = false;
+                return;
+            }
+            if ("credential-ui".equals(session.privacyScreen.interactiveStage) || ++attempts[0] >= 8) {
+                schedulePinTask(typeDigits, 220);
+            } else {
+                schedulePinTask(waitCredentialUi[0], 200);
+            }
+        };
+        schedulePinTask(waitCredentialUi[0], "lock-screen".equals(stage) ? 650 : 350);
+    }
     private String buildWindowsUnlockSummary() {
+        int mode = resolvedWindowsUnlockMode();
+        if (mode == PeripheralPreferences.UNLOCK_MODE_PIN) {
+            boolean pinSaved = !loadSavedPin().isEmpty();
+            if (session != null && session.privacyScreen.isLockedStage()) {
+                return L10n.tr(pinSaved
+                        ? "当前处于锁屏状态，已启用 Windows Hello PIN 自动键入，也可点击下方手动解锁。"
+                        : "当前处于锁屏状态，请填写 Windows Hello PIN 码并开启自动键入。");
+            }
+            return L10n.tr(pinSaved
+                    ? "当前方式：Windows Hello PIN（已加密保存，锁屏时将自动唤醒并键入 PIN 解锁）。"
+                    : "当前方式：Windows Hello PIN（尚未保存，请点击下方设置您的锁屏 PIN）。");
+        }
         boolean saved = unlockStore != null && unlockStore.hasAnySaved(serverKey(), connectedRemote);
         if (!pendingUnlockNonce.isEmpty()) {
-            return L10n.tr("检测到远端处于 Windows 锁屏，可点击下方立即输入密码解锁。");
+            return L10n.tr("检测到远端处于 Windows 锁屏，可点击下方立即输入账户密码解锁（请勿填 PIN）。");
         }
         if ("windows".equals(hostPlatform) && session != null && !session.hostWindowsUnlockSupported()) {
             return L10n.tr(saved
-                    ? "已预设解锁密码；当前电脑端暂未安装锁屏凭据组件（需升级并安装定制版电脑端后，锁屏连接方可自动解锁）。"
-                    : "当前电脑端暂未安装锁屏凭据组件（需升级并安装定制版电脑端后，锁屏连接方可自动解锁）；可先在此预设密码。");
+                    ? "已预设账户密码；当前电脑端暂未安装锁屏凭据组件（需升级电脑端，或改用 PIN 解锁模式）。"
+                    : "当前电脑端暂未安装锁屏凭据组件；建议切换为 PIN 解锁，或升级电脑端后预设账户密码。");
         }
         return L10n.tr(saved
-                ? "已加密保存解锁密码（以锁屏状态连接该 Windows 电脑时将自动解锁；已连接后锁屏可重连触发）。"
-                : "尚未保存锁屏解锁密码（可点击下方预先设置，或锁屏连接时在弹窗中输入）。");
+                ? "当前方式：账户密码（已加密保存；以锁屏状态连接时将通过凭据直解）。"
+                : "当前方式：账户密码（请填写 Windows / 微软账户登录密码，勿填 PIN）。");
     }
     private void showConfigureWindowsUnlockDialog() {
         if (!ready || session == null) return;
-        if (!pendingUnlockNonce.isEmpty()) {
+        boolean locked = !pendingUnlockNonce.isEmpty() || session.privacyScreen.isLockedStage();
+        if (locked) {
             showWindowsUnlockDialog(pendingUnlockNonce, pendingUnlockHostKey, pendingUnlockAccount,
-                    windowsUnlockRejectedOnce ? L10n.tr("Windows 登录密码错误，请重新输入") : "");
+                    windowsUnlockRejectedOnce ? L10n.tr("账户密码校验失败：请填写 Windows/微软账户密码，或切换为 PIN 模式") : "", false);
             return;
         }
-        dismissWindowsUnlockDialog();
-        LinearLayout content = column();
-        content.setPadding(dp(20), dp(10), dp(20), dp(4));
-        TextView desc = text(L10n.tr("预先使用设备密钥库加密保存当前 Windows 主机的登录密码；当以锁屏状态连接支持该功能的电脑端时将自动解锁。"), 13, false);
-        desc.setTextColor(SECONDARY);
-        content.addView(desc);
-        if ("windows".equals(hostPlatform) && !session.hostWindowsUnlockSupported()) {
-            ui.gap(content, 6);
-            TextView warn = text(L10n.tr("提示：当前电脑端暂未启用锁屏凭据服务，需安装升级后的电脑端才会自动解锁。"), 12, false);
-            warn.setTextColor(0xFFB36B00);
-            content.addView(warn);
-        }
-        ui.gap(content, 10);
-        EditText passwordInput = field(L10n.tr("Windows 登录密码"), InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
-        passwordInput.setMinHeight(dp(46));
-        content.addView(passwordInput, ui.size(-1, 46));
-        windowsUnlockDialog = new AlertDialog.Builder(this)
-                .setTitle(L10n.tr("设置锁屏解锁密码"))
-                .setView(content)
-                .setNegativeButton(L10n.tr("取消"), null)
-                .setPositiveButton(L10n.tr("保存"), null)
-                .create();
-        windowsUnlockDialog.setOnDismissListener(d -> {
-            passwordInput.setText("");
-            windowsUnlockDialog = null;
-        });
-        windowsUnlockDialog.show();
-        windowsUnlockDialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
-            String secret = passwordInput.getText().toString();
-            if (secret.isEmpty()) {
-                passwordInput.setError(L10n.tr("请输入登录密码"));
-                return;
-            }
-            if (unlockStore != null && unlockStore.savePreset(serverKey(), connectedRemote, activeUnlockHostKey(), secret)) {
-                PeripheralPreferences.setAutoUnlockWindows(sessionDefaults, true);
-                windowsUnlockRejectedOnce = false;
-                toast(L10n.tr("已加密保存锁屏解锁密码"));
-                dismissWindowsUnlockDialog();
-                if (controls != null) controls.refreshSecurityPage();
-            } else {
-                passwordInput.setError(L10n.tr("保存失败，请重试"));
-            }
-        });
+        showWindowsUnlockDialog("", "", "", "", true);
     }
     @Override public void windowsUnlockOffer(String nonce, String hostKey, String account) {
         if (!ready || session == null || nonce.isEmpty()) return;
@@ -1736,6 +1830,18 @@ public final class MainActivity extends Activity implements NativeSession.Listen
         pendingUnlockHostKey = hostKey;
         pendingUnlockAccount = account;
         boolean autoEnabled = PeripheralPreferences.autoUnlockWindows(sessionDefaults);
+        if (resolvedWindowsUnlockMode() == PeripheralPreferences.UNLOCK_MODE_PIN) {
+            String savedPin = (autoEnabled && !pinAutoAttemptedForCurrentLock) ? loadSavedPin() : "";
+            if (controls != null) controls.refreshSecurityPage();
+            if (!savedPin.isEmpty()) {
+                toast(L10n.tr("检测到 Windows 锁屏，正在自动输入 PIN 解锁…"));
+                startPinUnlockSequence(savedPin);
+                return;
+            }
+            if (!foreground || pictureInPictureUi || isInPictureInPictureMode() || isFinishing() || isDestroyed()) return;
+            showWindowsUnlockDialog(nonce, hostKey, account, "", false);
+            return;
+        }
         WindowsUnlockStore.OfferMatch match = (autoEnabled && unlockStore != null)
                 ? unlockStore.resolveForOffer(serverKey(), connectedRemote, hostKey, account)
                 : new WindowsUnlockStore.OfferMatch("", false);
@@ -1749,19 +1855,21 @@ public final class MainActivity extends Activity implements NativeSession.Listen
             session.submitWindowsUnlock(nonce, match.password, sent -> {
                 if (!sent && foreground && !isFinishing() && !isDestroyed()) {
                     pendingUnlockFromPreset = false;
-                    showWindowsUnlockDialog(nonce, hostKey, account, L10n.tr("自动解锁指令发送失败，请手动输入密码"));
+                    showWindowsUnlockDialog(nonce, hostKey, account, L10n.tr("自动解锁指令发送失败，请手动输入密码"), false);
                 }
             });
             return;
         }
         if (!foreground || pictureInPictureUi || isInPictureInPictureMode() || isFinishing() || isDestroyed()) return;
         showWindowsUnlockDialog(nonce, hostKey, account,
-                windowsUnlockRejectedOnce ? L10n.tr("Windows 登录密码错误，请重新输入") : "");
+                windowsUnlockRejectedOnce ? L10n.tr("账户密码校验失败：请填写 Windows/微软账户密码，或切换为 PIN 模式") : "", false);
     }
     @Override public void windowsUnlockResult(String status, String nonce, String hostKey, String account) {
         if (session == null) return;
         if ("accepted".equals(status)) {
             windowsUnlockRejectedOnce = false;
+            pinUnlockSuccessPending = false;
+            cancelPendingPinUnlock();
             if (!pendingUnlockCandidate.isEmpty() && unlockStore != null
                     && (savePendingUnlockPassword || pendingUnlockFromPreset)) {
                 unlockStore.promote(serverKey(), connectedRemote, hostKey, account, pendingUnlockCandidate);
@@ -1783,7 +1891,7 @@ public final class MainActivity extends Activity implements NativeSession.Listen
             pendingUnlockFromPreset = false;
             windowsUnlockAttemptedAuto = false;
             if (controls != null) controls.refreshSecurityPage();
-            toast(L10n.tr("Windows 登录密码错误"));
+            toast(L10n.tr("账户密码校验失败（如您平时使用 PIN 解锁，请改用 PIN 模式）"));
         } else if ("expired".equals(status)) {
             pendingUnlockCandidate = "";
             savePendingUnlockPassword = false;
@@ -1793,51 +1901,128 @@ public final class MainActivity extends Activity implements NativeSession.Listen
             if (controls != null) controls.refreshSecurityPage();
         }
     }
-    private void showWindowsUnlockDialog(String nonce, String hostKey, String account, String error) {
+    private void showWindowsUnlockDialog(String nonce, String hostKey, String account, String error, boolean presetOnly) {
         dismissWindowsUnlockDialog();
+        final int[] selectedMode = {resolvedWindowsUnlockMode()};
         LinearLayout content = column();
         content.setPadding(dp(20), dp(10), dp(20), dp(4));
-        TextView desc = text(L10n.tr("远端 Windows 处于锁屏界面。输入系统登录密码解锁，可选保存以供下次自动解锁。"), 13, false);
+        TextView desc = text("", 13, false);
         desc.setTextColor(SECONDARY);
         content.addView(desc);
         ui.gap(content, 10);
-        EditText passwordInput = field(L10n.tr("Windows 登录密码"), InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
-        passwordInput.setMinHeight(dp(46));
-        content.addView(passwordInput, ui.size(-1, 46));
-        if (!error.isEmpty()) passwordInput.setError(error);
-        ui.gap(content, 8);
+        EditText secretInput = field("", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        secretInput.setMinHeight(dp(46));
+        TextView digitHint = text(L10n.tr("检测到纯数字输入：若这是 4~8 位 PIN 码，请选上方「Windows Hello PIN」，否则会提示用户名或密码不正确。"), 12, false);
+        digitHint.setTextColor(0xFFB36B00);
+        Runnable refreshModeUi = () -> {
+            boolean pinMode = selectedMode[0] == PeripheralPreferences.UNLOCK_MODE_PIN;
+            desc.setText(L10n.tr(pinMode
+                    ? "使用 Windows Hello PIN 解锁：锁屏时自动唤醒画面并键入 PIN 码（适配常用 PIN 登录的 Windows 10/11）。"
+                    : "使用 Windows / 微软账户密码直解：必须填写系统账户真实密码，请勿填写 4~6 位数字 PIN。"));
+            secretInput.setHint(L10n.tr(pinMode ? "Windows Hello PIN 码" : "Windows / 微软账户登录密码"));
+            boolean warnDigits = !pinMode && looksNumericPin(secretInput.getText().toString());
+            digitHint.setVisibility(warnDigits ? View.VISIBLE : View.GONE);
+        };
+        SegmentedControl modePicker = segments(
+                new String[]{L10n.tr("Windows Hello PIN"), L10n.tr("账户密码")},
+                selectedMode[0] == PeripheralPreferences.UNLOCK_MODE_PIN ? 0 : 1,
+                true,
+                idx -> {
+                    selectedMode[0] = idx == 0
+                            ? PeripheralPreferences.UNLOCK_MODE_PIN
+                            : PeripheralPreferences.UNLOCK_MODE_PASSWORD;
+                    refreshModeUi.run();
+                });
+        LinearLayout top = column();
+        top.addView(modePicker);
+        ui.gap(top, 10);
+        content.addView(top, 0);
+        content.addView(secretInput, ui.size(-1, 46));
+        if (!error.isEmpty()) secretInput.setError(error);
+        ui.gap(content, 6);
+        content.addView(digitHint);
+        secretInput.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) { }
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) { }
+            @Override public void afterTextChanged(android.text.Editable s) { refreshModeUi.run(); }
+        });
         CheckBox rememberCheck = new CheckBox(this);
-        rememberCheck.setText(L10n.tr("加密保存密码，下次锁屏时自动解锁"));
-        rememberCheck.setChecked(PeripheralPreferences.autoUnlockWindows(sessionDefaults));
-        content.addView(rememberCheck);
+        rememberCheck.setText(L10n.tr(presetOnly ? "开启 Windows 锁屏自动解锁" : "加密保存凭据，下次锁屏时自动解锁"));
+        rememberCheck.setChecked(presetOnly || PeripheralPreferences.autoUnlockWindows(sessionDefaults));
+        if (!presetOnly) {
+            ui.gap(content, 6);
+            content.addView(rememberCheck);
+        }
+        refreshModeUi.run();
         windowsUnlockDialog = new AlertDialog.Builder(this)
-                .setTitle(L10n.tr("解锁远程 Windows"))
+                .setTitle(L10n.tr(presetOnly ? "设置锁屏解锁方式" : "解锁远程 Windows"))
                 .setView(content)
                 .setNegativeButton(L10n.tr("取消"), null)
-                .setPositiveButton(L10n.tr("解锁"), null)
+                .setPositiveButton(L10n.tr(presetOnly ? "保存" : "解锁"), null)
                 .create();
         windowsUnlockDialog.setOnDismissListener(d -> {
-            passwordInput.setText("");
+            secretInput.setText("");
             windowsUnlockDialog = null;
         });
         windowsUnlockDialog.show();
         windowsUnlockDialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             if (!ready || session == null) return;
-            String secret = passwordInput.getText().toString();
+            String secret = secretInput.getText().toString();
             if (secret.isEmpty()) {
-                passwordInput.setError(L10n.tr("请输入登录密码"));
+                secretInput.setError(L10n.tr(selectedMode[0] == PeripheralPreferences.UNLOCK_MODE_PIN
+                        ? "请输入 Windows Hello PIN 码" : "请输入账户登录密码"));
+                return;
+            }
+            if (selectedMode[0] == PeripheralPreferences.UNLOCK_MODE_PIN && !hasValidPinChars(secret)) {
+                secretInput.setError(L10n.tr("PIN 仅支持数字或英文字符"));
+                return;
+            }
+            PeripheralPreferences.setWindowsUnlockMode(sessionDefaults, selectedMode[0]);
+            if (selectedMode[0] == PeripheralPreferences.UNLOCK_MODE_PIN) {
+                if (presetOnly || rememberCheck.isChecked()) {
+                    if (!saveSavedPin(secret)) {
+                        secretInput.setError(L10n.tr("保存失败，请重试"));
+                        return;
+                    }
+                    PeripheralPreferences.setAutoUnlockWindows(sessionDefaults, true);
+                }
+                windowsUnlockRejectedOnce = false;
+                dismissWindowsUnlockDialog();
+                if (controls != null) controls.refreshSecurityPage();
+                if (presetOnly) {
+                    toast(L10n.tr("已加密保存 PIN，Windows 锁屏时将自动解锁"));
+                } else {
+                    toast(L10n.tr("正在自动键入 PIN 解锁…"));
+                    startPinUnlockSequence(secret);
+                }
+                return;
+            }
+            if (presetOnly) {
+                if (unlockStore != null && unlockStore.savePreset(serverKey(), connectedRemote, activeUnlockHostKey(), secret)) {
+                    PeripheralPreferences.setAutoUnlockWindows(sessionDefaults, true);
+                    windowsUnlockRejectedOnce = false;
+                    toast(L10n.tr("已加密保存账户解锁密码"));
+                    dismissWindowsUnlockDialog();
+                    if (controls != null) controls.refreshSecurityPage();
+                } else {
+                    secretInput.setError(L10n.tr("保存失败，请重试"));
+                }
+                return;
+            }
+            String submitNonce = pendingUnlockNonce.isEmpty() ? nonce : pendingUnlockNonce;
+            if (submitNonce.isEmpty()) {
+                secretInput.setError(L10n.tr("当前未收到系统凭据验证通道，若电脑使用 PIN 请切换上方为 PIN 模式"));
                 return;
             }
             windowsUnlockAttemptedAuto = false;
             pendingUnlockCandidate = secret;
             savePendingUnlockPassword = rememberCheck.isChecked();
-            String submitNonce = pendingUnlockNonce.isEmpty() ? nonce : pendingUnlockNonce;
             session.submitWindowsUnlock(submitNonce, secret, sent -> {
                 if (sent) {
-                    toast(L10n.tr("正在验证解锁密码…"));
+                    toast(L10n.tr("正在验证账户密码…"));
                     dismissWindowsUnlockDialog();
                 } else {
-                    passwordInput.setError(L10n.tr("发送解锁请求失败，请重试"));
+                    secretInput.setError(L10n.tr("发送解锁请求失败，请重试"));
                 }
             });
         });
@@ -1846,7 +2031,32 @@ public final class MainActivity extends Activity implements NativeSession.Listen
         if (privacyUnlockDialog != null) { privacyUnlockDialog.dismiss(); privacyUnlockDialog = null; }
     }
     @Override public void privacyChanged() {
-        if (controls != null && session != null) controls.privacyScreen(session.privacyScreen);
+        if (controls != null && session != null) {
+            controls.privacyScreen(session.privacyScreen);
+            controls.refreshSecurityPage();
+        }
+        if (ready && session != null && !session.isViewOnly()) {
+            boolean lockedStage = session.privacyScreen.isLockedStage();
+            if (!lockedStage) {
+                pinAutoAttemptedForCurrentLock = false;
+                cancelPendingPinUnlock();
+                if (pinUnlockSuccessPending) {
+                    pinUnlockSuccessPending = false;
+                    pendingUnlockNonce = "";
+                    dismissWindowsUnlockDialog();
+                    if (controls != null) controls.refreshSecurityPage();
+                    toast(L10n.tr("远程 Windows 已解锁"));
+                }
+            } else if (resolvedWindowsUnlockMode() == PeripheralPreferences.UNLOCK_MODE_PIN
+                    && PeripheralPreferences.autoUnlockWindows(sessionDefaults)
+                    && !pinAutoAttemptedForCurrentLock) {
+                String savedPin = loadSavedPin();
+                if (!savedPin.isEmpty()) {
+                    toast(L10n.tr("检测到 Windows 锁屏，正在自动输入 PIN 解锁…"));
+                    startPinUnlockSequence(savedPin);
+                }
+            }
+        }
         if (!ready || session == null || !session.privacyScreen.unlockNotice) {
             dismissPrivacyUnlockDialog(); return;
         }
@@ -1876,10 +2086,27 @@ public final class MainActivity extends Activity implements NativeSession.Listen
     @Override public void videoSize(int width,int height){videoWidth=width;videoHeight=height;if(video!=null)video.videoSize(width,height);if(controls!=null)controls.videoSize(width,height);pictureInPicture.videoSize(width,height);updatePictureInPicture();}
     @Override public void clipboard(String value){remoteClipboard=value;}
     @Override public void statistics(RemoteNetworkStatistics.Snapshot value){if(controls!=null)controls.statistics(value);if(value.fps>0)capturePreviewIfNeeded();}
+    @Override public boolean dispatchGenericMotionEvent(MotionEvent event) {
+        if (event != null && event.getActionMasked() == MotionEvent.ACTION_SCROLL
+                && resumed && "session".equals(page) && video != null
+                && controls != null && controls.acceptsTouchpadScroll()) {
+            MotionEvent local = MotionEvent.obtain(event);
+            int[] winLoc = new int[2];
+            int[] vidLoc = new int[2];
+            getWindow().getDecorView().getLocationOnScreen(winLoc);
+            video.getLocationOnScreen(vidLoc);
+            local.offsetLocation(winLoc[0] - vidLoc[0], winLoc[1] - vidLoc[1]);
+            boolean handled = video.forwardExternalScroll(local);
+            local.recycle();
+            if (handled) return true;
+        }
+        return super.dispatchGenericMotionEvent(event);
+    }
+
     @Override public boolean onGenericMotionEvent(MotionEvent event) {
-        // Position-class touchpad wheels follow keyboard focus. Give local controls first refusal.
+        // Fallback when not already intercepted by dispatchGenericMotionEvent.
         if (resumed && "session".equals(page) && video != null && controls != null && controls.acceptsTouchpadScroll()
-                && video.forwardRawTouchpadScroll(event)) return true;
+                && video.forwardExternalScroll(event)) return true;
         return super.onGenericMotionEvent(event);
     }
 

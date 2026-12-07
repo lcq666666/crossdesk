@@ -10,13 +10,19 @@ final class RemotePrivacyScreen {
     long localUnlockRevision;
     int state;
     long revision, requestRevision, requestId, receivedAt, requestedAt;
-    String reason = "", failure = "";
+    String reason = "", failure = "", interactiveStage = "";
     private String lastHostFailure;
     private boolean sawFailureAtRevision;
 
+    static boolean isLockedStage(String stage) {
+        return "lock-screen".equals(stage) || "credential-ui".equals(stage);
+    }
+
+    boolean isLockedStage() { return isLockedStage(interactiveStage); }
+
     void setInteractiveStage(String stage) {
-        desktopAvailable = !"lock-screen".equals(stage) &&
-                !"credential-ui".equals(stage) && !"secure-desktop".equals(stage);
+        interactiveStage = stage == null ? "" : stage;
+        desktopAvailable = !isLockedStage(interactiveStage) && !"secure-desktop".equals(interactiveStage);
     }
 
     void receive(JSONObject message, long now) {

@@ -555,4 +555,41 @@
     <string name="text_1a8e3d40176e3026" formatted="false">"Пароль разблокировки не сохранён. Задайте его ниже или введите при подключении к экрану блокировки."</string>
     <string name="text_49122543847efb89" formatted="false">"Зашифровать и сохранить пароль входа Windows в Keystore устройства для автоматической разблокировки при подключении."</string>
     <string name="text_71a07da3d58e30d7" formatted="false">"Примечание: на этом ПК ещё не включён компонент разблокировки; установите обновлённую версию для ПК."</string>
+    <string name="text_16cf3a542b7095f9" formatted="false">"Разблокировать ПК"</string>
+    <string name="text_52bdcc107c7bf648" formatted="false">"Способ входа"</string>
+    <string name="text_40148dc0fc57290c" formatted="false">"PIN-код Windows Hello"</string>
+    <string name="text_f883c1ac46d18cd3" formatted="false">"Пароль учётной записи"</string>
+    <string name="text_a3ef8f4ebd455de9" formatted="false">"Удалить сохранённые данные"</string>
+    <string name="text_c6695584e181b1bb" formatted="false">"Автовход на заблокированный ПК Windows с помощью PIN-кода или пароля учётной записи."</string>
+    <string name="text_a58ac71e08a07bae" formatted="false">"PIN-код поддерживает только цифры и латинские символы"</string>
+    <string name="text_4bd03c3595e3be67" formatted="false">"PIN-код содержит неподдерживаемые символы, введите его вручную"</string>
+    <string name="text_7ff812e7a65c5cbc" formatted="false">"ПК остался заблокирован после ввода PIN-кода; проверьте его или введите вручную"</string>
+    <string name="text_75ebcadfdbf7a79b" formatted="false">"Пароль учётной записи Windows / Microsoft"</string>
+    <string name="text_988dddc906a85b2e" formatted="false">"PIN-код Windows Hello"</string>
+    <string name="text_5360ad95232b6e30" formatted="false">"Вход по паролю: введите реальный пароль учётной записи Windows/Microsoft, а не PIN-код."</string>
+    <string name="text_60656a53be562269" formatted="false">"Режим PIN-кода Windows Hello: пробуждает экран блокировки и автоматически вводит PIN."</string>
+    <string name="text_6f1ee03e5862f9c0" formatted="false">"Сохранить зашифрованные данные для автовхода"</string>
+    <string name="text_25c9e63fe01542e6" formatted="false">"Зашифрованный PIN-код сохранён для автовхода в Windows"</string>
+    <string name="text_0057263510330996" formatted="false">"Зашифрованный пароль учётной записи сохранён"</string>
+    <string name="text_23e7878e431b48b0" formatted="false">"Сохранённые данные входа для этого ПК удалены"</string>
+    <string name="text_4d57532b4ec26ddb" formatted="false">"Пароль сохранён, но на ПК отсутствует компонент входа (обновите клиент или используйте PIN)."</string>
+    <string name="text_e308c357265b9816" formatted="false">"Включить автовход Windows на экране блокировки"</string>
+    <string name="text_06da07fc94ebceb6" formatted="false">"ПК заблокирован; автоввод PIN включён. При необходимости разблокируйте вручную ниже."</string>
+    <string name="text_6798674337abe891" formatted="false">"ПК заблокирован; введите PIN-код Windows Hello для входа и автосохранения."</string>
+    <string name="text_38ce5acec1116e67" formatted="false">"Режим: PIN-код Windows Hello (ещё не сохранён; нажмите ниже для настройки)."</string>
+    <string name="text_6a7723f2f85bd235" formatted="false">"Режим: PIN-код Windows Hello (сохранён; автоматически разбудит экран и введёт PIN)."</string>
+    <string name="text_35e1a7d8930b9d2e" formatted="false">"Режим: Пароль учётной записи (сохранён для прямого входа через службу)."</string>
+    <string name="text_4d87b7a748c3e66d" formatted="false">"Режим: Пароль учётной записи (укажите пароль Windows/Microsoft, не PIN)."</string>
+    <string name="text_06fe18ca6f79d7f1" formatted="false">"Канал прямой проверки пароля недоступен; переключитесь на режим PIN выше"</string>
+    <string name="text_087b23afbede8a6d" formatted="false">"На ПК нет компонента входа; переключитесь на PIN или обновите клиент на ПК."</string>
+    <string name="text_dceab8d7c327f831" formatted="false">"Обнаружен экран блокировки Windows, ввод PIN-кода…"</string>
+    <string name="text_dd5c37fb4f1849ce" formatted="false">"Обнаружены только цифры: если это PIN-код, выберите «PIN-код Windows Hello» выше, иначе Windows отклонит пароль."</string>
+    <string name="text_42ea3f905aafac5c" formatted="false">"ПК заблокирован; нажмите ниже для входа по паролю учётной записи (не PIN)."</string>
+    <string name="text_66d308ddb0ba3dd6" formatted="false">"Автоматический ввод PIN-кода…"</string>
+    <string name="text_14f0c5f4068dde07" formatted="false">"Проверка пароля учётной записи…"</string>
+    <string name="text_da4aacb27ee7e9d5" formatted="false">"Настройка разблокировки Windows"</string>
+    <string name="text_7a7620279b53973b" formatted="false">"Введите PIN-код Windows Hello"</string>
+    <string name="text_5c0bb0045ca712c8" formatted="false">"Введите пароль учётной записи"</string>
+    <string name="text_7d5ccd8f46f9dec4" formatted="false">"Неверный пароль учётной записи (если вы используете PIN, выберите режим PIN)"</string>
+    <string name="text_6bd666bf48794d3e" formatted="false">"Ошибка пароля: укажите пароль Windows/Microsoft или переключитесь на PIN"</string>
 </resources>

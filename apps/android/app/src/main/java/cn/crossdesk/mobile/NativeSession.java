@@ -436,6 +436,27 @@ final class NativeSession implements AutoCloseable {
             }
         });
     }
+    boolean typeAsciiCharacters(String text) {
+        if (viewOnly || closed || !connected || text == null || text.isEmpty()) return false;
+        for (char ch : text.toCharArray()) if (KeyMap.ascii(ch) == 0) return false;
+        execute(() -> {
+            if (!connected) return;
+            emitAsciiKeysOnRtcThread(text);
+        });
+        return true;
+    }
+
+    private void emitAsciiKeysOnRtcThread(String text) {
+        for (char ch : text.toCharArray()) {
+            int code = KeyMap.ascii(ch);
+            boolean shift = (code & 0x100) != 0;
+            if (shift) nKey(handle, 16, true);
+            nKey(handle, code & 255, true);
+            nKey(handle, code & 255, false);
+            if (shift) nKey(handle, 16, false);
+        }
+    }
+
     boolean textEdit(int deletions,String text) {
         byte[] bytes=text.getBytes(StandardCharsets.UTF_8);
         boolean unicode=supportsTextInput;
@@ -446,10 +467,7 @@ final class NativeSession implements AutoCloseable {
             if(!connected)return;
             for(int i=0;i<deletions;i++){nKey(handle,8,true);nKey(handle,8,false);}
             if(unicode){if(bytes.length>0)nText(handle,bytes);}
-            else for(char ch:text.toCharArray()){
-                int code=KeyMap.ascii(ch);boolean shift=(code&0x100)!=0;
-                if(shift)nKey(handle,16,true);nKey(handle,code&255,true);nKey(handle,code&255,false);if(shift)nKey(handle,16,false);
-            }
+            else emitAsciiKeysOnRtcThread(text);
         });
         return true;
     }

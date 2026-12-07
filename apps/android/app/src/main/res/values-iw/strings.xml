@@ -555,4 +555,41 @@
     <string name="text_1a8e3d40176e3026" formatted="false">"טרם נשמרה סיסמת ביטול נעילה. הקש למטה להגדרה מראש או הזן בחלון הנעילה."</string>
     <string name="text_49122543847efb89" formatted="false">"הצפן ושמור את סיסמת הכניסה ל-Windows במאגר המפתחות של המכשיר לביטול נעילה אוטומטי."</string>
     <string name="text_71a07da3d58e30d7" formatted="false">"הערה: ספק האישורים למסך הנעילה אינו פעיל עדיין במחשב זה; התקן את הגרסה המעודכנת."</string>
+    <string name="text_16cf3a542b7095f9" formatted="false">"בטל נעילת מחשב מרוחק"</string>
+    <string name="text_52bdcc107c7bf648" formatted="false">"שיטת ביטול נעילה"</string>
+    <string name="text_40148dc0fc57290c" formatted="false">"קוד PIN של Windows Hello"</string>
+    <string name="text_f883c1ac46d18cd3" formatted="false">"סיסמת חשבון"</string>
+    <string name="text_a3ef8f4ebd455de9" formatted="false">"מחק פרטי כניסה שמורים"</string>
+    <string name="text_c6695584e181b1bb" formatted="false">"שחרור נעילה אוטומטי בחיבור ל-Windows נעול באמצעות הזנת PIN או סיסמת חשבון."</string>
+    <string name="text_a58ac71e08a07bae" formatted="false">"ה-PIN תומך בספרות ובתווים לטיניים בלבד"</string>
+    <string name="text_4bd03c3595e3be67" formatted="false">"ה-PIN מכיל תווים שאינם נתמכים, נא להזין ידנית"</string>
+    <string name="text_7ff812e7a65c5cbc" formatted="false">"המחשב נותר נעול לאחר הזנת ה-PIN; בדקו את ה-PIN או הזינו ידנית"</string>
+    <string name="text_75ebcadfdbf7a79b" formatted="false">"סיסמת חשבון Windows / Microsoft"</string>
+    <string name="text_988dddc906a85b2e" formatted="false">"קוד PIN של Windows Hello"</string>
+    <string name="text_5360ad95232b6e30" formatted="false">"ביטול נעילה בסיסמה: הזינו את סיסמת חשבון Windows/Microsoft האמיתית, לא קוד PIN."</string>
+    <string name="text_60656a53be562269" formatted="false">"מצב Windows Hello PIN: מעיר את מסך הנעילה ומקליד את ה-PIN אוטומטית."</string>
+    <string name="text_6f1ee03e5862f9c0" formatted="false">"שמור פרטי כניסה מוצפנים לשחרור אוטומטי בפעם הבאה"</string>
+    <string name="text_25c9e63fe01542e6" formatted="false">"קוד PIN מוצפן נשמר לשחרור אוטומטי של מסך הנעילה"</string>
+    <string name="text_0057263510330996" formatted="false">"סיסמת החשבון המוצפנת נשמרה"</string>
+    <string name="text_23e7878e431b48b0" formatted="false">"פרטי שחרור הנעילה השמורים נמחקו עבור מחשב זה"</string>
+    <string name="text_4d57532b4ec26ddb" formatted="false">"הסיסמה נשמרה; למחשב המרוחק חסר רכיב האימות (עדכנו אותו או עברו למצב PIN)."</string>
+    <string name="text_e308c357265b9816" formatted="false">"הפעל שחרור נעילה אוטומטי ב-Windows"</string>
+    <string name="text_06da07fc94ebceb6" formatted="false">"המחשב במסך הנעילה והזנת PIN אוטומטית פעילה; לחצו למטה לשחרור ידני."</string>
+    <string name="text_6798674337abe891" formatted="false">"המחשב נעול; הזינו למטה את קוד ה-PIN של Windows Hello."</string>
+    <string name="text_38ce5acec1116e67" formatted="false">"מצב: Windows Hello PIN (עדיין לא נשמר; לחצו למטה להגדרה)."</string>
+    <string name="text_6a7723f2f85bd235" formatted="false">"מצב: Windows Hello PIN (מוצפן ושמור; יעיר את המסך ויקליד PIN אוטומטית)."</string>
+    <string name="text_35e1a7d8930b9d2e" formatted="false">"מצב: סיסמת חשבון (מוצפנת ושמורה לשחרור ישיר דרך ספק האישורים)."</string>
+    <string name="text_4d87b7a748c3e66d" formatted="false">"מצב: סיסמת חשבון (הזינו סיסמת Windows/Microsoft אמיתית, לא PIN)."</string>
+    <string name="text_06fe18ca6f79d7f1" formatted="false">"ערוץ האישורים אינו זמין כרגע; אם המחשב משתמש ב-PIN עברו למצב PIN למעלה"</string>
+    <string name="text_087b23afbede8a6d" formatted="false">"למחשב המרוחק חסר רכיב האימות; עברו למצב PIN או עדכנו את תוכנת המחשב."</string>
+    <string name="text_dceab8d7c327f831" formatted="false">"זוהה מסך נעילה של Windows, מקליד PIN אוטומטית…"</string>
+    <string name="text_dd5c37fb4f1849ce" formatted="false">"זוהו ספרות בלבד: אם זהו קוד PIN, בחרו למעלה \"Windows Hello PIN\" אחרת Windows ידחה את הסיסמה."</string>
+    <string name="text_42ea3f905aafac5c" formatted="false">"המחשב המרוחק נעול; לחצו למטה לשחרור באמצעות סיסמת החשבון (לא PIN)."</string>
+    <string name="text_66d308ddb0ba3dd6" formatted="false">"מקליד PIN לשחרור הנעילה…"</string>
+    <string name="text_14f0c5f4068dde07" formatted="false">"מאמת את סיסמת החשבון…"</string>
+    <string name="text_da4aacb27ee7e9d5" formatted="false">"הגדרות שחרור נעילה"</string>
+    <string name="text_7a7620279b53973b" formatted="false">"נא להזין קוד PIN של Windows Hello"</string>
+    <string name="text_5c0bb0045ca712c8" formatted="false">"נא להזין סיסמת חשבון"</string>
+    <string name="text_7d5ccd8f46f9dec4" formatted="false">"סיסמת החשבון נדחתה (עברו למצב PIN אם אתם מתחברים עם PIN)"</string>
+    <string name="text_6bd666bf48794d3e" formatted="false">"אימות נכשל: הזינו סיסמת חשבון Windows/Microsoft או עברו למצב PIN"</string>
 </resources>

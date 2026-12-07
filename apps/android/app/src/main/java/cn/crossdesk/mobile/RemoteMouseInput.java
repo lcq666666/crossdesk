@@ -11,6 +11,7 @@ final class RemoteMouseInput {
         default void sendWheel(float x, float y, int flag, int wheel, int wheelDelta) {
             send(x, y, flag, wheel != 0 ? wheel : Integer.compare(wheelDelta, 0));
         }
+        default void sendRelativeWheel(int flag, int wheel, int wheelDelta) { }
     }
     interface RelativeMotion { void move(float dx, float dy); }
     RelativeMotion relativeMotion;
@@ -116,13 +117,32 @@ final class RemoteMouseInput {
             // Linux injects the wheel at the system cursor. Both packets use the ordered mouse stream.
             move(x, y);
         }
-        // X11 button 6 scrolls left. The Wayland portal's positive vertical axis scrolls down.
-        int outX = backend == WheelBackend.X11 ? -dx : dx;
-        int outY = backend == WheelBackend.WAYLAND ? -dy : dy;
-        int outDeltaX = backend == WheelBackend.X11 ? -deltaX : deltaX;
-        int outDeltaY = backend == WheelBackend.WAYLAND ? -deltaY : deltaY;
+        int outX = adjustHorizontal(dx, backend);
+        int outY = adjustVertical(dy, backend);
+        int outDeltaX = adjustHorizontal(deltaX, backend);
+        int outDeltaY = adjustVertical(deltaY, backend);
         if (outDeltaX != 0 || outDeltaY != 0) wheelPrecise(outX, outY, outDeltaX, outDeltaY);
         else wheel(outX, outY);
+    }
+
+    void wheelRelative(int dx, int dy, int deltaX, int deltaY, WheelBackend backend) {
+        if (dx == 0 && dy == 0 && deltaX == 0 && deltaY == 0) return;
+        int outX = adjustHorizontal(dx, backend);
+        int outY = adjustVertical(dy, backend);
+        int outDeltaX = adjustHorizontal(deltaX, backend);
+        int outDeltaY = adjustVertical(deltaY, backend);
+        if (outX != 0 || outDeltaX != 0) sender.sendRelativeWheel(8, outX, outDeltaX);
+        if (outY != 0 || outDeltaY != 0) sender.sendRelativeWheel(7, outY, outDeltaY);
+    }
+
+    private static int adjustHorizontal(int value, WheelBackend backend) {
+        // X11 button 6 scrolls left.
+        return backend == WheelBackend.X11 ? -value : value;
+    }
+
+    private static int adjustVertical(int value, WheelBackend backend) {
+        // The Wayland portal's positive vertical axis scrolls down.
+        return backend == WheelBackend.WAYLAND ? -value : value;
     }
     void releaseAll() {
         int previous = buttons();

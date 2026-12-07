@@ -171,6 +171,11 @@ int PlatformMouseController::SendMouseCommand(RemoteAction remote_action,
                       (display.height - 1)) + display.top;
   }
 
+  const bool is_wheel =
+      remote_action.m.flag == MouseFlag::wheel_vertical ||
+      remote_action.m.flag == MouseFlag::wheel_horizontal;
+  DWORD wheel_flag = 0;
+  DWORD wheel_data = 0;
   switch (remote_action.m.flag) {
     case MouseFlag::left_down:
       ip.mi.dwFlags = MOUSEEVENTF_LEFTDOWN;
@@ -192,11 +197,14 @@ int PlatformMouseController::SendMouseCommand(RemoteAction remote_action,
       break;
     case MouseFlag::wheel_vertical:
     case MouseFlag::wheel_horizontal:
-      ip.mi.dwFlags = remote_action.m.flag == MouseFlag::wheel_vertical
-                          ? MOUSEEVENTF_WHEEL : MOUSEEVENTF_HWHEEL;
-      ip.mi.mouseData = remote_action.m.wheel_delta != 0
-                            ? static_cast<DWORD>(remote_action.m.wheel_delta)
-                            : static_cast<DWORD>(remote_action.m.s) * WHEEL_DELTA;
+      wheel_flag = remote_action.m.flag == MouseFlag::wheel_vertical
+                       ? MOUSEEVENTF_WHEEL : MOUSEEVENTF_HWHEEL;
+      wheel_data = remote_action.m.wheel_delta != 0
+                       ? static_cast<DWORD>(remote_action.m.wheel_delta)
+                       : static_cast<DWORD>(remote_action.m.s) * WHEEL_DELTA;
+      if (wheel_data == 0) return 0;
+      ip.mi.dwFlags = wheel_flag;
+      ip.mi.mouseData = wheel_data;
       break;
     default:
       break;
@@ -225,17 +233,37 @@ int PlatformMouseController::SendMouseCommand(RemoteAction remote_action,
             virtual_height_range / 2) /
             virtual_height_range,
         0, 65535));
-    ip.mi.dwFlags |=
-        MOUSEEVENTF_MOVE | MOUSEEVENTF_ABSOLUTE | MOUSEEVENTF_VIRTUALDESK;
+    // Wheel packets must send move and wheel in separate INPUT structs so Win32
+    // targets do not drop or reset scroll gestures on combined MOVE|WHEEL flags.
+    if (is_wheel) {
+      ip.mi.dwFlags =
+          MOUSEEVENTF_MOVE | MOUSEEVENTF_ABSOLUTE | MOUSEEVENTF_VIRTUALDESK;
+      ip.mi.mouseData = 0;
+    } else {
+      ip.mi.dwFlags |=
+          MOUSEEVENTF_MOVE | MOUSEEVENTF_ABSOLUTE | MOUSEEVENTF_VIRTUALDESK;
+    }
   }
   ip.mi.dwExtraInfo = kInjectedMouseInputMarker;
-  const UINT sent = SendInputOnUserDesktop(ip);
-  if (sent != 1) {
+  const auto send_checked = [&](const INPUT& packet) -> bool {
+    if (SendInputOnUserDesktop(packet) == 1) return true;
     const DWORD error = GetLastError();
     LOG_WARN("SendInput failed for mouse x={}, y={}, wheel={}, flag={}, err={}",
-             ip.mi.dx, ip.mi.dy, remote_action.m.s,
+             packet.mi.dx, packet.mi.dy, remote_action.m.s,
              static_cast<int>(remote_action.m.flag), error);
     SetLastError(error);
+    return false;
+  };
+  if (is_wheel) {
+    if (!remote_action.m.relative && !send_checked(ip)) return -1;
+    INPUT wheel_ip = {0};
+    wheel_ip.type = INPUT_MOUSE;
+    wheel_ip.mi.dwFlags = wheel_flag;
+    wheel_ip.mi.mouseData = wheel_data;
+    wheel_ip.mi.dwExtraInfo = kInjectedMouseInputMarker;
+    return send_checked(wheel_ip) ? 0 : -1;
+  }
+  if (!send_checked(ip)) {
     return -1;
   }
   if (ip.mi.dwFlags & MOUSEEVENTF_LEFTDOWN) pressed_buttons_.fetch_or(1);

@@ -592,4 +592,9 @@
     <string name="text_5c0bb0045ca712c8" formatted="false">"계정 암호를 입력하세요"</string>
     <string name="text_7d5ccd8f46f9dec4" formatted="false">"계정 암호가 거부되었습니다(PIN으로 로그인하는 경우 PIN 모드로 전환하세요)"</string>
     <string name="text_6bd666bf48794d3e" formatted="false">"인증 실패: Windows/Microsoft 계정 암호를 입력하거나 PIN 모드로 전환하세요"</string>
+    <string name="text_b9653fc7e8d3accf" formatted="false">"외부 마우스 단독 캡처(PC 직접 전달)"</string>
+    <string name="text_540bb5c6d717c637" formatted="false">"태블릿 OS 커서 및 접근성 휠 가로채기를 우회해 이동과 휠을 PC로 직접 전달합니다."</string>
+    <string name="text_b2e1cac009eb9500" formatted="false">"외부 마우스와 휠이 PC로 직접 연결되었습니다(메뉴를 터치하면 해제됩니다)"</string>
+    <string name="text_6731270fe7088c08" formatted="false">"주변기기 모드: PC 직접 전달(PointerCapture 활성)"</string>
+    <string name="text_593b72a8bf44acf3" formatted="false">"주변기기 모드: 태블릿 OS 포인터"</string>
 </resources>

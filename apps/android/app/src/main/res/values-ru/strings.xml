@@ -592,4 +592,9 @@
     <string name="text_5c0bb0045ca712c8" formatted="false">"Введите пароль учётной записи"</string>
     <string name="text_7d5ccd8f46f9dec4" formatted="false">"Неверный пароль учётной записи (если вы используете PIN, выберите режим PIN)"</string>
     <string name="text_6bd666bf48794d3e" formatted="false">"Ошибка пароля: укажите пароль Windows/Microsoft или переключитесь на PIN"</string>
+    <string name="text_b9653fc7e8d3accf" formatted="false">"Захват внешней мыши (напрямую к ПК)"</string>
+    <string name="text_540bb5c6d717c637" formatted="false">"Обходит системный курсор и перехват прокрутки планшета, передавая движения и колесо прямо на ПК."</string>
+    <string name="text_b2e1cac009eb9500" formatted="false">"Мышь и колесо захвачены напрямую для ПК (коснитесь меню пальцем для выхода)"</string>
+    <string name="text_6731270fe7088c08" formatted="false">"Режим периферии: прямой проброс на ПК (PointerCapture активен)"</string>
+    <string name="text_593b72a8bf44acf3" formatted="false">"Режим периферии: системный курсор планшета"</string>
 </resources>

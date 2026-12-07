@@ -592,4 +592,9 @@
     <string name="text_5c0bb0045ca712c8" formatted="false">"Bitte Kontokennwort eingeben"</string>
     <string name="text_7d5ccd8f46f9dec4" formatted="false">"Kontokennwort abgelehnt (bei PIN-Anmeldung bitte den PIN-Modus nutzen)"</string>
     <string name="text_6bd666bf48794d3e" formatted="false">"Kennwort falsch: Windows-/Microsoft-Kennwort eingeben oder zu PIN wechseln"</string>
+    <string name="text_b9653fc7e8d3accf" formatted="false">"Externe Maus exklusiv erfassen (Direkt-Passthrough)"</string>
+    <string name="text_540bb5c6d717c637" formatted="false">"Umgeht Tablet-Mauszeiger und Bedienungshilfen-Scrolls und sendet Bewegungen und Mausrad direkt an den PC."</string>
+    <string name="text_b2e1cac009eb9500" formatted="false">"Externe Maus &amp; Rad direkt für PC erfasst (Menü antippen zum Freigeben)"</string>
+    <string name="text_6731270fe7088c08" formatted="false">"Peripheriemodus: Direkt-Passthrough (PointerCapture aktiv)"</string>
+    <string name="text_593b72a8bf44acf3" formatted="false">"Peripheriemodus: Tablet-Systemzeiger"</string>
 </resources>

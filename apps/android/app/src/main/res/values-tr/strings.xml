@@ -592,4 +592,9 @@
     <string name="text_5c0bb0045ca712c8" formatted="false">"Lütfen hesap parolasını girin"</string>
     <string name="text_7d5ccd8f46f9dec4" formatted="false">"Hesap parolası reddedildi (PIN ile giriş yapıyorsanız PIN moduna geçin)"</string>
     <string name="text_6bd666bf48794d3e" formatted="false">"Parola hatalı: Windows/Microsoft hesap parolası girin veya PIN moduna geçin"</string>
+    <string name="text_b9653fc7e8d3accf" formatted="false">"Harici fareyi özel yakala (Doğrudan PC)"</string>
+    <string name="text_540bb5c6d717c637" formatted="false">"Tablet imlecini ve kaydırma engellemesini atlayarak hareket ve tekerleği doğrudan bilgisayara iletir."</string>
+    <string name="text_b2e1cac009eb9500" formatted="false">"Harici fare ve tekerlek doğrudan PC\'ye bağlandı (bırakmak için menüye dokunun)"</string>
+    <string name="text_6731270fe7088c08" formatted="false">"Çevre birimi modu: Doğrudan PC geçişi (PointerCapture etkin)"</string>
+    <string name="text_593b72a8bf44acf3" formatted="false">"Çevre birimi modu: Tablet sistem imleci"</string>
 </resources>

@@ -592,4 +592,9 @@
     <string name="text_5c0bb0045ca712c8" formatted="false">"Digite a senha da conta"</string>
     <string name="text_7d5ccd8f46f9dec4" formatted="false">"Senha recusada (use o modo PIN se você entra normalmente com um PIN)"</string>
     <string name="text_6bd666bf48794d3e" formatted="false">"Falha: informe a senha Windows/Microsoft ou mude para o modo PIN"</string>
+    <string name="text_b9653fc7e8d3accf" formatted="false">"Capturar mouse externo (direto ao PC)"</string>
+    <string name="text_540bb5c6d717c637" formatted="false">"Contorna o ponteiro e a interceptação de rolagem do tablet para enviar movimento e roda direto ao PC."</string>
+    <string name="text_b2e1cac009eb9500" formatted="false">"Mouse e roda capturados direto para o PC (toque no menu com o dedo para liberar)"</string>
+    <string name="text_6731270fe7088c08" formatted="false">"Modo periférico: passagem direta ao PC (PointerCapture ativo)"</string>
+    <string name="text_593b72a8bf44acf3" formatted="false">"Modo periférico: ponteiro do sistema"</string>
 </resources>

@@ -18367,6 +18367,76 @@
       "pt-BR": "Falha: informe a senha Windows/Microsoft ou mude para o modo PIN",
       "tr": "Parola hatalı: Windows/Microsoft hesap parolası girin veya PIN moduna geçin",
       "he": "אימות נכשל: הזינו סיסמת חשבון Windows/Microsoft או עברו למצב PIN"
+    },
+    "独占捕获外接鼠标（直通 PC）": {
+      "zh-Hans": "独占捕获外接鼠标（直通 PC）",
+      "en": "Capture external mouse (Direct PC pass-through)",
+      "ru": "Захват внешней мыши (напрямую к ПК)",
+      "zh-Hant": "獨佔擷取外接滑鼠（直通 PC）",
+      "ja": "外付けマウスを独占キャプチャ（PC 直通）",
+      "ko": "외부 마우스 단독 캡처(PC 직접 전달)",
+      "de": "Externe Maus exklusiv erfassen (Direkt-Passthrough)",
+      "fr": "Capturer la souris externe (accès direct au PC)",
+      "es": "Capturar ratón externo (paso directo al PC)",
+      "pt-BR": "Capturar mouse externo (direto ao PC)",
+      "tr": "Harici fareyi özel yakala (Doğrudan PC)",
+      "he": "לכידת עכבר חיצוני (מעבר ישיר למחשב)"
+    },
+    "屏蔽平板系统指针与无障碍滚轮拦截，鼠标移动与滚轮直接透传给电脑": {
+      "zh-Hans": "屏蔽平板系统指针与无障碍滚轮拦截，鼠标移动与滚轮直接透传给电脑",
+      "en": "Bypasses tablet OS cursor & accessibility wheel interception to send raw motion and scroll directly to PC.",
+      "ru": "Обходит системный курсор и перехват прокрутки планшета, передавая движения и колесо прямо на ПК.",
+      "zh-Hant": "封鎖平板系統指標與無障礙滾輪攔截，滑鼠移動與滾輪直接透傳給電腦",
+      "ja": "タブレットのシステムカーソルとアクセシビリティのスクロール横取りを回避し、移動とホイールを直接 PC へ送ります。",
+      "ko": "태블릿 OS 커서 및 접근성 휠 가로채기를 우회해 이동과 휠을 PC로 직접 전달합니다.",
+      "de": "Umgeht Tablet-Mauszeiger und Bedienungshilfen-Scrolls und sendet Bewegungen und Mausrad direkt an den PC.",
+      "fr": "Contourne le curseur système et l'interception de défilement de la tablette pour envoyer mouvements et molette au PC.",
+      "es": "Evita el cursor del sistema y el bloqueo de desplazamiento de la tableta, enviando rueda y movimiento directo al PC.",
+      "pt-BR": "Contorna o ponteiro e a interceptação de rolagem do tablet para enviar movimento e roda direto ao PC.",
+      "tr": "Tablet imlecini ve kaydırma engellemesini atlayarak hareket ve tekerleği doğrudan bilgisayara iletir.",
+      "he": "עוקף את סמן הטאבלט וחסימת הגלילה ומעביר תנועה וגלגלת ישירות למחשב."
+    },
+    "已直通接管外接鼠标与滚轮（用手指轻触菜单栏可临时退出）": {
+      "zh-Hans": "已直通接管外接鼠标与滚轮（用手指轻触菜单栏可临时退出）",
+      "en": "External mouse & wheel captured directly for PC (tap menu bar with finger to release)",
+      "ru": "Мышь и колесо захвачены напрямую для ПК (коснитесь меню пальцем для выхода)",
+      "zh-Hant": "已直通接管外接滑鼠與滾輪（用手指輕觸功能表列可暫時退出）",
+      "ja": "外付けマウスとホイールを PC に直通接続しました（メニューをタッチすると解除できます）",
+      "ko": "외부 마우스와 휠이 PC로 직접 연결되었습니다(메뉴를 터치하면 해제됩니다)",
+      "de": "Externe Maus & Rad direkt für PC erfasst (Menü antippen zum Freigeben)",
+      "fr": "Souris et molette capturées pour le PC (touchez le menu au doigt pour libérer)",
+      "es": "Ratón y rueda capturados directo al PC (toque el menú con el dedo para soltar)",
+      "pt-BR": "Mouse e roda capturados direto para o PC (toque no menu com o dedo para liberar)",
+      "tr": "Harici fare ve tekerlek doğrudan PC'ye bağlandı (bırakmak için menüye dokunun)",
+      "he": "העכבר והגלגלת נלכדו ישירות למחשב (הקישו עם האצבע על התפריט לשחרור)"
+    },
+    "外设模式：已直通电脑（指针与滚轮绕过平板系统层）": {
+      "zh-Hans": "外设模式：已直通电脑（指针与滚轮绕过平板系统层）",
+      "en": "Peripheral mode: Direct PC pass-through (PointerCapture active)",
+      "ru": "Режим периферии: прямой проброс на ПК (PointerCapture активен)",
+      "zh-Hant": "外設模式：已直通電腦（指標與滾輪繞過平板系統層）",
+      "ja": "周辺機器モード：PC 直通（PointerCapture 有効）",
+      "ko": "주변기기 모드: PC 직접 전달(PointerCapture 활성)",
+      "de": "Peripheriemodus: Direkt-Passthrough (PointerCapture aktiv)",
+      "fr": "Mode périphérique : accès direct au PC (PointerCapture actif)",
+      "es": "Modo periférico: paso directo al PC (PointerCapture activo)",
+      "pt-BR": "Modo periférico: passagem direta ao PC (PointerCapture ativo)",
+      "tr": "Çevre birimi modu: Doğrudan PC geçişi (PointerCapture etkin)",
+      "he": "מצב ציוד היקפי: מעבר ישיר למחשב (PointerCapture פעיל)"
+    },
+    "外设模式：平板系统指针": {
+      "zh-Hans": "外设模式：平板系统指针",
+      "en": "Peripheral mode: Tablet OS pointer",
+      "ru": "Режим периферии: системный курсор планшета",
+      "zh-Hant": "外設模式：平板系統指標",
+      "ja": "周辺機器モード：タブレット OS ポインター",
+      "ko": "주변기기 모드: 태블릿 OS 포인터",
+      "de": "Peripheriemodus: Tablet-Systemzeiger",
+      "fr": "Mode périphérique : pointeur système de la tablette",
+      "es": "Modo periférico: puntero del sistema",
+      "pt-BR": "Modo periférico: ponteiro do sistema",
+      "tr": "Çevre birimi modu: Tablet sistem imleci",
+      "he": "מצב ציוד היקפי: סמן מערכת הטאבלט"
     }
   },
   "desktop": {
@@ -20293,7 +20363,12 @@
       "请输入 Windows Hello PIN 码",
       "请输入账户登录密码",
       "账户密码校验失败（如您平时使用 PIN 解锁，请改用 PIN 模式）",
-      "账户密码校验失败：请填写 Windows/微软账户密码，或切换为 PIN 模式"
+      "账户密码校验失败：请填写 Windows/微软账户密码，或切换为 PIN 模式",
+      "独占捕获外接鼠标（直通 PC）",
+      "屏蔽平板系统指针与无障碍滚轮拦截，鼠标移动与滚轮直接透传给电脑",
+      "已直通接管外接鼠标与滚轮（用手指轻触菜单栏可临时退出）",
+      "外设模式：已直通电脑（指针与滚轮绕过平板系统层）",
+      "外设模式：平板系统指针"
     ],
     "ios": [
       "%1$@ 传输失败",

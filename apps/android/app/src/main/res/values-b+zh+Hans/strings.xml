@@ -592,4 +592,9 @@
     <string name="text_5c0bb0045ca712c8" formatted="false">"请输入账户登录密码"</string>
     <string name="text_7d5ccd8f46f9dec4" formatted="false">"账户密码校验失败（如您平时使用 PIN 解锁，请改用 PIN 模式）"</string>
     <string name="text_6bd666bf48794d3e" formatted="false">"账户密码校验失败：请填写 Windows/微软账户密码，或切换为 PIN 模式"</string>
+    <string name="text_b9653fc7e8d3accf" formatted="false">"独占捕获外接鼠标（直通 PC）"</string>
+    <string name="text_540bb5c6d717c637" formatted="false">"屏蔽平板系统指针与无障碍滚轮拦截，鼠标移动与滚轮直接透传给电脑"</string>
+    <string name="text_b2e1cac009eb9500" formatted="false">"已直通接管外接鼠标与滚轮（用手指轻触菜单栏可临时退出）"</string>
+    <string name="text_6731270fe7088c08" formatted="false">"外设模式：已直通电脑（指针与滚轮绕过平板系统层）"</string>
+    <string name="text_593b72a8bf44acf3" formatted="false">"外设模式：平板系统指针"</string>
 </resources>

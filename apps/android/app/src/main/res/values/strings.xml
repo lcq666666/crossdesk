@@ -592,4 +592,9 @@
     <string name="text_5c0bb0045ca712c8" formatted="false">"Please enter account password"</string>
     <string name="text_7d5ccd8f46f9dec4" formatted="false">"Account password rejected (switch to PIN mode if you normally sign in with a PIN)"</string>
     <string name="text_6bd666bf48794d3e" formatted="false">"Password failed: enter your Windows/Microsoft account password or switch to PIN mode"</string>
+    <string name="text_b9653fc7e8d3accf" formatted="false">"Capture external mouse (Direct PC pass-through)"</string>
+    <string name="text_540bb5c6d717c637" formatted="false">"Bypasses tablet OS cursor &amp; accessibility wheel interception to send raw motion and scroll directly to PC."</string>
+    <string name="text_b2e1cac009eb9500" formatted="false">"External mouse &amp; wheel captured directly for PC (tap menu bar with finger to release)"</string>
+    <string name="text_6731270fe7088c08" formatted="false">"Peripheral mode: Direct PC pass-through (PointerCapture active)"</string>
+    <string name="text_593b72a8bf44acf3" formatted="false">"Peripheral mode: Tablet OS pointer"</string>
 </resources>

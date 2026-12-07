@@ -592,4 +592,9 @@
     <string name="text_5c0bb0045ca712c8" formatted="false">"Introduzca la contraseña de la cuenta"</string>
     <string name="text_7d5ccd8f46f9dec4" formatted="false">"Contraseña rechazada (cambie al modo PIN si inicia sesión con PIN)"</string>
     <string name="text_6bd666bf48794d3e" formatted="false">"Error: escriba su contraseña de Windows/Microsoft o cambie al modo PIN"</string>
+    <string name="text_b9653fc7e8d3accf" formatted="false">"Capturar ratón externo (paso directo al PC)"</string>
+    <string name="text_540bb5c6d717c637" formatted="false">"Evita el cursor del sistema y el bloqueo de desplazamiento de la tableta, enviando rueda y movimiento directo al PC."</string>
+    <string name="text_b2e1cac009eb9500" formatted="false">"Ratón y rueda capturados directo al PC (toque el menú con el dedo para soltar)"</string>
+    <string name="text_6731270fe7088c08" formatted="false">"Modo periférico: paso directo al PC (PointerCapture activo)"</string>
+    <string name="text_593b72a8bf44acf3" formatted="false">"Modo periférico: puntero del sistema"</string>
 </resources>

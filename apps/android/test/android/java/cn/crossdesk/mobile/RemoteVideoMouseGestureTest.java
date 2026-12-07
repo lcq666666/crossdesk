@@ -356,6 +356,9 @@ public class RemoteVideoMouseGestureTest {
             wheelPackets.add(new int[]{flag, wheel, wheelDelta});
             packets.add(new float[]{x, y, flag, wheel});
         }
+        @Override public void pointerRelativeWheel(int flag, int wheel, int wheelDelta) {
+            wheelPackets.add(new int[]{flag, wheel, wheelDelta});
+        }
         @Override public void touch(float[] points) { contacts.add(points); }
         @Override public void surface(Surface surface) { }
     }

@@ -10,6 +10,7 @@ final class PeripheralPreferences {
     static final String SIDE_SPECIFIC_MODIFIERS = "sideSpecificModifiers";
     static final String AUTO_POPUP_KEYBOARD = "autoPopupKeyboard";
     static final String AUTO_UNLOCK_WINDOWS = "autoUnlockWindows";
+    static final String CAPTURE_HARDWARE_MOUSE = "captureHardwareMouse";
     static final String WINDOWS_UNLOCK_MODE = "windowsUnlockMode";
     static final int UNLOCK_MODE_PASSWORD = 0;
     static final int UNLOCK_MODE_PIN = 1;
@@ -71,5 +72,13 @@ final class PeripheralPreferences {
 
     static void setAutoUnlockWindows(SharedPreferences prefs, boolean enabled) {
         if (prefs != null) prefs.edit().putBoolean(AUTO_UNLOCK_WINDOWS, enabled).apply();
+    }
+
+    static boolean captureHardwareMouse(SharedPreferences prefs) {
+        return prefs == null || prefs.getBoolean(CAPTURE_HARDWARE_MOUSE, true);
+    }
+
+    static void setCaptureHardwareMouse(SharedPreferences prefs, boolean enabled) {
+        if (prefs != null) prefs.edit().putBoolean(CAPTURE_HARDWARE_MOUSE, enabled).apply();
     }
 }

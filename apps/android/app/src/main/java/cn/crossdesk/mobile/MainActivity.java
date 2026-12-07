@@ -55,7 +55,7 @@ public final class MainActivity extends Activity implements NativeSession.Listen
     private WindowsUnlockStore unlockStore;
     private AlertDialog windowsUnlockDialog;
     private boolean windowsUnlockAttemptedAuto, windowsUnlockRejectedOnce, savePendingUnlockPassword, pendingUnlockFromPreset;
-    private boolean pinAutoAttemptedForCurrentLock, pinUnlockSuccessPending;
+    private boolean pinAutoAttemptedForCurrentLock, pinUnlockSuccessPending, pointerCaptureNotified;
     private Runnable pinUnlockTask;
     private static final String PIN_ACCOUNT = "__windows_hello_pin__";
     private String pendingUnlockNonce = "", pendingUnlockHostKey = "", pendingUnlockAccount = "", pendingUnlockCandidate = "";
@@ -133,14 +133,27 @@ public final class MainActivity extends Activity implements NativeSession.Listen
         if (session != null) session.key(code, down);
     });
     private final InputManager.InputDeviceListener inputDevices = new InputManager.InputDeviceListener() {
-        @Override public void onInputDeviceAdded(int id) { refreshHardwareKeyboardPresence(); }
-        @Override public void onInputDeviceChanged(int id) { refreshHardwareKeyboardPresence(); }
+        @Override public void onInputDeviceAdded(int id) { refreshHardwareKeyboardPresence(); syncPointerCapture(); }
+        @Override public void onInputDeviceChanged(int id) { refreshHardwareKeyboardPresence(); syncPointerCapture(); }
         @Override public void onInputDeviceRemoved(int id) {
             physicalKeyboard.releaseDevice(id);
             if (video != null) video.inputDeviceRemoved(id);
             refreshHardwareKeyboardPresence();
+            syncPointerCapture();
         }
     };
+    private boolean hasAttachedHardwareMouse() {
+        for (int id : InputDevice.getDeviceIds()) {
+            InputDevice dev = InputDevice.getDevice(id);
+            if (dev != null && !dev.isVirtual()
+                    && ((dev.getSources() & InputDevice.SOURCE_MOUSE) == InputDevice.SOURCE_MOUSE
+                            || (dev.getSources() & InputDevice.SOURCE_TOUCHPAD) == InputDevice.SOURCE_TOUCHPAD
+                            || (dev.getSources() & InputDevice.SOURCE_MOUSE_RELATIVE) == InputDevice.SOURCE_MOUSE_RELATIVE)) {
+                return true;
+            }
+        }
+        return false;
+    }
     private void refreshHardwareKeyboardPresence() {
         autoKeyboardTrigger.setHardwareKeyboardAttached(hasAttachedHardwareKeyboard());
     }
@@ -761,6 +774,15 @@ public final class MainActivity extends Activity implements NativeSession.Listen
                 PeripheralPreferences.setNaturalScroll(sessionDefaults, enabled);
                 if (video != null) video.setNaturalScroll(enabled);
             }
+            public boolean captureHardwareMouse() { return PeripheralPreferences.captureHardwareMouse(sessionDefaults); }
+            public void setCaptureHardwareMouse(boolean enabled) {
+                PeripheralPreferences.setCaptureHardwareMouse(sessionDefaults, enabled);
+                syncPointerCapture();
+            }
+            public void menuOpenChanged(boolean open) {
+                syncKeyboardCapture();
+                syncPointerCapture();
+            }
             public boolean directPhysicalKeyboard() { return PeripheralPreferences.directPhysicalKeyboard(sessionDefaults); }
             public void setDirectPhysicalKeyboard(boolean enabled) {
                 PeripheralPreferences.setDirectPhysicalKeyboard(sessionDefaults, enabled);
@@ -819,12 +841,25 @@ public final class MainActivity extends Activity implements NativeSession.Listen
             public void keyboardOpenChanged(boolean open) {
                 if (open) mainHandler.removeCallbacks(autoKeyboardSettleTask);
                 autoKeyboardTrigger.setKeyboardOpen(open, android.os.SystemClock.elapsedRealtime());
+                syncPointerCapture();
             }
         });controls.setHostPlatform(hostPlatform);controls.setRelative(sessionDefaults.getBoolean("relativeMouse",true));controls.setMuted(muted);controls.videoSettings(videoSettings);controls.displayResolutions(displayResolutions,selectedDisplay);root.addView(controls,new LinearLayout.LayoutParams(-1,-1));getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         controls.setVirtualMouseVisible(virtualMousePreference.visible());
         controls.attachGamePad(session,video,sessionDefaults);
         video.videoBottomChanged = controls::videoBottomChanged;
         video.peripheralDiagnostic = msg -> { if (controls != null) controls.setPeripheralDiagnostic(msg); };
+        video.hardwarePointerSeenListener = this::syncPointerCapture;
+        video.pointerCaptureChanged = captured -> {
+            if (controls != null) {
+                controls.setPeripheralDiagnostic(L10n.tr(captured
+                        ? "外设模式：已直通电脑（指针与滚轮绕过平板系统层）"
+                        : "外设模式：平板系统指针"));
+            }
+            if (captured && !pointerCaptureNotified) {
+                pointerCaptureNotified = true;
+                toast(L10n.tr("已直通接管外接鼠标与滚轮（用手指轻触菜单栏可临时退出）"));
+            }
+        };
         video.remoteTapListener = () -> {
             mainHandler.removeCallbacks(autoKeyboardSettleTask);
             long delay = autoKeyboardTrigger.scheduleRemoteTap(
@@ -847,6 +882,7 @@ public final class MainActivity extends Activity implements NativeSession.Listen
         });
         pictureInPicture.connected();updatePictureInPicture();
         syncKeyboardCapture();
+        video.post(this::syncPointerCapture);
     }
     private void confirmDisconnect(){disconnectDialog=new AlertDialog.Builder(this).setTitle(L10n.tr("断开远程连接？")).setMessage(L10n.tr("断开后将返回首页")).setNegativeButton(L10n.tr("取消"),null).setPositiveButton(L10n.tr("断开连接"),(d,w)->end("")).show();}
     private void end(String reason){
@@ -855,7 +891,7 @@ public final class MainActivity extends Activity implements NativeSession.Listen
         cancelPendingPinUnlock();
         dismissWindowsUnlockDialog();
         windowsUnlockAttemptedAuto=false;windowsUnlockRejectedOnce=false;savePendingUnlockPassword=false;pendingUnlockFromPreset=false;
-        pinAutoAttemptedForCurrentLock=false;pinUnlockSuccessPending=false;
+        pinAutoAttemptedForCurrentLock=false;pinUnlockSuccessPending=false;pointerCaptureNotified=false;
         pendingUnlockNonce="";pendingUnlockHostKey="";pendingUnlockAccount="";pendingUnlockCandidate="";
         pendingConnectViewOnly=false;pendingPostConnectAction="";postConnectActionScheduled=false;
         mainHandler.removeCallbacks(autoKeyboardSettleTask);
@@ -930,6 +966,7 @@ public final class MainActivity extends Activity implements NativeSession.Listen
                         "gameMode", "nativeTouch", FIXED_PICTURE, PeripheralPreferences.NATURAL_SCROLL,
                         PeripheralPreferences.DIRECT_PHYSICAL_KEYBOARD, PeripheralPreferences.SIDE_SPECIFIC_MODIFIERS,
                         PeripheralPreferences.AUTO_POPUP_KEYBOARD, PeripheralPreferences.AUTO_UNLOCK_WINDOWS,
+                        PeripheralPreferences.CAPTURE_HARDWARE_MOUSE,
                         RIGHT_CTRL_AS_WIN, ALT_CAPS_AS_ALT_TAB}) {
                     if (preferences.contains(key)) edit.putBoolean(key, preferences.getBoolean(key, false));
                 }
@@ -983,6 +1020,7 @@ public final class MainActivity extends Activity implements NativeSession.Listen
         peripherals.addView(segments(new String[]{"0.5x", "1.0x", "1.5x", "2.0x"}, sensIndex, true,
                 idx -> PeripheralPreferences.setWheelSensitivity(defaults, sensValues[idx])));
         addModeSwitch(peripherals, L10n.tr("自然滚动（反转滚轮方向）"), defaults, PeripheralPreferences.NATURAL_SCROLL, false);
+        addModeSwitch(peripherals, L10n.tr("独占捕获外接鼠标（直通 PC）"), defaults, PeripheralPreferences.CAPTURE_HARDWARE_MOUSE, true);
         addModeSwitch(peripherals, L10n.tr("外接物理键盘直通模式"), defaults, PeripheralPreferences.DIRECT_PHYSICAL_KEYBOARD, true);
         addModeSwitch(peripherals, L10n.tr("区分左右 Ctrl / Alt / Shift / Win"), defaults, PeripheralPreferences.SIDE_SPECIFIC_MODIFIERS, true);
         addModeSwitch(peripherals, L10n.tr("检测到输入光标自动弹出键盘"), defaults, PeripheralPreferences.AUTO_POPUP_KEYBOARD, true);
@@ -1449,7 +1487,7 @@ public final class MainActivity extends Activity implements NativeSession.Listen
         if(session==null||ready)return;ready=true;if(progressDialog!=null){progressDialog.dismiss();progressDialog=null;}
         try{history.save(serverKey(),connectedRemote,connectedRemote,hostPlatform,rememberPassword,pendingPassword,session.verifiedKey);}catch(Exception error){toast(L10n.tr("密码保存失败，本次连接仍可使用"));}pendingPassword="";
         windowsUnlockAttemptedAuto=false;windowsUnlockRejectedOnce=false;pendingUnlockCandidate="";pendingUnlockFromPreset=false;
-        pinAutoAttemptedForCurrentLock=false;pinUnlockSuccessPending=false;
+        pinAutoAttemptedForCurrentLock=false;pinUnlockSuccessPending=false;pointerCaptureNotified=false;
         cancelPendingPinUnlock();
         autoKeyboardTrigger.reset();
         boolean enterViewOnly=pendingConnectViewOnly;pendingConnectViewOnly=false;
@@ -1650,6 +1688,10 @@ public final class MainActivity extends Activity implements NativeSession.Listen
             if (controls != null) controls.setPeripheralDiagnostic(L10n.tr("检测到文本输入光标 · 外接键盘已可直接输入"));
             if (canvas != null) canvas.requestFocus();
         }
+    }
+    @Override public void cursorStateChanged(int shape, boolean visible, boolean positionUpdate, float x, float y) {
+        cursorShapeChanged(shape);
+        if (video != null) video.onHostCursorState(positionUpdate, x, y);
     }
     @Override public void cursorShapeChanged(int shape) {
         if (!ready || session == null) return;
@@ -2116,6 +2158,24 @@ public final class MainActivity extends Activity implements NativeSession.Listen
                 !isInPictureInPictureMode() && privacyUnlockDialog == null && hasWindowFocus();
     }
 
+    private void syncPointerCapture() {
+        if (video == null) return;
+        boolean want = ready && session != null && !session.isViewOnly()
+                && "session".equals(page) && resumed && hasWindowFocus()
+                && !pictureInPictureUi && !isInPictureInPictureMode()
+                && windowsUnlockDialog == null && privacyUnlockDialog == null
+                && controls != null && !controls.menuOpen() && !controls.isKeyboardOpen()
+                && !controls.isGameActive()
+                && PeripheralPreferences.captureHardwareMouse(sessionDefaults)
+                && (video.hasSeenHardwarePointer() || hasAttachedHardwareMouse());
+        if (want) {
+            if (!video.isFocused()) video.requestFocus();
+            if (!video.isPointerCaptured()) video.requestPointerCapture();
+        } else if (video.isPointerCaptured()) {
+            video.releasePointerCapture();
+        }
+    }
+
     private void syncKeyboardCapture() {
         if (Build.VERSION.SDK_INT < 36 || Build.VERSION.SDK_INT_FULL < Build.VERSION_CODES_FULL.BAKLAVA_1) return;
         View focus = getCurrentFocus();
@@ -2187,6 +2247,7 @@ public final class MainActivity extends Activity implements NativeSession.Listen
     @Override public void onWindowFocusChanged(boolean focus) {
         super.onWindowFocusChanged(focus);
         syncKeyboardCapture();
+        syncPointerCapture();
         if (focus) {
             applySystemBars();
         } else {
@@ -2295,6 +2356,7 @@ public final class MainActivity extends Activity implements NativeSession.Listen
     private void setPictureInPictureUi(boolean value){
         pictureInPictureUi=value;
         syncKeyboardCapture();
+        syncPointerCapture();
         if(value){releaseKeys();hideKeyboard();pageHost.finish();if(disconnectDialog!=null)disconnectDialog.dismiss();if(remoteUpdateDialog!=null)remoteUpdateDialog.dismiss();}
         if(controls!=null)controls.setPictureInPicture(value);
         if(video!=null)video.setPictureInPicture(value);

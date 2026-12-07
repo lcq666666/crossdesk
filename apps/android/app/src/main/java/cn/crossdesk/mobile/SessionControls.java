@@ -39,6 +39,9 @@ final class SessionControls extends FrameLayout {
         default void setWheelSensitivity(float value) { }
         default boolean naturalScroll() { return false; }
         default void setNaturalScroll(boolean enabled) { }
+        default boolean captureHardwareMouse() { return true; }
+        default void setCaptureHardwareMouse(boolean enabled) { }
+        default void menuOpenChanged(boolean open) { }
         default boolean directPhysicalKeyboard() { return true; }
         default void setDirectPhysicalKeyboard(boolean enabled) { }
         default boolean sideSpecificModifiers() { return true; }
@@ -501,6 +504,11 @@ final class SessionControls extends FrameLayout {
     }
 
     private void closeMenu() {
+        closeMenuViews();
+        actions.menuOpenChanged(false);
+    }
+
+    private void closeMenuViews() {
         if (resolutionDialog != null) { resolutionDialog.dismiss(); resolutionDialog = null; }
         resolutionButton = resolutionFeedback = null;
         if (menu != null) { removeView(menu); menu = null; menuScroll = null; }
@@ -519,7 +527,7 @@ final class SessionControls extends FrameLayout {
 
     private void openMenu(String page) {
         cancelMouseInput();
-        closeMenu();
+        closeMenuViews();
         menuPage = page;
         if (dockCollapsed) { dockCollapsed = false; updateDockVisibility(); }
 
@@ -598,6 +606,7 @@ final class SessionControls extends FrameLayout {
 
         addView(menu, new LayoutParams(panelWidth(getWidth()), panelHeight(getHeight())));
         dock.bringToFront();
+        actions.menuOpenChanged(true);
     }
 
     private LinearLayout darkCard(LinearLayout parent) {
@@ -899,6 +908,10 @@ final class SessionControls extends FrameLayout {
         ui.gap(mouseCard, 10);
         addDarkSwitchRow(mouseCard, L10n.tr("自然滚动（反转滚轮方向）"), "",
                 actions.naturalScroll(), actions::setNaturalScroll);
+        ui.gap(mouseCard, 6);
+        addDarkSwitchRow(mouseCard, L10n.tr("独占捕获外接鼠标（直通 PC）"),
+                L10n.tr("屏蔽平板系统指针与无障碍滚轮拦截，鼠标移动与滚轮直接透传给电脑"),
+                actions.captureHardwareMouse(), actions::setCaptureHardwareMouse);
 
         ui.gap(body, 10);
         LinearLayout kbCard = darkCard(body);

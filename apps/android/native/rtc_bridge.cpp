@@ -239,7 +239,10 @@ void Data(const char* data, size_t size, const char*, size_t,
     if (auto cursor_event = android_controller::CursorStateEventFromMouseMessage(
             std::string_view(data, size))) {
       const int shape = cursor_event->value("shape", 0);
-      if (ctx->owner->last_cursor_shape.exchange(shape) != shape) {
+      const bool shape_changed = ctx->owner->last_cursor_shape.exchange(shape) != shape;
+      const bool has_position = cursor_event->value("position_update", false) &&
+                                cursor_event->value("position_valid", false);
+      if (shape_changed || has_position) {
         ctx->owner->Event(13, *cursor_event);
       }
     }

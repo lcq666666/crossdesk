@@ -592,4 +592,9 @@
     <string name="text_5c0bb0045ca712c8" formatted="false">"Veuillez saisir le mot de passe du compte"</string>
     <string name="text_7d5ccd8f46f9dec4" formatted="false">"Mot de passe refusé (passez en mode PIN si vous vous connectez avec un PIN)"</string>
     <string name="text_6bd666bf48794d3e" formatted="false">"Échec : saisissez le mot de passe Windows/Microsoft ou passez en mode PIN"</string>
+    <string name="text_b9653fc7e8d3accf" formatted="false">"Capturer la souris externe (accès direct au PC)"</string>
+    <string name="text_540bb5c6d717c637" formatted="false">"Contourne le curseur système et l\'interception de défilement de la tablette pour envoyer mouvements et molette au PC."</string>
+    <string name="text_b2e1cac009eb9500" formatted="false">"Souris et molette capturées pour le PC (touchez le menu au doigt pour libérer)"</string>
+    <string name="text_6731270fe7088c08" formatted="false">"Mode périphérique : accès direct au PC (PointerCapture actif)"</string>
+    <string name="text_593b72a8bf44acf3" formatted="false">"Mode périphérique : pointeur système de la tablette"</string>
 </resources>

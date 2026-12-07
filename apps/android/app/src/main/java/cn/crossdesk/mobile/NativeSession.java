@@ -41,6 +41,9 @@ final class NativeSession implements AutoCloseable {
         default void hostKeyChanged(String expected, String observed) { ended(L10n.tr("直连证书无效")); }
         default void passwordRejected() { ended(L10n.tr("远端密码错误")); }
         default void cursorShapeChanged(int shape) { }
+        default void cursorStateChanged(int shape, boolean visible, boolean positionUpdate, float x, float y) {
+            cursorShapeChanged(shape);
+        }
         default void windowsUnlockOffer(String nonce, String hostKey, String account) { }
         default void windowsUnlockResult(String status, String nonce, String hostKey, String account) { }
     }
@@ -329,7 +332,12 @@ final class NativeSession implements AutoCloseable {
                     }
                 } else if (type == 13) {
                     int shape = event.optInt("shape", 0);
-                    ui(() -> listener.cursorShapeChanged(shape));
+                    boolean visible = event.optBoolean("visible", true);
+                    boolean positionUpdate = event.optBoolean("position_update", false)
+                            && event.optBoolean("position_valid", false);
+                    float x = (float) event.optDouble("x", Double.NaN);
+                    float y = (float) event.optDouble("y", Double.NaN);
+                    ui(() -> listener.cursorStateChanged(shape, visible, positionUpdate, x, y));
                 }
             } catch (Exception error) {
                 if (type == 3) fail(L10n.tr("设备身份保存失败，请检查安全存储"));

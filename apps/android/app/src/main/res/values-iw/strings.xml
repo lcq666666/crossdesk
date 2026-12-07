@@ -592,4 +592,9 @@
     <string name="text_5c0bb0045ca712c8" formatted="false">"נא להזין סיסמת חשבון"</string>
     <string name="text_7d5ccd8f46f9dec4" formatted="false">"סיסמת החשבון נדחתה (עברו למצב PIN אם אתם מתחברים עם PIN)"</string>
     <string name="text_6bd666bf48794d3e" formatted="false">"אימות נכשל: הזינו סיסמת חשבון Windows/Microsoft או עברו למצב PIN"</string>
+    <string name="text_b9653fc7e8d3accf" formatted="false">"לכידת עכבר חיצוני (מעבר ישיר למחשב)"</string>
+    <string name="text_540bb5c6d717c637" formatted="false">"עוקף את סמן הטאבלט וחסימת הגלילה ומעביר תנועה וגלגלת ישירות למחשב."</string>
+    <string name="text_b2e1cac009eb9500" formatted="false">"העכבר והגלגלת נלכדו ישירות למחשב (הקישו עם האצבע על התפריט לשחרור)"</string>
+    <string name="text_6731270fe7088c08" formatted="false">"מצב ציוד היקפי: מעבר ישיר למחשב (PointerCapture פעיל)"</string>
+    <string name="text_593b72a8bf44acf3" formatted="false">"מצב ציוד היקפי: סמן מערכת הטאבלט"</string>
 </resources>

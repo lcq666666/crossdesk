@@ -598,6 +598,11 @@ final class LocalizationKeys {
         IDS.put("请输入账户登录密码", R.string.text_5c0bb0045ca712c8);
         IDS.put("账户密码校验失败（如您平时使用 PIN 解锁，请改用 PIN 模式）", R.string.text_7d5ccd8f46f9dec4);
         IDS.put("账户密码校验失败：请填写 Windows/微软账户密码，或切换为 PIN 模式", R.string.text_6bd666bf48794d3e);
+        IDS.put("独占捕获外接鼠标（直通 PC）", R.string.text_b9653fc7e8d3accf);
+        IDS.put("屏蔽平板系统指针与无障碍滚轮拦截，鼠标移动与滚轮直接透传给电脑", R.string.text_540bb5c6d717c637);
+        IDS.put("已直通接管外接鼠标与滚轮（用手指轻触菜单栏可临时退出）", R.string.text_b2e1cac009eb9500);
+        IDS.put("外设模式：已直通电脑（指针与滚轮绕过平板系统层）", R.string.text_6731270fe7088c08);
+        IDS.put("外设模式：平板系统指针", R.string.text_593b72a8bf44acf3);
     }
     private LocalizationKeys() {}
 }

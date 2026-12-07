@@ -75,7 +75,11 @@ inline std::optional<nlohmann::json> CursorStateEventFromMouseMessage(
   }
   return nlohmann::json{{"shape", static_cast<int>(action.cs.shape)},
                         {"visible", action.cs.visible},
-                        {"render_mode", static_cast<int>(action.cs.render_mode)}};
+                        {"render_mode", static_cast<int>(action.cs.render_mode)},
+                        {"position_valid", action.cs.position_valid},
+                        {"position_update", action.cs.position_update},
+                        {"x", action.cs.x},
+                        {"y", action.cs.y}};
 }
 inline std::string VideoSettingsMessage(int quality, int frame_rate, int preference,
                                         uint32_t request_id) {

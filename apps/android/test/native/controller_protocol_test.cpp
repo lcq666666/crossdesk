@@ -58,9 +58,17 @@ int main() {
   cursor_action.cs.visible = false;
   cursor_action.cs.render_mode = CursorRenderMode::embedded;
   cursor_action.cs.shape = RemoteCursorShape::text;
+  cursor_action.cs.position_valid = true;
+  cursor_action.cs.position_update = true;
+  cursor_action.cs.x = 0.25f;
+  cursor_action.cs.y = 0.75f;
   const auto cursor_evt = android_controller::CursorStateEventFromMouseMessage(cursor_action.to_json());
   assert(cursor_evt && cursor_evt->at("shape") == static_cast<int>(RemoteCursorShape::text));
   assert(cursor_evt->at("visible") == false &&
          cursor_evt->at("render_mode") == static_cast<int>(CursorRenderMode::embedded));
+  assert(cursor_evt->at("position_valid") == true &&
+         cursor_evt->at("position_update") == true);
+  assert(std::abs(cursor_evt->at("x").get<float>() - 0.25f) < 1e-5f);
+  assert(std::abs(cursor_evt->at("y").get<float>() - 0.75f) < 1e-5f);
   assert(!android_controller::CursorStateEventFromMouseMessage(abs_wheel).has_value());
 }

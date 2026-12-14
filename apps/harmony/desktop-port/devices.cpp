@@ -171,6 +171,7 @@ std::vector<DisplayInfo> Displays() {
   return result;
 }
 class HarmonyScreen final : public ScreenCapturer {
+  const char* CaptureMethod() const override { return capture_active ? "AVScreenCapture" : ""; }
   cb_desktop_data callback_;
   harmony::Capture capture_;
   mutable std::mutex mutex_;
@@ -305,7 +306,7 @@ class HarmonyMouse final : public MouseController {
     return true;
   }
  public:
-  unsigned ReleasePressedButtons(unsigned mask = 7) override {
+  unsigned ReleasePressedButtons(unsigned mask = kAllMouseButtons) override {
     std::lock_guard lock(input_mutex);
     return input.ReleaseMouseButtons(mask);
   }

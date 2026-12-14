@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_service_label" formatted="false">CrossDesk בלעדיות מקלדת</string>
+    <string name="accessibility_service_description" formatted="false">שירות אופציונלי הלוכד קיצורי מקלדת חיצונית (Esc, Win, Ctrl+Win, Alt+Tab, מעבר חלונות) רק במהלך חיבור מרוחק פעיל של CrossDesk.</string>
+</resources>

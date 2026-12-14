@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_service_label" formatted="false">CrossDesk Key &amp; Switch Exclusive Mode</string>
+    <string name="accessibility_service_description" formatted="false">Optional service that captures external keyboard shortcuts (Esc, Win, Alt+Tab, Ctrl+Win, task switch) only while CrossDesk is actively in an interactive remote desktop session, preventing the tablet system from intercepting them. Does not read screen content.</string>
+</resources>

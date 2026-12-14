@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_service_label" formatted="false">CrossDesk Tastatur-Exklusivmodus</string>
+    <string name="accessibility_service_description" formatted="false">Optionaler Dienst zum Abfangen externer Tastenkombinationen (Esc, Win, Ctrl+Win, Alt+Tab, Taskwechsel) nur während aktiver CrossDesk-Fernsteuerungssitzungen. Liest keinen Bildschirminhalt.</string>
+</resources>

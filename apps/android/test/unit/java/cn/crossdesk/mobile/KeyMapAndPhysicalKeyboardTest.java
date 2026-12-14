@@ -47,5 +47,15 @@ public class KeyMapAndPhysicalKeyboardTest {
         assertFalse(kb.isHeld(0x5B));
         assertFalse(kb.isHeld(0xA5));
         assertFalse(kb.isHeld(0x09));
+
+        // Exclusive Accessibility mode maps physical HOME/SEARCH to Win and tracks Ctrl+Win cleanly.
+        kb.setAccessibilityExclusive(true);
+        assertTrue(kb.down(8, KeyEvent.KEYCODE_CTRL_LEFT, 0, false, true, c -> true));
+        assertTrue(kb.down(8, KeyEvent.KEYCODE_HOME, 0, false, true, c -> true));
+        assertTrue(kb.isHeld(0xA2));
+        assertTrue(kb.isHeld(0x5B));
+        kb.releaseAll();
+        assertFalse(kb.isHeld(0xA2));
+        assertFalse(kb.isHeld(0x5B));
     }
 }

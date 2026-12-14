@@ -12,6 +12,9 @@ final class PeripheralPreferences {
     static final String AUTO_POPUP_KEYBOARD = "autoPopupKeyboard";
     static final String AUTO_UNLOCK_WINDOWS = "autoUnlockWindows";
     static final String CAPTURE_HARDWARE_MOUSE = "captureHardwareMouse";
+    static final String AUTO_MICROPHONE = "autoMicrophone";
+    static final String ACCESSIBILITY_CAPTURE = "accessibilityCapture";
+    static final String ACCESSIBILITY_SWITCH_REMAP = "accessibilitySwitchRemap";
     static final String WINDOWS_UNLOCK_MODE = "windowsUnlockMode";
     static final int UNLOCK_MODE_PASSWORD = 0;
     static final int UNLOCK_MODE_PIN = 1;
@@ -89,5 +92,29 @@ final class PeripheralPreferences {
 
     static void setCaptureHardwareMouse(SharedPreferences prefs, boolean enabled) {
         if (prefs != null) prefs.edit().putBoolean(CAPTURE_HARDWARE_MOUSE, enabled).apply();
+    }
+
+    static boolean autoMicrophone(SharedPreferences prefs) {
+        return prefs != null && prefs.getBoolean(AUTO_MICROPHONE, false);
+    }
+
+    static void setAutoMicrophone(SharedPreferences prefs, boolean enabled) {
+        if (prefs != null) prefs.edit().putBoolean(AUTO_MICROPHONE, enabled).apply();
+    }
+
+    static boolean accessibilityCapture(SharedPreferences prefs) {
+        return prefs != null && prefs.getBoolean(ACCESSIBILITY_CAPTURE, false);
+    }
+
+    static void setAccessibilityCapture(SharedPreferences prefs, boolean enabled) {
+        if (prefs != null) prefs.edit().putBoolean(ACCESSIBILITY_CAPTURE, enabled).apply();
+    }
+
+    static boolean accessibilitySwitchRemap(SharedPreferences prefs) {
+        return prefs == null || prefs.getBoolean(ACCESSIBILITY_SWITCH_REMAP, true);
+    }
+
+    static void setAccessibilitySwitchRemap(SharedPreferences prefs, boolean enabled) {
+        if (prefs != null) prefs.edit().putBoolean(ACCESSIBILITY_SWITCH_REMAP, enabled).apply();
     }
 }

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_service_label" formatted="false">CrossDesk 無障礙鍵鼠獨佔</string>
+    <string name="accessibility_service_description" formatted="false">僅在 CrossDesk 全螢幕遠控互動期間生效的可選輔助服務：優先接管外接鍵盤 Esc、Win、Ctrl+Win、Alt+Tab、任務切換等快捷鍵直達遠端電腦，避免被平板系統外層搶佔。不會讀取螢幕或文字內容。</string>
+</resources>

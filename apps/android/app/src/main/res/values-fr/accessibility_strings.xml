@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_service_label" formatted="false">CrossDesk Mode Clavier Exclusif</string>
+    <string name="accessibility_service_description" formatted="false">Service optionnel interceptant les raccourcis clavier externes (Échap, Win, Ctrl+Win, Alt+Tab, changement d’app) uniquement pendant les sessions distantes actives CrossDesk.</string>
+</resources>

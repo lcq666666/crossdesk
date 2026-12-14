@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_service_label" formatted="false">CrossDesk Tuş Yakalama Modu</string>
+    <string name="accessibility_service_description" formatted="false">Yalnızca etkin CrossDesk uzak masaüstü oturumları sırasında harici klavye kısayollarını (Esc, Win, Ctrl+Win, Alt+Tab, görev değiştirme) sistemden önce yakalar.</string>
+</resources>

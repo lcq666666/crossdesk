@@ -7,6 +7,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.text.TextUtils;
 import android.view.*;
 import android.widget.*;
+import java.io.File;
 import java.util.function.IntConsumer;
 import static cn.crossdesk.mobile.MobileUi.*;
 
@@ -23,12 +24,14 @@ final class SessionControls extends FrameLayout {
         void virtualMouse();
         boolean autoRotate();
         void setAutoRotate(boolean enabled);
+        default boolean layoutTextEnabled() { return false; }
         default boolean textEdit(int deletions, String value) { return false; }
         void videoSettings(int field, int value);
         void retryVideoSettings();
         default void displayResolution(RemoteDisplayResolutions.Mode mode) { }
-        void sendFile(); void saveFile(); void secureAttention();
+        void sendFile(); void saveFile(File file); void secureAttention();
         default void releasePhysicalKeys() { }
+        default void toggleMicrophone() { }
         default void togglePrivacy() { }
         default void enterPictureInPicture() { }
         default void showDesktop() { }
@@ -66,6 +69,17 @@ final class SessionControls extends FrameLayout {
         default boolean fixedPicture() { return true; }
         default void setFixedPicture(boolean enabled) { }
         default void keyboardOpenChanged(boolean open) { }
+        default boolean supportsMicrophone() { return false; }
+        default boolean microphoneSharing() { return false; }
+        default boolean microphonePending() { return false; }
+        default boolean autoMicrophone() { return false; }
+        default void setAutoMicrophone(boolean enabled) { }
+        default boolean accessibilityCapture() { return false; }
+        default void setAccessibilityCapture(boolean enabled) { }
+        default boolean accessibilityServiceEnabled() { return false; }
+        default void openAccessibilitySettings() { }
+        default boolean accessibilitySwitchRemap() { return true; }
+        default void setAccessibilitySwitchRemap(boolean enabled) { }
     }
 
     private final MobileUi ui;
@@ -100,14 +114,14 @@ final class SessionControls extends FrameLayout {
     private RemotePrivacyScreen privacy = new RemotePrivacyScreen();
     private final LinearLayout privacyNotice;
     private final TextView privacyNoticeText;
+    private TextView viewOnlyNotice;
     private int videoBottom;
     private View privacyButton;
     private MobileUi.Icon privacyIcon;
     private TextView privacyFeedback, privacyCaption;
     private TextView windowsUnlockSummaryLabel, windowsUnlockConfigButton, windowsUnlockForgetButton;
-    private TextView transferLabel, saveFileButton;
-    private String transferStatus = "";
-    private boolean hasReceivedFile;
+    private TextView sendLabel, receiveLabel, transferButton;
+    private SessionFileList fileList;
     private String menuPage = "controls";
     private RemoteNetworkStatistics.Snapshot network = new RemoteNetworkStatistics().snapshot(0);
     private RemoteVideoSettings settings = new RemoteVideoSettings(1);
@@ -119,6 +133,10 @@ final class SessionControls extends FrameLayout {
     private boolean endpointsExpanded;
     private View encryptionLock, encryptionOpen;
     private boolean muted, relative = true, secureAttentionVisible;
+
+    private GradientDrawable sessionStatusBackground() {
+        return ui.background(0xB0202024, 14);
+    }
 
     SessionControls(Context context, MobileUi ui, IntConsumer keyboardInsetChanged, Actions actions) {
         super(context);
@@ -137,7 +155,7 @@ final class SessionControls extends FrameLayout {
         waiting.setMinimumWidth(ui.dp(200));
         waiting.setGravity(Gravity.CENTER);
         waiting.setPadding(ui.dp(20), ui.dp(20), ui.dp(20), ui.dp(20));
-        waiting.setBackground(ui.background(0xB0202024, 14));
+        waiting.setBackground(sessionStatusBackground());
         ProgressBar progress = new ProgressBar(context);
         progress.setIndeterminateTintList(android.content.res.ColorStateList.valueOf(Color.WHITE));
         waiting.addView(progress, ui.size(28, 28));
@@ -147,7 +165,6 @@ final class SessionControls extends FrameLayout {
         message.setGravity(Gravity.CENTER);
         waiting.addView(message);
         addView(waiting, new LayoutParams(-2, -2, Gravity.CENTER));
-
         privacyNotice = ui.row();
         GradientDrawable noticeBackground = ui.background(0xF224262B, 14);
         noticeBackground.setStroke(ui.dp(1), 0xFF46494F);
@@ -174,7 +191,6 @@ final class SessionControls extends FrameLayout {
         noticeLayout.setMargins(ui.dp(12), 0, ui.dp(12), 0);
         privacyNotice.setVisibility(GONE);
         addView(privacyNotice, noticeLayout);
-
         // Right-edge UU-style persistent vertical dock bar
         dock = ui.column();
         dock.setGravity(Gravity.CENTER_HORIZONTAL);
@@ -280,6 +296,17 @@ final class SessionControls extends FrameLayout {
     private RemoteVideoView gameVideo;
     private GamePadView gamePad;
     private boolean gameActive;
+    private static final int EDIT_GAME_CONTROLS = 14;
+    private static final int PIN_POINTER = 16;
+    private static final int INVERT_WHEEL = 17;
+    boolean gameModeActive() { return gameActive; }
+    boolean toggleGameMouse() {
+        return gameActive && gamePad.toggleGameMouse();
+    }
+    private boolean acceptsGameInput() {
+        return gameActive && !pictureInPicture && !keyboard.isOpen()
+                && menu == null && waiting.getVisibility() == GONE;
+    }
     private SharedPreferences inputDefaults;
 
     boolean isGameActive() { return gameActive; }
@@ -309,11 +336,29 @@ final class SessionControls extends FrameLayout {
 
     void refreshTouchCapability() {
         if (gameVideo == null) return;
-        gameVideo.setNativeTouch(!gameSession.isViewOnly() && !gameActive && inputDefaults.getBoolean("nativeTouch", false));
+        gameVideo.setNativeTouch(!gameSession.isViewOnly() && inputDefaults.getBoolean("nativeTouch", false));
         positionMouse();
         if (menu != null && menuPage.equals("controls")) openMenu("controls");
     }
+    void showViewOnlyNotice() {
+        hideViewOnlyNotice();
+        TextView notice = ui.text(L10n.tr("当前处于仅观看模式"), 20, false);
+        notice.setGravity(Gravity.CENTER);
+        notice.setTextColor(Color.WHITE);
+        notice.setBackground(sessionStatusBackground());
+        notice.setPadding(ui.dp(20), ui.dp(12), ui.dp(20), ui.dp(12));
+        LayoutParams layout = new LayoutParams(-2, -2, Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+        layout.setMargins(ui.dp(16), ui.dp(64), ui.dp(16), 0);
+        addView(notice, layout);
+        viewOnlyNotice = notice;
+        notice.postDelayed(this::hideViewOnlyNotice, 3000);
+    }
 
+    private void hideViewOnlyNotice() {
+        if (viewOnlyNotice == null) return;
+        removeView(viewOnlyNotice);
+        viewOnlyNotice = null;
+    }
     private void toggleViewOnly() {
         if (gameSession == null) return;
         boolean enable = !gameSession.isViewOnly();
@@ -322,6 +367,7 @@ final class SessionControls extends FrameLayout {
         closeKeyboard();
         cancelMouseInput();
         gameSession.setViewOnly(enable);
+        if (!enable) hideViewOnlyNotice();
         gameVideo.updateGestureExclusion();
         setGameActive(!enable && inputDefaults.getBoolean("gameMode", false));
         refreshTouchCapability();
@@ -336,12 +382,14 @@ final class SessionControls extends FrameLayout {
     }
 
     private void setGameActive(boolean active) {
+        if (active != gameActive) actions.releasePhysicalKeys();
         gameActive = active;
         gameVideo.setGameMode(gameActive);
         if (gamePad == null) {
-            gamePad = new GamePadView(getContext(), gameSession);
+            gamePad = new GamePadView(getContext(), gameSession, gameVideo, this::acceptsGameInput);
             addView(gamePad, 0, new LayoutParams(-1, -1));
         }
+        if (!active) gamePad.setEditing(false);
         gamePad.setVisibility(gameActive && waiting.getVisibility() == GONE ? VISIBLE : GONE);
     }
 
@@ -394,28 +442,34 @@ final class SessionControls extends FrameLayout {
             if (gameVideo != null) gameVideo.positionMouseBar(null, 0, 0);
             return;
         }
-        float height = ui.dp(VirtualMouseBar.HEIGHT_DP);
+        float height = ui.dp(gameVideo.mouseBarHeightDp());
         float maxY = getHeight() - height - ui.dp(8);
         int rightReserve = dockCollapsed ? ui.dp(28) : ui.dp(64);
         if (gameVideo != null) {
             gameVideo.positionMouseBar(mouseBar, Math.max(0, getWidth() - ui.dp(VirtualMouseBar.WIDTH_DP) - rightReserve), maxY);
         }
-        mouseBar.setVisibility(VISIBLE);
+        mouseBar.setVisibility(menu == null ? VISIBLE : INVISIBLE);
+    }
+
+    void refreshMicrophone() {
+        if (menu != null && (menuPage.equals("controls") || menuPage.equals("peripherals"))) openMenu(menuPage);
+    }
+
+    void refreshPeripheralsPage() {
+        if (menu != null && (menuPage.equals("controls") || menuPage.equals("peripherals"))) openMenu(menuPage);
     }
 
     void setMuted(boolean value) {
         muted = value;
         if (menu != null && menuPage.equals("controls")) openMenu("controls");
     }
-
     boolean acceptsTouchpadScroll() { return menu == null && waiting.getVisibility() == GONE; }
 
     boolean acceptsRemappedMouseButton() {
-        return acceptsTouchpadScroll() && !keyboard.isOpen() && !gameActive;
+        return acceptsTouchpadScroll() && !keyboard.isOpen() && (!gameActive || gameVideo.gameMouseCaptured());
     }
 
     boolean menuOpen() { return menu != null; }
-
     private void notifyKeyboardChanged() {
         actions.keyboardOpenChanged(keyboard.isOpen());
     }
@@ -424,6 +478,8 @@ final class SessionControls extends FrameLayout {
         if (menuOpen()) {
             if (!"controls".equals(menuPage)) openMenu("controls");
             else closeMenu();
+        } else if (gameActive && gameVideo != null && gameVideo.gameMouseCaptured()) {
+            gameVideo.releaseMouse();
         } else {
             closeKeyboard();
         }
@@ -437,7 +493,8 @@ final class SessionControls extends FrameLayout {
 
     void resetVideoStatistics() {
         statistics(new RemoteNetworkStatistics.Snapshot(
-                network.report, 0, 0, 0, Double.NaN, network.rtt, network.remoteEncoder, network.localDecoder, network.totalBytes));
+                network.report, 0, 0, 0, Double.NaN, network.rtt, network.remoteEncoder, network.localDecoder,
+                network.host, network.captureMethod, network.totalBytes));
     }
 
     void statistics(RemoteNetworkStatistics.Snapshot value) {
@@ -490,24 +547,37 @@ final class SessionControls extends FrameLayout {
         }
         return y;
     }
-
-    void fileStatus(String status, boolean received) {
-        transferStatus = status;
-        hasReceivedFile = received;
-        renderFileStatus();
+    void filesChanged() {
+        if (gameSession == null) return;
+        if (fileList != null) fileList.notifyDataSetChanged();
+        if (transferButton == null) return;
+        SessionFiles files = gameSession.files;
+        transferLabel(sendLabel, files.sendStatus());
+        transferLabel(receiveLabel, files.receiveStatus());
+        SessionFiles.Transfer only = files.size() == 1 ? files.get(0) : null;
+        String title = files.size() == 0 ? "" : L10n.tr("文件传输") + " (" + files.size() + ")";
+        if (only != null && only.canSave())
+            title = L10n.tr(only.state == SessionFiles.State.SAVE_FAILED ? "重试" : "保存收到的文件");
+        transferLabel(transferButton, title);
     }
 
-    private void renderFileStatus() {
-        if (transferLabel != null) {
-            transferLabel.setText(transferStatus);
-            transferLabel.setVisibility(transferStatus.isEmpty() ? GONE : VISIBLE);
-        }
-        if (saveFileButton != null) saveFileButton.setVisibility(hasReceivedFile ? VISIBLE : GONE);
+    private void showTransfers() {
+        if (gameSession == null) return;
+        SessionFiles files = gameSession.files;
+        if (files.size() == 1 && files.get(0).canSave()) actions.saveFile(files.get(0).file);
+        else if (files.size() > 0) openMenu("files");
+    }
+
+    private void transferLabel(TextView label, String status) {
+        if (label == null) return;
+        if (!status.contentEquals(label.getText())) label.setText(status);
+        label.setVisibility(status.isEmpty() ? GONE : VISIBLE);
     }
 
     private void closeMenu() {
         closeMenuViews();
         actions.menuOpenChanged(false);
+        positionMouse();
     }
 
     private void closeMenuViews() {
@@ -515,10 +585,12 @@ final class SessionControls extends FrameLayout {
         resolutionButton = resolutionFeedback = null;
         if (menu != null) { removeView(menu); menu = null; menuScroll = null; }
         if (shield != null) { removeView(shield); shield = null; }
-        videoFeedback = transferLabel = saveFileButton = null;
+        videoFeedback = sendLabel = receiveLabel = transferButton = null;
+        fileList = null;
         privacyFeedback = privacyCaption = null;
         privacyButton = null;
         privacyIcon = null;
+        windowsUnlockSummaryLabel = windowsUnlockConfigButton = windowsUnlockForgetButton = null;
         trafficSummaryValue = peripheralDiagLabel = null;
         trafficCells = null;
         trafficRows = null;
@@ -567,6 +639,7 @@ final class SessionControls extends FrameLayout {
                 case "security" -> L10n.tr("安全");
                 case "peripherals" -> L10n.tr("外设");
                 case "more" -> L10n.tr("更多");
+                case "files" -> L10n.tr("文件传输");
                 case "system_ops" -> L10n.tr("系统快捷操作");
                 default -> L10n.tr("网络状态");
             };
@@ -589,25 +662,37 @@ final class SessionControls extends FrameLayout {
             menu.addView(videoFeedback);
         }
 
-        ScrollView scroll = new ScrollView(getContext());
-        menuScroll = scroll;
-        scroll.setVerticalScrollBarEnabled(false);
-        menu.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
-        LinearLayout body = ui.column();
-        scroll.addView(body);
+        if (page.equals("files") && gameSession != null) {
+            ListView list = new ListView(getContext());
+            list.setDivider(new android.graphics.drawable.ColorDrawable(DARK_LINE));
+            list.setDividerHeight(1);
+            list.setItemsCanFocus(true);
+            fileList = new SessionFileList(ui, gameSession.files, actions::saveFile,
+                    gameSession.isViewOnly() ? null : gameSession::retryFile);
+            list.setAdapter(fileList);
+            menu.addView(list, new LinearLayout.LayoutParams(-1, 0, 1));
+        } else {
+            ScrollView scroll = new ScrollView(getContext());
+            menuScroll = scroll;
+            scroll.setVerticalScrollBarEnabled(false);
+            menu.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+            LinearLayout body = ui.column();
+            scroll.addView(body);
 
-        switch (page) {
-            case "controls": buildControlsPage(body); break;
-            case "video": buildVideoPage(body); break;
-            case "security": buildSecurityPage(body); break;
-            case "peripherals": buildPeripheralsPage(body); break;
-            case "more": buildMorePage(body); break;
-            case "system_ops": buildSystemOpsPage(body); break;
-            case "network": networkPage(body); break;
+            switch (page) {
+                case "controls": buildControlsPage(body); break;
+                case "video": buildVideoPage(body); break;
+                case "security": buildSecurityPage(body); break;
+                case "peripherals": buildPeripheralsPage(body); break;
+                case "more": buildMorePage(body); break;
+                case "system_ops": buildSystemOpsPage(body); break;
+                case "network": networkPage(body); break;
+            }
         }
 
         addView(menu, new LayoutParams(panelWidth(getWidth()), panelHeight(getHeight())));
         dock.bringToFront();
+        positionMouse();
         actions.menuOpenChanged(true);
     }
 
@@ -637,6 +722,27 @@ final class SessionControls extends FrameLayout {
         tile.addView(label);
         tile.setOnClickListener(v -> onClick.run());
         return tile;
+    }
+
+    private View darkQuickPill(String iconName, String title, int bgColor, int iconColor, Runnable onClick) {
+        LinearLayout pill = ui.row();
+        pill.setGravity(Gravity.CENTER);
+        pill.setPadding(ui.dp(10), ui.dp(8), ui.dp(10), ui.dp(8));
+        pill.setBackground(ui.background(bgColor, 12));
+        pill.setClickable(true);
+        pill.setFocusable(true);
+        pill.setContentDescription(title);
+        pill.addView(ui.icon(iconName, iconColor), ui.size(16, 16));
+        ui.gap(pill, 0);
+        View spacer = new View(getContext());
+        pill.addView(spacer, new LinearLayout.LayoutParams(ui.dp(6), 1));
+        TextView label = ui.text(title, 11, true);
+        label.setTextColor(Color.WHITE);
+        label.setMaxLines(1);
+        label.setEllipsize(TextUtils.TruncateAt.END);
+        pill.addView(label);
+        pill.setOnClickListener(v -> onClick.run());
+        return pill;
     }
 
     private void addDarkSwitchRow(LinearLayout parent, String title, String subtitle, boolean checked, java.util.function.Consumer<Boolean> onChanged) {
@@ -720,6 +826,42 @@ final class SessionControls extends FrameLayout {
             tiles.addView(quickTiles[i], lp);
         }
         body.addView(tiles);
+        if (!viewOnly) {
+            ui.gap(body, 6);
+            LinearLayout quickExtras = ui.row();
+            boolean micReady = actions.supportsMicrophone();
+            boolean micSharing = actions.microphoneSharing();
+            boolean micPending = actions.microphonePending();
+            String micTitle = !micReady ? L10n.tr("麦克风（未就绪）")
+                    : micSharing ? L10n.tr("共享麦克风中")
+                    : micPending ? L10n.tr("麦克风连接中…")
+                    : L10n.tr("共享麦克风");
+            int micBg = micSharing ? BLUE : (micPending ? 0xFF254B7A : DARK_CARD);
+            int micIcon = !micReady ? DARK_MUTED : Color.WHITE;
+            View micPill = darkQuickPill("microphone", micTitle, micBg, micIcon, actions::toggleMicrophone);
+
+            boolean a11yPref = actions.accessibilityCapture();
+            boolean a11ySvc = actions.accessibilityServiceEnabled();
+            boolean a11yActive = a11yPref && a11ySvc;
+            String a11yTitle = a11yActive ? L10n.tr("无障碍独占 · 开")
+                    : a11yPref ? L10n.tr("无障碍 · 待授权")
+                    : L10n.tr("无障碍独占");
+            int a11yBg = a11yActive ? BLUE : (a11yPref ? 0xFF7A4B12 : DARK_CARD);
+            View a11yPill = darkQuickPill("shield", a11yTitle, a11yBg, Color.WHITE, () -> {
+                if (!actions.accessibilityServiceEnabled()) {
+                    actions.setAccessibilityCapture(true);
+                    actions.openAccessibilitySettings();
+                } else {
+                    actions.setAccessibilityCapture(!actions.accessibilityCapture());
+                }
+            });
+
+            quickExtras.addView(micPill, new LinearLayout.LayoutParams(0, ui.dp(40), 1));
+            LinearLayout.LayoutParams a11yLp = new LinearLayout.LayoutParams(0, ui.dp(40), 1);
+            a11yLp.leftMargin = ui.dp(6);
+            quickExtras.addView(a11yPill, a11yLp);
+            body.addView(quickExtras);
+        }
         ui.gap(body, 10);
 
         // "操作" section card
@@ -950,6 +1092,54 @@ final class SessionControls extends FrameLayout {
         ui.gap(kbCard, 6);
         addDarkSwitchRow(kbCard, L10n.tr("Alt+Caps Lock → 远端 Alt+Tab"), "",
                 actions.altCapsAsAltTab(), actions::setAltCapsAsAltTab);
+        ui.gap(kbCard, 6);
+        addDarkSwitchRow(kbCard, L10n.tr("全屏无障碍键鼠独占模式"),
+                L10n.tr("优先接管 Esc / Win / Ctrl+Win / Alt+Tab / 切换键直达远端电脑，防止被平板系统拦截"),
+                actions.accessibilityCapture(), checked -> {
+                    actions.setAccessibilityCapture(checked);
+                    if (checked && !actions.accessibilityServiceEnabled()) actions.openAccessibilitySettings();
+                });
+        if (actions.accessibilityServiceEnabled()) {
+            TextView a11yOk = ui.text(L10n.tr("✓ 系统无障碍服务已连接（全屏交互期间生效）"), 11, false);
+            a11yOk.setTextColor(GREEN);
+            a11yOk.setPadding(0, ui.dp(2), 0, ui.dp(4));
+            kbCard.addView(a11yOk);
+            addDarkSwitchRow(kbCard, L10n.tr("任务切换键映射为远端切屏"),
+                    L10n.tr("将键盘「任务切换」键转为远端 Win+Tab / 窗口切换"),
+                    actions.accessibilitySwitchRemap(), actions::setAccessibilitySwitchRemap);
+        } else {
+            TextView a11ySetup = ui.action(L10n.tr("系统无障碍服务未开启 · 前往系统无障碍授权 ›"), 0xFFFBBF24,
+                    actions::openAccessibilitySettings);
+            a11ySetup.setTextSize(12);
+            a11ySetup.setMinHeight(ui.dp(34));
+            a11ySetup.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+            a11ySetup.setBackground(ui.background(DARK_WELL, 8));
+            a11ySetup.setPadding(ui.dp(10), ui.dp(4), ui.dp(10), ui.dp(4));
+            ui.gap(kbCard, 4);
+            kbCard.addView(a11ySetup, ui.size(-1, -2));
+        }
+
+        ui.gap(body, 10);
+        LinearLayout audioCard = darkCard(body);
+        TextView audioTitle = ui.text(L10n.tr("麦克风与语音输入"), 13, false);
+        audioTitle.setTextColor(DARK_MUTED);
+        audioCard.addView(audioTitle);
+        ui.gap(audioCard, 6);
+        boolean micReady = actions.supportsMicrophone();
+        boolean micSharing = actions.microphoneSharing();
+        boolean micPending = actions.microphonePending();
+        String micBtnLabel = !micReady ? L10n.tr("共享本机麦克风（被控端未就绪）")
+                : micSharing ? L10n.tr("正在共享麦克风 · 点击停止")
+                : micPending ? L10n.tr("正在连接麦克风 · 点击取消")
+                : L10n.tr("开启本机麦克风共享");
+        TextView micBtn = ui.action(micBtnLabel, Color.WHITE, actions::toggleMicrophone);
+        micBtn.setTextSize(13);
+        micBtn.setBackground(ui.background(micSharing ? BLUE : (micPending ? 0xFF254B7A : DARK_WELL), 10));
+        audioCard.addView(micBtn, ui.size(-1, 40));
+        ui.gap(audioCard, 6);
+        addDarkSwitchRow(audioCard, L10n.tr("连接后自动开启麦克风"),
+                L10n.tr("连接电脑后自动开启麦克风，配合电脑端 VB-CABLE 支持 Ctrl+Win 等语音快捷键"),
+                actions.autoMicrophone(), actions::setAutoMicrophone);
 
         ui.gap(body, 10);
         LinearLayout diagCard = darkCard(body);
@@ -970,13 +1160,19 @@ final class SessionControls extends FrameLayout {
             sendFile.setBackground(ui.background(DARK_WELL, 10));
             card.addView(sendFile, ui.size(-1, 40));
             ui.gap(card, 8);
-            transferLabel = ui.text(transferStatus, 11, false);
-            transferLabel.setTextColor(DARK_MUTED);
-            card.addView(transferLabel);
-            saveFileButton = ui.action(L10n.tr("保存收到的文件"), Color.WHITE, actions::saveFile);
-            saveFileButton.setBackground(ui.background(BLUE, 10));
-            card.addView(saveFileButton, ui.size(-1, 40));
-            renderFileStatus();
+            sendLabel = ui.text("", 11, false);
+            sendLabel.setTextColor(DARK_MUTED);
+            sendLabel.setAccessibilityLiveRegion(ACCESSIBILITY_LIVE_REGION_POLITE);
+            card.addView(sendLabel);
+            receiveLabel = ui.text("", 11, false);
+            receiveLabel.setTextColor(DARK_MUTED);
+            receiveLabel.setAccessibilityLiveRegion(ACCESSIBILITY_LIVE_REGION_POLITE);
+            card.addView(receiveLabel);
+            transferButton = ui.action("", Color.WHITE, this::showTransfers);
+            transferButton.setBackground(ui.background(BLUE, 10));
+            transferButton.setTextSize(13);
+            card.addView(transferButton, ui.size(-1, 40));
+            filesChanged();
             ui.gap(card, 8);
 
             TextView clipBtn = ui.action(L10n.tr("剪贴板"), Color.WHITE, () -> { closeMenu(); actions.clipboard(); });
@@ -1144,6 +1340,7 @@ final class SessionControls extends FrameLayout {
         ui.gap(body, 10);
         String[] titles = {L10n.tr("帧率"), L10n.tr("分辨率"), L10n.tr("画面延时"), L10n.tr("连接延时（RTT）"),
                 L10n.tr("连接方式"), L10n.tr("本端地址"), L10n.tr("对端地址"), L10n.tr("媒体加密"),
+                L10n.tr("控制端"), L10n.tr("被控端"), L10n.tr("采集方式"),
                 L10n.tr("被控端编码器"), L10n.tr("控制端解码器")};
         networkDetails = new TextView[titles.length];
         for (int i = 0; i < titles.length; i++) {
@@ -1231,6 +1428,8 @@ final class SessionControls extends FrameLayout {
                 RemoteNetworkStatistics.latency(network.rtt), mode, direct ? network.report.localEndpoint : "",
                 direct ? network.report.remoteEndpoint : "",
                 network.report == null ? "—" : network.report.srtp ? L10n.tr("SRTP 已启用") : L10n.tr("未启用"),
+                "Android / " + BuildConfig.VERSION_NAME, network.host,
+                network.captureMethod.isEmpty() ? "—" : network.captureMethod,
                 network.remoteEncoder.isEmpty() ? "—" : network.remoteEncoder,
                 network.localDecoder.isEmpty() ? "—" : network.localDecoder};
         for (int i = LOCAL_ENDPOINT; i <= REMOTE_ENDPOINT; i++)
@@ -1299,7 +1498,7 @@ final class SessionControls extends FrameLayout {
                             float rawY = event.getRawY() + (event.getY(index) - event.getY());
                             float dx = rawX - startX, dy = rawY - startY;
                             if (moved || Math.hypot(dx, dy) > ui.dp(4)) {
-                                if (gameVideo != null) gameVideo.moveMouseBar(dx, dy);
+                                if (gameVideo != null) gameVideo.dragMouseGrip(dx, dy);
                                 startX = rawX;
                                 startY = rawY;
                                 moved = true;
@@ -1309,6 +1508,7 @@ final class SessionControls extends FrameLayout {
                         break;
                     case MotionEvent.ACTION_POINTER_UP:
                     case MotionEvent.ACTION_UP:
+                        if (event.getPointerId(event.getActionIndex()) != pointer) break;
                     case MotionEvent.ACTION_CANCEL:
                         pointer = -1;
                         break;

@@ -92,6 +92,9 @@ public class WindowsUnlockAndTrafficTest {
         assertTrue(PeripheralPreferences.directPhysicalKeyboard(null));
         assertTrue(PeripheralPreferences.sideSpecificModifiers(null));
         assertTrue(PeripheralPreferences.autoPopupKeyboard(null));
+        assertFalse(PeripheralPreferences.autoMicrophone(null));
+        assertFalse(PeripheralPreferences.accessibilityCapture(null));
+        assertTrue(PeripheralPreferences.accessibilitySwitchRemap(null));
     }
 
     @Test

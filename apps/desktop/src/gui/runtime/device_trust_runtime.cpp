@@ -2,7 +2,7 @@
 
 #ifdef _WIN32
 #include "platform/windows/unlock/windows_unlock.h"
-#elif defined(__linux__)
+#elif defined(__linux__) && !defined(__OHOS__)
 #include "platform/linux/linux_unlock.h"
 #endif
 #include "platform.h"
@@ -21,7 +21,7 @@ void GuiRuntime::InitializeTrustedDevices(const std::filesystem::path& directory
 
 bool GuiRuntime::TrustedControllerAllowed(const std::string& id) {
 #ifdef _WIN32
-  if (managed_host_frontend_ && id.rfind("lan/", 0) != 0) {
+  if (UsesHostMirror(id)) {
     std::lock_guard lock(local_host_state_mutex_);
     return mirrored_controllers_.contains(id);
   }
@@ -33,7 +33,7 @@ bool GuiRuntime::TrustedControllerAllowed(const std::string& id) {
 }
 
 bool GuiRuntime::BeginControllerTrust(const std::string& id, PeerEventHandler* events) {
-  if (managed_host_frontend_ && !events->IsDirect()) return TrustedControllerAllowed(id);
+  if (UsesHostMirror(id)) return TrustedControllerAllowed(id);
   const bool required = config_center_->IsTrustedDevicesOnly();
   std::lock_guard lock(controller_trust_mutex_);
   const auto previous = controller_trust_.find(id);
@@ -49,7 +49,7 @@ bool GuiRuntime::BeginControllerTrust(const std::string& id, PeerEventHandler* e
   state.events = events;
 #ifdef _WIN32
   state.locked_on_connect = windows_unlock::ConsoleLocked();
-#elif defined(__linux__)
+#elif defined(__linux__) && !defined(__OHOS__)
   state.locked_session = linux_unlock::CurrentLock().session;
   state.locked_on_connect = !state.locked_session.empty();
 #endif
@@ -172,7 +172,7 @@ bool GuiRuntime::HandleDeviceTrustMessage(const std::string& id, PeerEventHandle
           message.contains("supports_rejection_notice") && message["supports_rejection_notice"] == true;
 #ifdef _WIN32
       state.unlock_requested = state.locked_on_connect && state.verified && message.value("windows_unlock_version", 0) == 2;
-#elif defined(__linux__)
+#elif defined(__linux__) && !defined(__OHOS__)
       state.unlock_requested = state.locked_on_connect && state.verified && message.value("linux_unlock_version", 0) == 1;
 #endif
       if (!state.verified) {
@@ -202,7 +202,7 @@ void GuiRuntime::TickControllerTrust() {
   {
     std::lock_guard lock(controller_trust_mutex_);
     for (auto& [id, state] : controller_trust_) {
-      if (managed_host_frontend_ && state.events == peer_events_.get()) continue;
+      if (UsesHostMirror(id) && state.events == peer_events_.get()) continue;
       if (state.closing) {
         if (state.rejection_close_at && now >= *state.rejection_close_at) {
           state.rejection_close_at.reset();
@@ -254,7 +254,7 @@ void GuiRuntime::TickControllerTrust() {
         CloseServerController(action.id);
       }
     } else if (action.kind == Kind::Admit) {
-      events->ApplyConnectionStatus(MiniRtcConnectionStatus::MiniRtcConnectionConnected, action.id);
+      events->ApplyConnectionStatus(MiniRtcConnectionConnected, action.id);
       if (!action.host_info.empty()) {
         const auto wire = events->WireId(action.id);
         PeerEventHandler::OnReceiveDataBuffer(action.host_info.data(), action.host_info.size(),
@@ -265,7 +265,7 @@ void GuiRuntime::TickControllerTrust() {
           {"version", 1}, {"nonce", action.nonce}});
     }
   }
-#if defined(_WIN32) || defined(__linux__)
+#if defined(_WIN32) || (defined(__linux__) && !defined(__OHOS__))
   TickSessionUnlock();
 #endif
 }

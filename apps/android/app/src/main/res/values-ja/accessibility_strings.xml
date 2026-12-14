@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_service_label" formatted="false">CrossDesk ユーザー補助キー排他</string>
+    <string name="accessibility_service_description" formatted="false">CrossDesk のアクティブなリモート操作中のみ、外付けキーボードの Esc・Win・Ctrl+Win・Alt+Tab・切替キーを OS より先にリモート PC へ送信します。画面内容は読み取りません。</string>
+</resources>

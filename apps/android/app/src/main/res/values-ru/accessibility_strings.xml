@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="accessibility_service_label" formatted="false">CrossDesk Перехват клавиш</string>
+    <string name="accessibility_service_description" formatted="false">Дополнительная служба для перехвата Esc, Win, Ctrl+Win, Alt+Tab и переключения окон с внешней клавиатуры только во время активного сеанса CrossDesk. Содержимое экрана не считывается.</string>
+</resources>

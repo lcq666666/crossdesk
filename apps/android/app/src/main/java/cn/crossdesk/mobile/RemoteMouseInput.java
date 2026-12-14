@@ -125,6 +125,10 @@ final class RemoteMouseInput {
         else wheel(outX, outY);
     }
 
+    void wheel(int dx, int dy, WheelBackend backend) {
+        wheel(adjustHorizontal(dx, backend), adjustVertical(dy, backend));
+    }
+
     void wheelRelative(int dx, int dy, int deltaX, int deltaY, WheelBackend backend) {
         if (dx == 0 && dy == 0 && deltaX == 0 && deltaY == 0) return;
         int outX = adjustHorizontal(dx, backend);
